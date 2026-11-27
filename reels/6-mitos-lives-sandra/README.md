@@ -24,3 +24,7 @@
 ## Versión 3
 - La mitad de las imágenes (5 de 9): multitud, agotada, descuentos, tienda y horas. Las escenas de desinteres,
   equipo, oferta y centro pasan a toma a cámara con el mismo texto y cortes abierto/primer plano cada ~3 s. Las imágenes quitadas siguen en `img/` por si se quieren recuperar.
+
+## Versión 4
+- Se recortó el silencio entre "replicar" y "Y ahí sí" (2866: 102,25 → 103,34 s; −0,467 s). Quedan ~0,17 s de respiro.
+  Textos y cortes posteriores adelantados 467 ms; duración final 100,27 s; fundido de la música ajustado.

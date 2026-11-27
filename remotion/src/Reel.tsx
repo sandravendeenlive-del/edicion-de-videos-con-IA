@@ -250,16 +250,16 @@ const SCENES: Sc[] = [
   {from: 73740, to: 80400, el: <ImgScene from={73740} to={80400} img="img/horas.png" fx={0.5} fy={0.45} tag={5} cut={{t: 77240, fx: 0.5, fy: 0.22, z: 1.6}} texts={[{t: 73740, pre: R(232, 241), main: R(242, 244), size: 180}, {t: 78160, pre: R(245, 248), main: R(249, 250)}]} />},
   {from: 80400, to: 84900, el: <OnCam from={80400} to={84900} verdict texts={[{t: 81060, pre: R(252, 256), main: R(257, 258), post: R(259, 264)}]} />},
   {from: 84900, to: 88520, el: <ListScene from={f(84900)} pre={R(265, 270)} items={[[271, 272], [273]]} />},
-  {from: 88520, to: 96400, el: <OnCam from={88520} to={96400} texts={[{t: 88520, pre: R(274, 278), main: [279], size: 230}, {t: 90940, pre: R(280, 284), main: R(285, 286)}, {t: 93780, pre: R(289, 290), main: [291], post: R(292, 297)}]} />},
+  {from: 88520, to: 95933, el: <OnCam from={88520} to={95933} texts={[{t: 88520, pre: R(274, 278), main: [279], size: 230}, {t: 90473, pre: R(280, 284), main: R(285, 286)}, {t: 93313, pre: R(289, 290), main: [291], post: R(292, 297)}]} />},
   // Cierre
-  {from: 96400, to: 100733, el: <OnCam from={96400} to={100733} texts={[{t: 96400, pre: R(298, 303), main: [304], post: R(305, 307), size: 250}, {t: 99660, pre: R(308, 311), main: [312], size: 210}]} />},
+  {from: 95933, to: 100266, el: <OnCam from={95933} to={100266} texts={[{t: 95933, pre: R(298, 303), main: [304], post: R(305, 307), size: 250}, {t: 99193, pre: R(308, 311), main: [312], size: 210}]} />},
 ];
 
 /* ---------- Cámara en las tomas a cámara: corte seco cada ~3 s ---------- */
 // [inicio, fin, palabra con zoom rápido]; los cortes caen en el inicio de palabra más cercano a cada 3 s
 const AROLL: [number, number, number][] = [
   [0, 3760, 4], [7620, 15560, 25], [21580, 24660, 79], [29920, 36620, 112], [41280, 53540, 140],
-  [62680, 73740, 198], [80400, 84900, 257], [88520, 96400, 291], [96400, 100800, 304],
+  [62680, 73740, 198], [80400, 84900, 257], [88520, 95933, 291], [95933, 100333, 304],
 ];
 type Shot = {a: number; b: number; close: boolean; punch?: number};
 const SHOTS: Shot[] = (() => {
