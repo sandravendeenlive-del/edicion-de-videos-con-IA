@@ -20,3 +20,8 @@
   sintetizados en numpy; whoosh (`air.wav`) solo al entrar cada imagen, sin el de 73,7 s (la voz no hace pausa ahí).
 - Mezcla: fondo 28 dB bajo la voz en promedio. FALSO/VERDADERO quedan 11–14 dB bajo la voz, whoosh ~16 dB.
   La única ventana sobre el límite (80,0 s) es el sonido de FALSO en la pausa después de "¿más horas?".
+
+## Versión 3
+- Menos imágenes: solo una por pregunta de mito (multitud, descuentos, tienda, horas). Las escenas de desinteres,
+  agotada, equipo, oferta y centro pasan a toma a cámara con el mismo texto y cortes abierto/primer plano.
+  36 planos, promedio 2,8 s. Las imágenes quitadas siguen en `img/` por si se quieren recuperar.

@@ -223,19 +223,19 @@ const SCENES: Sc[] = [
   // Mito 1
   {from: 3760, to: 7620, el: <ImgScene from={3760} to={7620} img="img/multitud.png" fy={0.4} tag={1} texts={[{t: 3760, pre: R(10, 17), main: R(18, 21), size: 190}]} />},
   {from: 7620, to: 10500, el: <OnCam from={7620} to={10500} verdict texts={[{t: 8300, pre: [23, 24], main: [25], post: R(26, 29), serif: false, size: 260}]} />},
-  {from: 10500, to: 15560, el: <ImgScene from={10500} to={15560} img="img/desinteres.png" fy={0.4} dx={-30} cut={{t: 13560, fx: 0.5, fy: 0.42, z: 1.5}} texts={[{t: 10500, pre: R(30, 34), main: [35]}, {t: 13560, pre: R(41, 44), main: R(45, 47)}]} />},
+  {from: 10500, to: 15560, el: <OnCam from={10500} to={15560} texts={[{t: 10500, pre: R(30, 34), main: [35]}, {t: 13560, pre: R(41, 44), main: R(45, 47)}]} />},
   // Mito 2: tres tarjetas
   {from: 15560, to: 17540, el: <Card tag={2}><Place y={820}><Stack pre={R(48, 51)} main={R(52, 53)} serif size={220} from={f(15560)} /></Place></Card>},
   {from: 17540, to: 19700, el: <Card tag={2} glow="30% 70%"><Place y={820}><Stack pre={[54]} main={[55]} post={R(56, 61)} serif size={280} mainColor={ACCENT} from={f(17540)} /></Place></Card>},
   {from: 19700, to: 21580, el: <Card tag={2} glow="70% 35%"><Place y={820}><Stack main={[62]} post={R(63, 66)} serif size={270} mainColor={ACCENT} from={f(19700)} /></Place></Card>},
   {from: 21580, to: 24660, el: <OnCam from={21580} to={24660} verdict ok texts={[{t: 22220, pre: R(68, 77), main: [78, 79]}]} />},
-  {from: 24660, to: 29920, el: <ImgScene from={24660} to={29920} img="img/agotada.png" fx={0.4} fy={0.35} cut={{t: 26160, fx: 0.62, fy: 0.3, z: 1.55}} texts={[{t: 24660, pre: R(80, 82), main: [83]}, {t: 26160, pre: R(84, 92), main: [93], post: [94, 95]}]} />},
-  {from: 29920, to: 33660, el: <ImgScene from={29920} to={33660} img="img/equipo.png" fy={0.4} dx={25} texts={[{t: 29920, pre: R(96, 99), main: R(100, 102), size: 190}]} />},
+  {from: 24660, to: 29920, el: <OnCam from={24660} to={29920} texts={[{t: 24660, pre: R(80, 82), main: [83]}, {t: 26160, pre: R(84, 92), main: [93], post: [94, 95]}]} />},
+  {from: 29920, to: 33660, el: <OnCam from={29920} to={33660} texts={[{t: 29920, pre: R(96, 99), main: R(100, 102), size: 190}]} />},
   {from: 33660, to: 36620, el: <OnCam from={33660} to={36620} texts={[{t: 33660, pre: R(106, 111), main: [112, 113]}]} />},
   // Mito 3
   {from: 36620, to: 41280, el: <ImgScene from={36620} to={41280} img="img/descuentos.png" fy={0.6} tag={3} cut={{t: 38680, fx: 0.55, fy: 0.6, z: 1.6}} texts={[{t: 36620, pre: [114], main: [115], post: R(116, 127)}]} />},
   {from: 41280, to: 48600, el: <OnCam from={41280} to={48600} verdict texts={[{t: 41940, pre: R(129, 139), main: [140]}, {t: 46320, pre: R(141, 143), main: R(144, 146)}, {t: 47420, pre: R(147, 151), main: [152]}]} />},
-  {from: 48600, to: 53540, el: <ImgScene from={48600} to={53540} img="img/oferta.png" fx={0.6} fy={0.45} dx={-25} cut={{t: 50960, fx: 0.62, fy: 0.42, z: 1.55}} texts={[{t: 48600, pre: R(153, 163), main: [164]}]} />},
+  {from: 48600, to: 53540, el: <OnCam from={48600} to={53540} texts={[{t: 48600, pre: R(153, 163), main: [164]}]} />},
   {from: 53540, to: 57280, el: (
     <White>
       <Place y={520}><Stack main={[165]} serif size={130} color="#8a5a33" from={f(53540)} /></Place>
@@ -245,7 +245,7 @@ const SCENES: Sc[] = [
   // Mito 4
   {from: 57280, to: 62680, el: <ImgScene from={57280} to={62680} img="img/tienda.png" fx={0.5} fy={0.45} tag={4} cut={{t: 59740, fx: 0.44, fy: 0.52, z: 1.55}} texts={[{t: 57280, pre: [178], main: R(179, 180), post: R(181, 192)}]} />},
   {from: 62680, to: 68700, el: <OnCam from={62680} to={68700} verdict ok texts={[{t: 63340, pre: R(194, 197), main: R(198, 199), post: R(200, 212), size: 200}]} />},
-  {from: 68700, to: 73740, el: <ImgScene from={68700} to={73740} img="img/centro.png" fx={0.35} fy={0.45} dx={20} cut={{t: 71960, fx: 0.47, fy: 0.4, z: 1.6}} texts={[{t: 68700, pre: R(213, 215), main: [216], post: R(217, 223)}, {t: 71960, pre: R(224, 228), main: R(229, 231), size: 180}]} />},
+  {from: 68700, to: 73740, el: <OnCam from={68700} to={73740} texts={[{t: 68700, pre: R(213, 215), main: [216], post: R(217, 223)}, {t: 71960, pre: R(224, 228), main: R(229, 231), size: 180}]} />},
   // Mito 5
   {from: 73740, to: 80400, el: <ImgScene from={73740} to={80400} img="img/horas.png" fx={0.5} fy={0.45} tag={5} cut={{t: 77240, fx: 0.5, fy: 0.22, z: 1.6}} texts={[{t: 73740, pre: R(232, 241), main: R(242, 244), size: 180}, {t: 78160, pre: R(245, 248), main: R(249, 250)}]} />},
   {from: 80400, to: 84900, el: <OnCam from={80400} to={84900} verdict texts={[{t: 81060, pre: R(252, 256), main: R(257, 258), post: R(259, 264)}]} />},
@@ -258,8 +258,8 @@ const SCENES: Sc[] = [
 /* ---------- Cámara en las tomas a cámara: corte seco cada ~3 s ---------- */
 // [inicio, fin, palabra con zoom rápido]; los cortes caen en el inicio de palabra más cercano a cada 3 s
 const AROLL: [number, number, number][] = [
-  [0, 3760, 4], [7620, 10500, 25], [21580, 24660, 79], [33660, 36620, 112], [41280, 48600, 140],
-  [62680, 68700, 198], [80400, 84900, 257], [88520, 96400, 291], [96400, 100800, 304],
+  [0, 3760, 4], [7620, 15560, 25], [21580, 36620, 79], [41280, 53540, 140],
+  [62680, 73740, 198], [80400, 84900, 257], [88520, 96400, 291], [96400, 100800, 304],
 ];
 type Shot = {a: number; b: number; close: boolean; punch?: number};
 const SHOTS: Shot[] = (() => {
@@ -305,7 +305,7 @@ const WH = Number(P.WH ?? 0.14); // whoosh al entrar cada imagen
 const FALSOS = [7620, 41280, 80400];
 const VERDADEROS = [21580, 62680];
 // [instante, cuadros de anticipación]: sin anticipación donde la voz sigue hasta el corte
-const IMGS: [number, number][] = [[3760, 8], [10500, 8], [24660, 8], [29920, 8], [36620, 8], [48600, 8], [57280, 8], [68700, 3]];
+const IMGS: [number, number][] = [[3760, 8], [36620, 8], [57280, 8]]; // whoosh al entrar cada imagen (la del mito 5 no: la voz no hace pausa)
 const TAPS = [272, 273];
 const voiceAt = (ms: number) => W.some((w) => ms >= w.s - 250 && ms <= w.e + 300); // la música solo sube en pausas largas
 // ducking suave: promedio de 13 cuadros para que la música no "salte"
