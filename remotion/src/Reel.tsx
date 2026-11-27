@@ -229,7 +229,7 @@ const SCENES: Sc[] = [
   {from: 17540, to: 19700, el: <Card tag={2} glow="30% 70%"><Place y={820}><Stack pre={[54]} main={[55]} post={R(56, 61)} serif size={280} mainColor={ACCENT} from={f(17540)} /></Place></Card>},
   {from: 19700, to: 21580, el: <Card tag={2} glow="70% 35%"><Place y={820}><Stack main={[62]} post={R(63, 66)} serif size={270} mainColor={ACCENT} from={f(19700)} /></Place></Card>},
   {from: 21580, to: 24660, el: <OnCam from={21580} to={24660} verdict ok texts={[{t: 22220, pre: R(68, 77), main: [78, 79]}]} />},
-  {from: 24660, to: 29920, el: <OnCam from={24660} to={29920} texts={[{t: 24660, pre: R(80, 82), main: [83]}, {t: 26160, pre: R(84, 92), main: [93], post: [94, 95]}]} />},
+  {from: 24660, to: 29920, el: <ImgScene from={24660} to={29920} img="img/agotada.png" fx={0.4} fy={0.35} cut={{t: 26160, fx: 0.62, fy: 0.3, z: 1.55}} texts={[{t: 24660, pre: R(80, 82), main: [83]}, {t: 26160, pre: R(84, 92), main: [93], post: [94, 95]}]} />},
   {from: 29920, to: 33660, el: <OnCam from={29920} to={33660} texts={[{t: 29920, pre: R(96, 99), main: R(100, 102), size: 190}]} />},
   {from: 33660, to: 36620, el: <OnCam from={33660} to={36620} texts={[{t: 33660, pre: R(106, 111), main: [112, 113]}]} />},
   // Mito 3
@@ -258,7 +258,7 @@ const SCENES: Sc[] = [
 /* ---------- Cámara en las tomas a cámara: corte seco cada ~3 s ---------- */
 // [inicio, fin, palabra con zoom rápido]; los cortes caen en el inicio de palabra más cercano a cada 3 s
 const AROLL: [number, number, number][] = [
-  [0, 3760, 4], [7620, 15560, 25], [21580, 36620, 79], [41280, 53540, 140],
+  [0, 3760, 4], [7620, 15560, 25], [21580, 24660, 79], [29920, 36620, 112], [41280, 53540, 140],
   [62680, 73740, 198], [80400, 84900, 257], [88520, 96400, 291], [96400, 100800, 304],
 ];
 type Shot = {a: number; b: number; close: boolean; punch?: number};
@@ -305,7 +305,7 @@ const WH = Number(P.WH ?? 0.14); // whoosh al entrar cada imagen
 const FALSOS = [7620, 41280, 80400];
 const VERDADEROS = [21580, 62680];
 // [instante, cuadros de anticipación]: sin anticipación donde la voz sigue hasta el corte
-const IMGS: [number, number][] = [[3760, 8], [36620, 8], [57280, 8]]; // whoosh al entrar cada imagen (la del mito 5 no: la voz no hace pausa)
+const IMGS: [number, number][] = [[3760, 8], [24660, 8], [36620, 8], [57280, 8]]; // whoosh al entrar cada imagen (la del mito 5 no: la voz no hace pausa)
 const TAPS = [272, 273];
 const voiceAt = (ms: number) => W.some((w) => ms >= w.s - 250 && ms <= w.e + 300); // la música solo sube en pausas largas
 // ducking suave: promedio de 13 cuadros para que la música no "salte"
