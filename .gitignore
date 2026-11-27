@@ -9,3 +9,5 @@ remotion/public/gen/
 *.wav.tmp
 .DS_Store
 remotion/public/img/
+remotion/public/aut.mp4
+remotion/public/aut_music.wav
