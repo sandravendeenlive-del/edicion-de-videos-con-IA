@@ -3,10 +3,12 @@ import {Composition} from 'remotion';
 import {Reel, DURATION} from './Reel';
 import {Autoridad, AUT_DURATION} from './Autoridad';
 import {Dolor, DOLOR_DURATION} from './Dolor';
+import {Voz, VOZ_DURATION} from './Voz';
 export const Root: React.FC = () => (
   <>
     <Composition id="Reel" component={Reel} durationInFrames={DURATION} fps={30} width={1080} height={1920} />
     <Composition id="Autoridad" component={Autoridad} durationInFrames={AUT_DURATION} fps={30} width={1080} height={1920} />
     <Composition id="Dolor" component={Dolor} durationInFrames={DOLOR_DURATION} fps={30} width={1080} height={1920} />
+    <Composition id="Voz" component={Voz} durationInFrames={VOZ_DURATION} fps={30} width={1080} height={1920} />
   </>
 );
