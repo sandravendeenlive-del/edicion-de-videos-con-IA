@@ -94,13 +94,13 @@ const DanceScene: React.FC<{from: number; to: number}> = ({from, to}) => {
   const fr = useCurrentFrame();
   const t = (f(from) + fr) / FPS; // tiempo en el video
   const idx = Math.max(0, Math.min(89, Math.round((t - MATTE_T0) * (30000 / 1001))));
-  const op = interpolate(fr, [0, 4, f(to) - f(from) - 4, f(to) - f(from)], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const op = 1; // corte seco: un fundido mezclaría la toma con zoom y el recorte (se ve doble)
   return (
     <AbsoluteFill style={{opacity: op}}>
-      <AbsoluteFill style={{background: 'radial-gradient(ellipse 80% 60% at 50% 40%, #2a1b3d 0%, #0d0a14 70%)'}} />
-      <TikCard img="dolor/baile1.png" x={-60} y={250} w={430} rot={-8} delay={0} ox={30} />
-      <TikCard img="dolor/baile2.png" x={710} y={210} w={430} rot={7} delay={3} />
-      <TikCard img="dolor/baile2.png" x={330} y={110} w={420} rot={0} delay={6} flip ox={70} />
+      {/* fondo real del cuarto (sin zoom, alineado con el recorte), un poco apagado para que resalten los bailes */}
+      <OffthreadVideo src={staticFile('dolor/aroll.mp4')} muted startFrom={f(from)} style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'brightness(0.82) saturate(0.9)'}} />
+      <TikCard img="dolor/baile1.png" x={-30} y={170} w={440} rot={-7} delay={0} ox={30} />
+      <TikCard img="dolor/baile2.png" x={670} y={150} w={440} rot={7} delay={3} />
       <Hearts />
       <Img src={staticFile(`dolor/matte/f_${String(idx).padStart(3, '0')}.webp`)} style={{position: 'absolute', width: '100%', height: '100%'}} />
     </AbsoluteFill>

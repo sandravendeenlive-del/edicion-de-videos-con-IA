@@ -2,7 +2,7 @@
 
 - Video ya cortado (42,6 s, un solo archivo). Transcripción corregida: "tu bodega", "implementar los live", "EMPRESA".
 - Composición `Dolor` (src/Dolor.tsx), datos en `dolor_words.json`.
-- Pocas imágenes: solo dos de bailes (kie.ai nano-banana) en tarjetas tipo TikTok **detrás** de Sandra durante
+- Pocas imágenes: solo dos de bailes (kie.ai nano-banana), una tarjeta tipo TikTok a cada lado, **detrás** de Sandra y sobre el fondo real del cuarto, durante
   "ni hacer bailecitos en TikTok" (10,7–13,1 s). Sandra se recorta cuadro a cuadro con MODNet (Xenova/modnet, ONNX)
   desde 10,4 s, máscara suavizada entre cuadros y sin el respaldo de la silla (x < 115).
 - Mientras lee el celular (27,8–37,5 s): pantalla negra con lo que dice, en 5 tarjetas.
