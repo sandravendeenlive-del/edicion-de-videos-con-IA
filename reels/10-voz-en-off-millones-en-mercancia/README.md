@@ -11,3 +11,6 @@
   clave, whoosh en cambios, notificación (WhatsApp), ding en el checklist, caja registradora ("cerrando ventas"),
   golpe y taps en el mapa, golpe en "EMPRESA". Mezcla: fondo 23,5 dB bajo la voz, peor 9,8 dB.
 - Efectos nuevos sintetizados: public/notif.wav, public/kaching.wav.
+
+## Versión 2
+- "…no conoces cómo funcionan los live en TikTok" (11,3–15 s): en vez de la pantalla de inicio con las apps, Sandra haciendo un live (grabación 17 desde 28 s, número difuminado, etiqueta "en vivo").

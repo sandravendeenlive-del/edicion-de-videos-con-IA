@@ -228,8 +228,9 @@ const SCENES: Sc[] = [
   {from: 6460, to: 7300, el: () => <Dark><Pop at={2} x={540} y={560}><ChatIcon color="#25d366" size={380} /></Pop><Texts from={6460} to={7300} texts={[{t: 6460, pre: [23], main: [24]}]} /></Dark>},
   {from: 7300, to: 8540, el: () => <Dark><Pop at={2} x={540} y={580}><GroupIcon /></Pop><Texts from={7300} to={8540} texts={[{t: 7300, pre: R(26, 27), main: R(28, 29)}]} /></Dark>},
   {from: 8540, to: 11320, el: () => <Dark><Ceiling from={0} /><Texts from={8540} to={11320} texts={[{t: 8540, pre: [30], main: [31], post: R(32, 38)}]} /></Dark>},
-  {from: 11320, to: 15000, el: (n) => <><Foot src="s18" at={13.2} len={n} ox={55} oy={36} punch={f(14100) - f(11320)} />
-    <Texts from={11320} to={15000} texts={[{t: 11320, pre: R(43, 46), main: R(47, 48)}, {t: 14100, pre: R(49, 51), main: [52], size: 200}]} /></>, whoosh: 0.12},
+  // Sandra haciendo un live (antes: pantalla de inicio con las apps)
+  {from: 11320, to: 15000, el: () => <><Phone src="s17" at={28} label="en vivo" />
+    <Texts from={11320} to={15000} y={1200} texts={[{t: 11320, pre: R(43, 46), main: R(47, 48)}, {t: 14100, pre: R(49, 51), main: [52], size: 200}]} /></>, whoosh: 0.12},
   {from: 15000, to: 18700, el: () => (
     <AbsoluteFill style={{background: 'radial-gradient(ellipse 80% 60% at 50% 40%, #2b2619 0%, #0b0a08 75%)'}}>
       <TikCard img="dolor/baile1.png" x={40} y={170} w={440} rot={-6} delay={0} />
