@@ -16,3 +16,10 @@
 - Textos más cortos: máximo ~4 palabras pequeñas y 1–2 grandes por bloque.
 - Más sonido: `pop.wav` (sintetizado) en cada palabra grande, whoosh en los cambios de escena, taps en el checklist,
   brillo y pops de corazones en los bailes, golpe en "EMPRESA". Mezcla: fondo 27 dB bajo la voz, peor 13 dB.
+
+## Versión 3: estilo de marca (@soy.sandraibanez)
+- Amarillo de la marca #fdf7ad (bloques grandes #f1e38c), medido en capturas de sus videos; reemplaza el naranja.
+- Texto pequeño en Poppins 700 blanco; palabra grande en Poppins 900, MAYÚSCULAS, amarilla; algunas palabras en
+  manuscrita amarilla (Caveat 700): influencer, orgánica, listo. Sombra oscura suave.
+- Fuentes desde npm (@fontsource/poppins, @fontsource/caveat) copiadas a remotion/public/fonts/.
+- Arreglo: "influencer" no aparecía (caía justo en el corte a los bailes); ahora sale sobre los bailes.

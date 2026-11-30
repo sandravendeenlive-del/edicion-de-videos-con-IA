@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, Easing, getInputProps} from 'remotion';
+import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, Easing, getInputProps, delayRender, continueRender} from 'remotion';
 import data from './dolor_words.json';
 
 /* Reel 9 — "Dolor": canal de ventas con lives en TikTok.
@@ -7,8 +7,11 @@ import data from './dolor_words.json';
 
 const FPS = 30;
 const SANS = 'Inter';
-const SERIF = "'Instrument Serif'";
-const ACCENT = '#ff8a3d';
+const POP = 'Poppins';
+const SCRIPT = 'Caveat';
+const YELLOW = '#fdf7ad'; // amarillo de la marca (tomado de los videos de @soy.sandraibanez)
+const YELLOW_D = '#f1e38c'; // amarillo para bloques grandes
+const ACCENT = YELLOW;
 const W = data.words as {w: string; s: number; e: number}[];
 export const DOLOR_DURATION = Math.ceil((data.dur / 1000) * FPS);
 const f = (ms: number) => Math.round((ms / 1000) * FPS);
@@ -17,31 +20,50 @@ const R = (a: number, b: number) => Array.from({length: b - a + 1}, (_, k) => a 
 const ease = Easing.bezier(0.22, 1, 0.36, 1);
 const P = getInputProps() as any;
 
+/* ---------- Fuentes de la marca: Poppins (700/800/900) y Caveat (manuscrita) ---------- */
+if (typeof document !== 'undefined' && !document.getElementById('brand-fonts')) {
+  const st = document.createElement('style');
+  st.id = 'brand-fonts';
+  st.textContent = [['Poppins', 700, 'normal', 'poppins-700'], ['Poppins', 800, 'normal', 'poppins-800'], ['Poppins', 900, 'normal', 'poppins-900'],
+    ['Poppins', 800, 'italic', 'poppins-800i'], ['Caveat', 700, 'normal', 'caveat-700']]
+    .map(([fam, w, sty, file]) => `@font-face{font-family:'${fam}';font-weight:${w};font-style:${sty};font-display:block;src:url(${staticFile('fonts/' + file + '.woff2')}) format('woff2');}`).join('');
+  document.head.appendChild(st);
+  const h = delayRender('brand-fonts');
+  Promise.all(['700 40px Poppins', '800 40px Poppins', '900 40px Poppins', 'italic 800 40px Poppins', '700 40px Caveat'].map((x) => document.fonts.load(x, 'ÁÉÍÓÚÑáéíóúñ¿?')))
+    .then(() => continueRender(h)).catch(() => continueRender(h));
+}
+const SHADOW = '0 4px 16px rgba(0,0,0,0.55), 0 1px 3px rgba(0,0,0,0.6)';
+
 /* ---------- Texto sincronizado con la voz ---------- */
-const Wd: React.FC<{i: number; from: number; serif?: boolean; size: number; color: string; weight?: number}> = ({i, from, serif, size, color, weight = 500}) => {
+type Kind = 'small' | 'main' | 'script';
+const Wd: React.FC<{i: number; from: number; kind: Kind; size: number; color: string}> = ({i, from, kind, size, color}) => {
   const fr = useCurrentFrame();
   const at = ws(i) - from;
   const p = interpolate(fr, [at - 1, at + 3], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease});
-  return <span style={{opacity: p, filter: `blur(${(1 - p) * 5}px)`, display: 'inline-block', fontFamily: serif ? SERIF : SANS, fontSize: size,
-    fontWeight: serif ? 400 : weight, color, letterSpacing: serif ? '-0.035em' : '-0.02em', marginRight: size > 80 ? '0.16em' : '0.24em', whiteSpace: 'pre'}}>{W[i].w}</span>;
+  const st: React.CSSProperties = kind === 'main' ? {fontFamily: POP, fontWeight: 900, textTransform: 'uppercase', letterSpacing: '-0.015em'}
+    : kind === 'script' ? {fontFamily: SCRIPT, fontWeight: 700, letterSpacing: '-0.01em'}
+    : {fontFamily: POP, fontWeight: 700, letterSpacing: '-0.01em'};
+  return <span style={{...st, opacity: p, filter: `blur(${(1 - p) * 5}px)`, display: 'inline-block', fontSize: size, color,
+    marginRight: kind === 'small' ? '0.22em' : '0.18em', whiteSpace: 'pre'}}>{W[i].w}</span>;
 };
 const txt = (ids?: number[]) => (ids ?? []).map((i) => W[i].w).join(' ');
-type T = {t: number; pre?: number[]; main: number[]; post?: number[]; size?: number; sans?: boolean; color?: string};
-const Stack: React.FC<T & {from: number}> = ({pre, main, post, size: s0 = 220, sans, color = ACCENT, from}) => {
+type T = {t: number; pre?: number[]; main: number[]; post?: number[]; size?: number; sans?: boolean; script?: boolean; color?: string};
+const Stack: React.FC<T & {from: number}> = ({pre, main, post, size: s0 = 180, script, color = YELLOW, from}) => {
   const fr = useCurrentFrame();
-  const sc = interpolate(fr, [ws(main[0]) - from - 1, ws(main[0]) - from + 6], [1.06, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease});
-  const size = Math.min(s0, Math.floor(840 / Math.max(1, txt(main).length * (sans ? 0.78 : 0.42))));
-  const small = Math.max(38, Math.round(size * 0.24));
+  const sc = interpolate(fr, [ws(main[0]) - from - 1, ws(main[0]) - from + 6], [1.08, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease});
+  // ancho máximo 840 px (zona segura de TikTok)
+  const size = Math.min(script ? s0 * 1.25 : s0, Math.floor(840 / Math.max(1, txt(main).length * (script ? 0.43 : 0.74))));
+  const small = Math.max(42, Math.round(Math.min(size, 180) * 0.3));
   return (
-    <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', maxWidth: 840}}>
-      {pre && <div style={{maxWidth: 820, lineHeight: 1.18, marginBottom: Math.round(size * 0.06)}}>{pre.map((i) => <Wd key={i} i={i} from={from} size={small} color="#fff" />)}</div>}
-      <div style={{transform: `scale(${sc})`, whiteSpace: 'nowrap', lineHeight: 0.95}}>{main.map((i) => <Wd key={i} i={i} from={from} serif={!sans} size={size} weight={800} color={color} />)}</div>
-      {post && <div style={{maxWidth: 820, lineHeight: 1.18, marginTop: Math.round(size * 0.1)}}>{post.map((i) => <Wd key={i} i={i} from={from} size={small} color="rgba(255,255,255,0.9)" />)}</div>}
+    <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', maxWidth: 840, textShadow: SHADOW}}>
+      {pre && <div style={{maxWidth: 820, lineHeight: 1.12, marginBottom: Math.round(size * 0.02)}}>{pre.map((i) => <Wd key={i} i={i} from={from} kind="small" size={small} color="#fff" />)}</div>}
+      <div style={{transform: `scale(${sc})`, whiteSpace: 'nowrap', lineHeight: script ? 0.85 : 0.98}}>{main.map((i) => <Wd key={i} i={i} from={from} kind={script ? 'script' : 'main'} size={size} color={color} />)}</div>
+      {post && <div style={{maxWidth: 820, lineHeight: 1.12, marginTop: Math.round(size * 0.06)}}>{post.map((i) => <Wd key={i} i={i} from={from} kind="small" size={small} color="#fff" />)}</div>}
     </div>
   );
 };
 const Place: React.FC<{y: number; children: React.ReactNode; shadow?: boolean}> = ({y, children, shadow = true}) => (
-  <div style={{position: 'absolute', left: 0, right: 0, top: y, display: 'flex', justifyContent: 'center', textShadow: shadow ? '0 2px 28px rgba(0,0,0,0.6)' : 'none'}}>{children}</div>
+  <div style={{position: 'absolute', left: 0, right: 0, top: y, display: 'flex', justifyContent: 'center', textShadow: 'none'}}>{children}</div>
 );
 const Texts: React.FC<{from: number; to: number; texts: T[]; y?: number}> = ({from, to, texts, y = 1000}) => (
   <>
@@ -121,15 +143,15 @@ const Checklist: React.FC<{from: number; items: [number[], number][]}> = ({from,
   return (
     <AbsoluteFill style={{background: '#0b0b0c'}}>
       <AbsoluteFill style={{background: `radial-gradient(ellipse 70% 55% at 50% 50%, ${ACCENT}26, rgba(0,0,0,0.4))`}} />
-      <Place y={420}><div style={{fontFamily: SANS, fontSize: 46, color: 'rgba(255,255,255,0.75)'}}>Con lo que ya tienes:</div></Place>
+      <Place y={420}><div style={{fontFamily: POP, fontWeight: 700, fontSize: 48, color: '#fff'}}>Con lo que ya tienes:</div></Place>
       {items.map(([ids, at], k) => {
         const p = spring({frame: fr - (f(at) - from), fps: FPS, config: {damping: 14, mass: 0.5}});
         return (
           <div key={k} style={{position: 'absolute', left: 150, top: 580 + k * 230, display: 'flex', alignItems: 'center', gap: 36, opacity: Math.min(1, p * 1.4),
             transform: `translateX(${interpolate(p, [0, 1], [-40, 0])}px)`}}>
             <div style={{width: 92, height: 92, borderRadius: 22, background: ACCENT, display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontSize: 64, fontWeight: 800, color: '#0b0b0c', fontFamily: SANS, transform: `scale(${p})`}}>✓</div>
-            <div style={{fontFamily: SERIF, fontSize: 108, color: '#fff', letterSpacing: '-0.03em'}}>{ids.map((i) => W[i].w.replace(/[,.]$/, '')).join(' ')}</div>
+              fontSize: 60, fontWeight: 900, color: '#0b0b0c', fontFamily: POP, transform: `scale(${p})`}}>✓</div>
+            <div style={{fontFamily: POP, fontWeight: 800, fontSize: 78, color: '#fff', letterSpacing: '-0.02em', textTransform: 'uppercase'}}>{ids.map((i) => W[i].w.replace(/[,.]$/, '')).join(' ')}</div>
           </div>
         );
       })}
@@ -150,18 +172,18 @@ const SCENES: Sc[] = [
     {t: 4340, pre: [15], main: [16], post: R(17, 19)},
   ]} />},
   {from: 6580, to: 9140, el: <Texts from={6580} to={9140} texts={[{t: 6580, pre: R(20, 22), main: R(25, 27), size: 200}]} />},
-  {from: 9140, to: DANCE[0], el: <Texts from={9140} to={DANCE[0]} texts={[{t: 9140, pre: R(32, 35), main: [36]}]} />},
+  {from: 9140, to: DANCE[0], el: <Texts from={9140} to={DANCE[0]} texts={[{t: 9140, pre: R(28, 32), main: [33]}]} />},
   {from: DANCE[0], to: DANCE[1], el: (
     <>
       <DanceScene from={DANCE[0]} to={DANCE[1]} />
-      <Texts from={DANCE[0]} to={DANCE[1]} y={1080} texts={[{t: DANCE[0], pre: R(37, 38), main: [39], post: R(40, 41), color: '#fff'}]} />
+      <Texts from={DANCE[0]} to={DANCE[1]} y={1080} texts={[{t: DANCE[0], pre: R(34, 35), main: [36], script: true}, {t: 11440, pre: R(37, 38), main: [39], post: R(40, 41)}]} />
     </>)},
   {from: DANCE[1], to: 14400, el: <Texts from={DANCE[1]} to={14400} texts={[{t: DANCE[1], pre: R(42, 45), main: R(46, 48)}]} />},
   {from: 14400, to: 17640, el: <Texts from={14400} to={17640} texts={[{t: 14400, pre: R(52, 54), main: R(55, 57), post: R(58, 60)}]} />},
   {from: 17640, to: 22020, el: <Checklist from={f(17640)} items={[[[63], 18120], [[65], 18700], [R(67, 68), 19440], [[72], 20740]]} />},
   {from: 22020, to: 24620, el: <Texts from={22020} to={24620} texts={[{t: 22020, pre: R(80, 83), main: [84]}]} />},
   {from: 24620, to: READ[0], el: <Texts from={24620} to={READ[0]} texts={[
-    {t: 24620, pre: R(85, 86), main: [87]},
+    {t: 24620, pre: R(85, 86), main: [87], script: true},
     {t: 25640, pre: R(88, 92), main: [93], post: [94]},
   ]} />},
   {from: READ[0], to: READ[1], el: <BlackRead from={READ[0]} to={READ[1]} texts={[
@@ -176,7 +198,7 @@ const SCENES: Sc[] = [
   ]} />},
   {from: READ[1], to: 42600, el: <Texts from={READ[1]} to={42600} texts={[
     {t: READ[1], pre: [128], main: [129], post: R(131, 134), sans: true, size: 190},
-    {t: 39580, pre: R(137, 140), main: [141]},
+    {t: 39580, pre: R(137, 140), main: [141], script: true},
     {t: 41420, pre: [142], main: R(143, 145)},
   ]} />},
 ];
@@ -213,7 +235,7 @@ const Cam: React.FC<{children: React.ReactNode}> = ({children}) => {
 /* ---------- Audio ---------- */
 const MUS = Number(P.MUS ?? 1.6);
 const SFX = Number(P.SFX ?? 1);
-const POPS = [6, 14, 16, 27, 36, 48, 57, 84, 87, 93, 99, 102, 105, 108, 115, 119, 121, 127, 141, 145];
+const POPS = [6, 14, 16, 27, 33, 36, 48, 57, 84, 87, 93, 99, 102, 105, 108, 115, 119, 121, 127, 141, 145];
 const WHOOSH: [number, number][] = [[10700, 0.14], [13100, 0.08], [17640, 0.12], [22020, 0.08], [27800, 0.12]];
 const voiceAt = (ms: number) => W.some((w) => ms >= w.s - 250 && ms <= w.e + 300);
 const duck = (fr: number) => {
