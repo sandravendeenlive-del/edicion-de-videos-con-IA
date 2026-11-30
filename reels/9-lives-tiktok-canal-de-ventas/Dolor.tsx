@@ -30,7 +30,7 @@ type T = {t: number; pre?: number[]; main: number[]; post?: number[]; size?: num
 const Stack: React.FC<T & {from: number}> = ({pre, main, post, size: s0 = 220, sans, color = ACCENT, from}) => {
   const fr = useCurrentFrame();
   const sc = interpolate(fr, [ws(main[0]) - from - 1, ws(main[0]) - from + 6], [1.06, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease});
-  const size = Math.min(s0, Math.floor(840 / Math.max(1, txt(main).length * (sans ? 0.6 : 0.42))));
+  const size = Math.min(s0, Math.floor(840 / Math.max(1, txt(main).length * (sans ? 0.78 : 0.42))));
   const small = Math.max(38, Math.round(size * 0.24));
   return (
     <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', maxWidth: 840}}>
