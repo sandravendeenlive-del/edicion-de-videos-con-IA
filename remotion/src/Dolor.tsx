@@ -137,6 +137,68 @@ const BlackRead: React.FC<{from: number; to: number; texts: T[]}> = ({from, to, 
   </AbsoluteFill>
 );
 
+
+/* ---------- Mapa conceptual: "para que esto funcione necesitas…" ---------- */
+const MindMap: React.FC<{from: number; to: number}> = ({from, to}) => {
+  const fr = useCurrentFrame();
+  const cx = 540, cy = 930;
+  const center = spring({frame: fr - (ws(99) - from), fps: FPS, config: {damping: 13, mass: 0.6}});
+  const nodes: {at: number; x: number; y: number; lines: string[]}[] = [
+    {at: ws(102), x: 540, y: 560, lines: ['ESTRATEGIA']},
+    {at: ws(104), x: 285, y: 1320, lines: ['EQUIPO', 'CAPACITADO']},
+    {at: ws(108), x: 795, y: 1320, lines: ['ESTRUCTURA', 'COMERCIAL']},
+  ];
+  return (
+    <AbsoluteFill style={{background: '#000'}}>
+      <AbsoluteFill style={{background: `radial-gradient(ellipse 60% 45% at 50% 48%, ${YELLOW}1f, rgba(0,0,0,0))`}} />
+      {/* frase de arriba, sincronizada con la voz */}
+      <Place y={230}><div style={{maxWidth: 820, textAlign: 'center', lineHeight: 1.15, textShadow: SHADOW}}>{R(95, 101).map((i) => <Wd key={i} i={i} from={from} kind="small" size={48} color="#fff" />)}</div></Place>
+      <svg width={1080} height={1920} style={{position: 'absolute'}}>
+        {nodes.map((n, k) => {
+          const p = interpolate(fr, [n.at - from - 2, n.at - from + 7], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease});
+          return <line key={k} x1={cx} y1={cy} x2={cx + (n.x - cx) * p} y2={cy + (n.y - cy) * p} stroke={YELLOW} strokeWidth={6} strokeLinecap="round" opacity={0.9} />;
+        })}
+      </svg>
+      {/* nodo central */}
+      <div style={{position: 'absolute', left: cx - 230, top: cy - 85, width: 460, height: 170, borderRadius: 85, background: YELLOW, display: 'flex',
+        alignItems: 'center', justifyContent: 'center', transform: `scale(${center})`, boxShadow: `0 0 60px ${YELLOW}55`}}>
+        <div style={{fontFamily: POP, fontWeight: 900, fontSize: 56, color: '#111', textAlign: 'center', lineHeight: 1}}>QUE<br />FUNCIONE</div>
+      </div>
+      {nodes.map((n, k) => {
+        const p = spring({frame: fr - (n.at - from) - 4, fps: FPS, config: {damping: 12, mass: 0.55}});
+        return (
+          <div key={k} style={{position: 'absolute', left: n.x - 220, top: n.y - 80, width: 440, height: 160, borderRadius: 26, border: `5px solid ${YELLOW}`,
+            background: '#111', display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: Math.min(1, p * 1.5), transform: `scale(${p})`}}>
+            <div style={{fontFamily: POP, fontWeight: 900, fontSize: n.lines.length > 1 ? 50 : 60, color: '#fff', textAlign: 'center', lineHeight: 1.05}}>
+              {n.lines.map((l, j) => <div key={j}>{l}</div>)}
+            </div>
+          </div>
+        );
+      })}
+      <Grain o={0.25} />
+    </AbsoluteFill>
+  );
+};
+
+/* ---------- Video de apoyo en superposición (tipo celular) sobre la pantalla negra ---------- */
+const Overlay: React.FC<{src: string; startFrom: number; label: string; texts: T[]; from: number; to: number}> = ({src, startFrom, label, texts, from, to}) => {
+  const fr = useCurrentFrame();
+  const p = spring({frame: fr, fps: FPS, config: {damping: 14, mass: 0.6}});
+  const w = 470, h = Math.round(w * 1564 / 720);
+  return (
+    <AbsoluteFill style={{background: '#000'}}>
+      <AbsoluteFill style={{background: `radial-gradient(ellipse 60% 40% at 50% 32%, ${YELLOW}1a, rgba(0,0,0,0))`}} />
+      <div style={{position: 'absolute', left: (1080 - w) / 2, top: 110, width: w, height: h, borderRadius: 40, overflow: 'hidden', border: '7px solid #1c1c1c',
+        boxShadow: '0 30px 90px rgba(0,0,0,0.7)', transform: `translateY(${interpolate(p, [0, 1], [60, 0])}px) scale(${interpolate(p, [0, 1], [0.88, 1])})`, opacity: Math.min(1, p * 1.6)}}>
+        <OffthreadVideo src={staticFile(src)} muted startFrom={Math.round(startFrom * FPS)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+      </div>
+      <div style={{position: 'absolute', left: (1080 - w) / 2 - 20, top: 80, padding: '10px 22px', borderRadius: 999, background: YELLOW, fontFamily: POP, fontWeight: 800,
+        fontSize: 34, color: '#111', transform: `scale(${p}) rotate(-3deg)`}}>{label}</div>
+      <Texts from={from} to={to} texts={texts} y={1180} />
+    </AbsoluteFill>
+  );
+};
+
 /* ---------- Checklist: lo que ya tienes ---------- */
 const Checklist: React.FC<{from: number; items: [number[], number][]}> = ({from, items}) => {
   const fr = useCurrentFrame();
@@ -186,16 +248,12 @@ const SCENES: Sc[] = [
     {t: 24620, pre: R(85, 86), main: [87], script: true},
     {t: 25640, pre: R(88, 92), main: [93], post: [94]},
   ]} />},
-  {from: READ[0], to: READ[1], el: <BlackRead from={READ[0]} to={READ[1]} texts={[
-    {t: READ[0], pre: R(95, 98), main: [99], color: '#fff'},
-    {t: 29080, pre: R(100, 101), main: [102], color: ACCENT},
-    {t: 30580, pre: R(103, 104), main: [105], color: '#fff'},
-    {t: 31540, pre: R(106, 107), main: [108], post: [109], color: ACCENT},
-    {t: 32960, pre: R(110, 113), main: R(114, 115), color: '#fff'},
-    {t: 34460, pre: R(116, 118), main: [119], color: '#fff'},
-    {t: 35220, pre: [120], main: [121], post: [122], color: ACCENT},
-    {t: 36360, pre: R(123, 124), main: R(125, 127), color: '#fff'},
-  ]} />},
+  // mientras lee el celular: mapa conceptual y dos videos de apoyo sobre negro
+  {from: READ[0], to: 32960, el: <MindMap from={f(READ[0])} to={f(32960)} />},
+  {from: 32960, to: 34460, el: <Overlay src="dolor/ov_camara.mp4" startFrom={1.0} label="improvisado" from={32960} to={34460}
+    texts={[{t: 32960, pre: R(110, 113), main: R(114, 115), color: '#fff'}]} />},
+  {from: 34460, to: READ[1], el: <Overlay src="dolor/ov_canal.mp4" startFrom={0.5} label="con estructura" from={34460} to={READ[1]}
+    texts={[{t: 34460, pre: R(116, 118), main: [119], color: '#fff'}, {t: 35220, pre: [120], main: [121], post: [122]}, {t: 36360, pre: R(123, 124), main: R(125, 127)}]} />},
   {from: READ[1], to: 42600, el: <Texts from={READ[1]} to={42600} texts={[
     {t: READ[1], pre: [128], main: [129], post: R(131, 134), sans: true, size: 190},
     {t: 39580, pre: R(137, 140), main: [141], script: true},
@@ -234,9 +292,10 @@ const Cam: React.FC<{children: React.ReactNode}> = ({children}) => {
 
 /* ---------- Audio ---------- */
 const MUS = Number(P.MUS ?? 1.6);
-const SFX = Number(P.SFX ?? 1);
-const POPS = [6, 14, 16, 27, 33, 36, 48, 57, 84, 87, 93, 99, 102, 105, 108, 115, 119, 121, 127, 141, 145];
-const WHOOSH: [number, number][] = [[10700, 0.14], [13100, 0.08], [17640, 0.12], [22020, 0.08], [27800, 0.12]];
+const SFX = Number(P.SFX ?? 1.7); // +4,6 dB respecto a la versión anterior
+const POPS = [6, 14, 16, 27, 33, 36, 48, 57, 84, 87, 93, 115, 119, 121, 127, 141, 145];
+// [instante, volumen, cuadros de anticipación]: sin anticipación donde la voz sigue hasta el corte
+const WHOOSH: [number, number, number][] = [[10700, 0.12, 6], [13100, 0.08, 6], [17640, 0.12, 6], [22020, 0.08, 6], [27800, 0.14, 6], [32960, 0.14, 0], [34460, 0.14, 0]];
 const voiceAt = (ms: number) => W.some((w) => ms >= w.s - 250 && ms <= w.e + 300);
 const duck = (fr: number) => {
   let acc = 0;
@@ -259,14 +318,17 @@ export const Dolor: React.FC = () => (
     {/* pop suave en cada palabra grande */}
     {POPS.map((i) => <Sequence key={`p${i}`} from={ws(i)} durationInFrames={8}><Audio src={staticFile('pop.wav')} volume={0.05 * SFX} /></Sequence>)}
     {/* whoosh en los cambios de escena */}
-    {WHOOSH.map(([t, v]) => <Sequence key={`w${t}`} from={Math.max(0, f(t) - 6)} durationInFrames={24}><Audio src={staticFile('air.wav')} volume={v * SFX} /></Sequence>)}
+    {WHOOSH.map(([t, v, pre]) => <Sequence key={`w${t}`} from={Math.max(0, f(t) - pre + 1)} durationInFrames={24}><Audio src={staticFile('air.wav')} volume={v * SFX} /></Sequence>)}
     {/* checklist */}
     {[18120, 18700, 19440, 20740].map((t) => <Sequence key={t} from={f(t)} durationInFrames={12}><Audio src={staticFile('tap.wav')} volume={0.12 * SFX} /></Sequence>)}
     {/* bailes: brillo y corazones */}
-    <Sequence from={f(DANCE[0])} durationInFrames={60}><Audio src={staticFile('shimmer.wav')} volume={0.08 * SFX} /></Sequence>
+    <Sequence from={f(DANCE[0])} durationInFrames={60}><Audio src={staticFile('shimmer.wav')} volume={0.05 * SFX} /></Sequence>
     {[8, 18, 28, 40, 52].map((k) => <Sequence key={`h${k}`} from={f(DANCE[0]) + k} durationInFrames={8}><Audio src={staticFile('pop.wav')} volume={0.03 * SFX} /></Sequence>)}
     {/* llamado a la acción: whoosh justo en el corte (la voz no hace pausa antes) y golpe en EMPRESA */}
     <Sequence from={f(37500) + 2} durationInFrames={24}><Audio src={staticFile('air.wav')} volume={0.07 * SFX} /></Sequence>
-    <Sequence from={ws(129) - 1} durationInFrames={60}><Audio src={staticFile('hit.wav')} volume={0.05 * SFX} /></Sequence>
+    <Sequence from={ws(129) - 1} durationInFrames={60}><Audio src={staticFile('hit.wav')} volume={0.08 * SFX} /></Sequence>
+    {/* mapa conceptual: golpe en el centro y tap en cada rama */}
+    <Sequence from={ws(99)} durationInFrames={40}><Audio src={staticFile('hit.wav')} volume={0.05 * SFX} /></Sequence>
+    {[102, 104, 108].map((i) => <Sequence key={`m${i}`} from={ws(i) + 4} durationInFrames={12}><Audio src={staticFile('tap.wav')} volume={0.2 * SFX} /></Sequence>)}
   </AbsoluteFill>
 );
