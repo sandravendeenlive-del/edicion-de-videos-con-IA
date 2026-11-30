@@ -30,20 +30,20 @@ type T = {t: number; pre?: number[]; main: number[]; post?: number[]; size?: num
 const Stack: React.FC<T & {from: number}> = ({pre, main, post, size: s0 = 220, sans, color = ACCENT, from}) => {
   const fr = useCurrentFrame();
   const sc = interpolate(fr, [ws(main[0]) - from - 1, ws(main[0]) - from + 6], [1.06, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease});
-  const size = Math.min(s0, Math.floor(960 / Math.max(1, txt(main).length * (sans ? 0.6 : 0.42))));
+  const size = Math.min(s0, Math.floor(840 / Math.max(1, txt(main).length * (sans ? 0.6 : 0.42))));
   const small = Math.max(38, Math.round(size * 0.24));
   return (
-    <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', maxWidth: 980}}>
-      {pre && <div style={{maxWidth: 940, lineHeight: 1.18, marginBottom: Math.round(size * 0.06)}}>{pre.map((i) => <Wd key={i} i={i} from={from} size={small} color="#fff" />)}</div>}
+    <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', maxWidth: 840}}>
+      {pre && <div style={{maxWidth: 820, lineHeight: 1.18, marginBottom: Math.round(size * 0.06)}}>{pre.map((i) => <Wd key={i} i={i} from={from} size={small} color="#fff" />)}</div>}
       <div style={{transform: `scale(${sc})`, whiteSpace: 'nowrap', lineHeight: 0.95}}>{main.map((i) => <Wd key={i} i={i} from={from} serif={!sans} size={size} weight={800} color={color} />)}</div>
-      {post && <div style={{maxWidth: 940, lineHeight: 1.18, marginTop: Math.round(size * 0.1)}}>{post.map((i) => <Wd key={i} i={i} from={from} size={small} color="rgba(255,255,255,0.9)" />)}</div>}
+      {post && <div style={{maxWidth: 820, lineHeight: 1.18, marginTop: Math.round(size * 0.1)}}>{post.map((i) => <Wd key={i} i={i} from={from} size={small} color="rgba(255,255,255,0.9)" />)}</div>}
     </div>
   );
 };
 const Place: React.FC<{y: number; children: React.ReactNode; shadow?: boolean}> = ({y, children, shadow = true}) => (
   <div style={{position: 'absolute', left: 0, right: 0, top: y, display: 'flex', justifyContent: 'center', textShadow: shadow ? '0 2px 28px rgba(0,0,0,0.6)' : 'none'}}>{children}</div>
 );
-const Texts: React.FC<{from: number; to: number; texts: T[]; y?: number}> = ({from, to, texts, y = 1240}) => (
+const Texts: React.FC<{from: number; to: number; texts: T[]; y?: number}> = ({from, to, texts, y = 1000}) => (
   <>
     {texts.map((t, k) => {
       const end = k + 1 < texts.length ? texts[k + 1].t : to;
@@ -111,7 +111,7 @@ const DanceScene: React.FC<{from: number; to: number}> = ({from, to}) => {
 const BlackRead: React.FC<{from: number; to: number; texts: T[]}> = ({from, to, texts}) => (
   <AbsoluteFill style={{background: '#000'}}>
     <Grain o={0.25} />
-    <Texts from={from} to={to} texts={texts} y={760} />
+    <Texts from={from} to={to} texts={texts} y={720} />
   </AbsoluteFill>
 );
 
@@ -143,27 +143,42 @@ type Sc = {from: number; to: number; el: React.ReactNode};
 const DANCE = [10700, 13100];
 const READ = [27800, 37500];
 const SCENES: Sc[] = [
-  {from: 0, to: 6580, el: <Texts from={0} to={6580} texts={[{t: 0, pre: R(0, 5), main: [6]}, {t: 2260, pre: R(7, 13), main: [14], post: R(15, 19)}]} />},
-  {from: 6580, to: 9140, el: <Texts from={6580} to={9140} texts={[{t: 6580, pre: R(20, 24), main: R(25, 27), size: 200}]} />},
-  {from: 9140, to: DANCE[0], el: <Texts from={9140} to={DANCE[0]} texts={[{t: 9140, pre: R(28, 35), main: [36]}]} />},
+  // textos cortos: máximo ~4 palabras pequeñas y 1–2 grandes
+  {from: 0, to: 6580, el: <Texts from={0} to={6580} texts={[
+    {t: 0, pre: R(3, 5), main: [6]},
+    {t: 2260, pre: R(8, 11), main: R(12, 14)},
+    {t: 4340, pre: [15], main: [16], post: R(17, 19)},
+  ]} />},
+  {from: 6580, to: 9140, el: <Texts from={6580} to={9140} texts={[{t: 6580, pre: R(20, 22), main: R(25, 27), size: 200}]} />},
+  {from: 9140, to: DANCE[0], el: <Texts from={9140} to={DANCE[0]} texts={[{t: 9140, pre: R(32, 35), main: [36]}]} />},
   {from: DANCE[0], to: DANCE[1], el: (
     <>
       <DanceScene from={DANCE[0]} to={DANCE[1]} />
-      <Texts from={DANCE[0]} to={DANCE[1]} y={1450} texts={[{t: DANCE[0], pre: R(37, 38), main: [39], post: R(40, 41), color: '#fff'}]} />
+      <Texts from={DANCE[0]} to={DANCE[1]} y={1080} texts={[{t: DANCE[0], pre: R(37, 38), main: [39], post: R(40, 41), color: '#fff'}]} />
     </>)},
   {from: DANCE[1], to: 14400, el: <Texts from={DANCE[1]} to={14400} texts={[{t: DANCE[1], pre: R(42, 45), main: R(46, 48)}]} />},
-  {from: 14400, to: 17640, el: <Texts from={14400} to={17640} texts={[{t: 14400, pre: R(49, 54), main: R(55, 57), post: R(58, 60)}]} />},
+  {from: 14400, to: 17640, el: <Texts from={14400} to={17640} texts={[{t: 14400, pre: R(52, 54), main: R(55, 57), post: R(58, 60)}]} />},
   {from: 17640, to: 22020, el: <Checklist from={f(17640)} items={[[[63], 18120], [[65], 18700], [R(67, 68), 19440], [[72], 20740]]} />},
-  {from: 22020, to: 24620, el: <Texts from={22020} to={24620} texts={[{t: 22020, pre: R(76, 83), main: [84]}]} />},
-  {from: 24620, to: READ[0], el: <Texts from={24620} to={READ[0]} texts={[{t: 24620, pre: R(85, 86), main: [87], post: R(88, 94)}]} />},
+  {from: 22020, to: 24620, el: <Texts from={22020} to={24620} texts={[{t: 22020, pre: R(80, 83), main: [84]}]} />},
+  {from: 24620, to: READ[0], el: <Texts from={24620} to={READ[0]} texts={[
+    {t: 24620, pre: R(85, 86), main: [87]},
+    {t: 25640, pre: R(88, 92), main: [93], post: [94]},
+  ]} />},
   {from: READ[0], to: READ[1], el: <BlackRead from={READ[0]} to={READ[1]} texts={[
-    {t: READ[0], pre: R(95, 101), main: [102], color: '#fff'},
+    {t: READ[0], pre: R(95, 98), main: [99], color: '#fff'},
+    {t: 29080, pre: R(100, 101), main: [102], color: ACCENT},
     {t: 30580, pre: R(103, 104), main: [105], color: '#fff'},
     {t: 31540, pre: R(106, 107), main: [108], post: [109], color: ACCENT},
     {t: 32960, pre: R(110, 113), main: R(114, 115), color: '#fff'},
-    {t: 34460, pre: R(116, 120), main: [121], post: R(122, 127), color: ACCENT},
+    {t: 34460, pre: R(116, 118), main: [119], color: '#fff'},
+    {t: 35220, pre: [120], main: [121], post: [122], color: ACCENT},
+    {t: 36360, pre: R(123, 124), main: R(125, 127), color: '#fff'},
   ]} />},
-  {from: READ[1], to: 42600, el: <Texts from={READ[1]} to={42600} texts={[{t: READ[1], pre: [128], main: [129], post: R(130, 134), sans: true, size: 190}, {t: 39580, pre: R(135, 142), main: R(143, 145)}]} />},
+  {from: READ[1], to: 42600, el: <Texts from={READ[1]} to={42600} texts={[
+    {t: READ[1], pre: [128], main: [129], post: R(131, 134), sans: true, size: 190},
+    {t: 39580, pre: R(137, 140), main: [141]},
+    {t: 41420, pre: [142], main: R(143, 145)},
+  ]} />},
 ];
 
 /* ---------- Cámara: corte seco abierto / primer plano cada ~3 s ---------- */
@@ -197,6 +212,9 @@ const Cam: React.FC<{children: React.ReactNode}> = ({children}) => {
 
 /* ---------- Audio ---------- */
 const MUS = Number(P.MUS ?? 1.6);
+const SFX = Number(P.SFX ?? 1);
+const POPS = [6, 14, 16, 27, 36, 48, 57, 84, 87, 93, 99, 102, 105, 108, 115, 119, 121, 127, 141, 145];
+const WHOOSH: [number, number][] = [[10700, 0.14], [13100, 0.08], [17640, 0.12], [22020, 0.08], [27800, 0.12]];
 const voiceAt = (ms: number) => W.some((w) => ms >= w.s - 250 && ms <= w.e + 300);
 const duck = (fr: number) => {
   let acc = 0;
@@ -216,8 +234,17 @@ export const Dolor: React.FC = () => (
     {SCENES.map((s, k) => <Sequence key={k} from={f(s.from)} durationInFrames={f(s.to) - f(s.from)}>{s.el}</Sequence>)}
 
     <Audio src={staticFile('dolor_music.wav')} volume={(fr) => duck(fr)} />
-    <Sequence from={f(DANCE[0]) - 6} durationInFrames={24}><Audio src={staticFile('air.wav')} volume={0.14} /></Sequence>
-    <Sequence from={f(READ[0]) - 4} durationInFrames={24}><Audio src={staticFile('air.wav')} volume={0.1} /></Sequence>
-    {[18120, 18700, 19440, 20740].map((t) => <Sequence key={t} from={f(t)} durationInFrames={10}><Audio src={staticFile('tap.wav')} volume={0.03} /></Sequence>)}
+    {/* pop suave en cada palabra grande */}
+    {POPS.map((i) => <Sequence key={`p${i}`} from={ws(i)} durationInFrames={8}><Audio src={staticFile('pop.wav')} volume={0.05 * SFX} /></Sequence>)}
+    {/* whoosh en los cambios de escena */}
+    {WHOOSH.map(([t, v]) => <Sequence key={`w${t}`} from={Math.max(0, f(t) - 6)} durationInFrames={24}><Audio src={staticFile('air.wav')} volume={v * SFX} /></Sequence>)}
+    {/* checklist */}
+    {[18120, 18700, 19440, 20740].map((t) => <Sequence key={t} from={f(t)} durationInFrames={12}><Audio src={staticFile('tap.wav')} volume={0.12 * SFX} /></Sequence>)}
+    {/* bailes: brillo y corazones */}
+    <Sequence from={f(DANCE[0])} durationInFrames={60}><Audio src={staticFile('shimmer.wav')} volume={0.08 * SFX} /></Sequence>
+    {[8, 18, 28, 40, 52].map((k) => <Sequence key={`h${k}`} from={f(DANCE[0]) + k} durationInFrames={8}><Audio src={staticFile('pop.wav')} volume={0.03 * SFX} /></Sequence>)}
+    {/* llamado a la acción: whoosh justo en el corte (la voz no hace pausa antes) y golpe en EMPRESA */}
+    <Sequence from={f(37500) + 2} durationInFrames={24}><Audio src={staticFile('air.wav')} volume={0.07 * SFX} /></Sequence>
+    <Sequence from={ws(129) - 1} durationInFrames={60}><Audio src={staticFile('hit.wav')} volume={0.05 * SFX} /></Sequence>
   </AbsoluteFill>
 );
