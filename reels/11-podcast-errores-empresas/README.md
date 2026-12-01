@@ -1,0 +1,13 @@
+# 11 · Escena tipo podcast: "¿Cuál es uno de los errores…?" (carpeta "Dolor 3")
+
+- Bruto de 4:41 → corte de 86 s (`plan_corte.py`). Se quitaron silencios, la toma "Ey", y las repeticiones:
+  "Te estoy hablando de un nuevo canal…" (3 tomas, se usa la última), "Y es así como los empresarios…" (2),
+  "y sobre todo armando un ecosistema…" (2), "estrategia / estructura / equipo" (4) y el cierre (7, se usa la última, mirando a cámara).
+- Estudio: repisa flotante con planta, libros, lámpara cálida y cuadro en la pared izquierda (perspectiva suave, sombra y
+  brillo de la lámpara) + micrófono de podcast en brazo articulado entrando desde arriba a la izquierda, a la altura de la boca
+  y sin tocar la cara (`capa_estudio.py`, parámetros {"sw":600,"sy":350,"mw":470,"rot":-14,"mx":-150,"my":590}).
+  Se verificó con MODNet que Sandra nunca entra en la zona de la repisa (su cabeza llega hasta y=543).
+  Imágenes: kie.ai nano-banana + recraft/remove-background (10 créditos).
+- Edición `Podcast` (src/Podcast.tsx): textos de marca, cortes abierto/primer plano cada ~3 s, bailes de TikTok, checklist,
+  mapa conceptual y videos de apoyo "improvisado" / "con estructura" (reutilizados del reel 9).
+- Mezcla: fondo 27,2 dB bajo la voz, peor 10,1 dB.
