@@ -29,3 +29,4 @@
 - Base: el corte que subió Sandra a "Dolor 3" (copy_BEA34BBB…, 79,9 s, sin "videítos"). Se recortó el silencio de 1 s antes de "Comenta EMPRESA" (73,21 → 73,95 s) → 78,8 s. El "¡Gracias!" del final era un error del transcriptor (silencio).
 - Palabras alineadas al nuevo corte (270/270); las de "videítos" quedan fuera de pantalla. Todos los tiempos del guion se reubicaron anclados a sus palabras.
 - Mezcla: fondo 27,1 dB bajo la voz, peor 11,4 dB. Sin micrófono.
+- v5.1: se quitó el live de otra persona en "prender una cámara y hacer el ridículo" (riesgo de denuncia); ahí queda Sandra a cámara con el texto.

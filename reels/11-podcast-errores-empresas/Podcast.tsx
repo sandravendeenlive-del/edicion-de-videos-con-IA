@@ -215,7 +215,7 @@ const TEXTS_END: T[] = [
 ];
 
 /* ---------- Cámara: corte seco abierto / primer plano cada ~3 s ---------- */
-const AROLL: [number, number, number][] = [[0, MAP[0], 5], [OV2[1], DUR + 400, 262]];
+const AROLL: [number, number, number][] = [[0, MAP[0], 5], [OV1[0], OV1[1], 231], [OV2[1], DUR + 400, 262]];
 type Shot = {a: number; b: number; close: boolean; punch?: number};
 const SHOTS: Shot[] = (() => {
   const out: Shot[] = [];
@@ -257,7 +257,7 @@ const S: [string, number, number, number][] = [ // [archivo, ms, volumen, cuadro
   ['air', CHIPS[0], 0.1, 24], ['correct', W[147].s, 0.07, 24], ['correct', W[149].s, 0.07, 24], ['correct', W[151].s, 0.07, 24], ['correct', W[158].s, 0.07, 24],
   ['air', DANCE[0], 0.1, 24], ['shimmer', DANCE[0], 0.04, 50],
   ['air', MAP[0], 0.1, 24], ['hit', W[209].s, 0.05, 40], ['tap', W[217].s + 130, 0.1, 12], ['tap', W[219].s + 130, 0.1, 12], ['tap', W[223].s + 130, 0.1, 12],
-  ['air', OV1[0], 0.12, 24], ['wrong', W[235].s, 0.05, 20], ['air', OV2[0], 0.12, 24], ['kaching', W[254].s, 0.06, 30], ['hit', W[262].s, 0.07, 50],
+  ['wrong', W[235].s, 0.05, 20], ['air', OV2[0], 0.12, 24], ['kaching', W[254].s, 0.06, 30], ['hit', W[262].s, 0.07, 50],
 ];
 
 export const Podcast: React.FC = () => (
@@ -281,10 +281,7 @@ export const Podcast: React.FC = () => (
     <Sequence from={f(MAP[0])} durationInFrames={f(MAP[1]) - f(MAP[0])}>
       <MindMap from={f(MAP[0])} pre={R(203, 209)} center={209} nodes={[[217, ['ESTRATEGIA']], [219, ['ESTRUCTURA', 'COMERCIAL']], [223, ['EQUIPO', 'CAPACITADO']]]} />
     </Sequence>
-    <Sequence from={f(OV1[0])} durationInFrames={f(OV1[1]) - f(OV1[0])}>
-      <Overlay src="ov_camara.mp4" startFrom={1.0} label="improvisado" />
-    </Sequence>
-    <Texts texts={[{t: OV1[0], pre: R(225, 228), main: R(229, 231)}, {t: W[232].s, pre: R(232, 234), main: [235], script: true}]} to={OV1[1]} y={1180} />
+    <Texts texts={[{t: OV1[0], pre: R(225, 228), main: R(229, 231)}, {t: W[232].s, pre: R(232, 234), main: [235], script: true}]} to={OV1[1]} y={1010} />
     <Sequence from={f(OV2[0])} durationInFrames={f(OV2[1]) - f(OV2[0])}>
       <Overlay src="ov_canal.mp4" startFrom={0.5} label="con estructura" />
     </Sequence>
