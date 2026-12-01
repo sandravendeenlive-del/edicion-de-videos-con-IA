@@ -117,12 +117,12 @@ const HalfPrice: React.FC<{at: number}> = ({at}) => {
   const p = spring({frame: fr - at, fps: FPS, config: {damping: 11, mass: 0.5}});
   const x = interpolate(fr, [at + 14, at + 22], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease});
   return (
-    <div style={{position: 'absolute', left: 540 - 230, top: 330, width: 460, height: 260, transform: `scale(${p}) rotate(-6deg)`, opacity: Math.min(1, p * 1.5)}}>
+    <div style={{position: 'absolute', left: 540 - 200, top: 700, width: 400, height: 226, transform: `scale(${p}) rotate(-6deg)`, opacity: Math.min(1, p * 1.5)}}>
       <div style={{width: '100%', height: '100%', borderRadius: 30, background: '#ff4b3e', display: 'flex', alignItems: 'center', justifyContent: 'center',
-        fontFamily: POP, fontWeight: 900, fontSize: 150, color: '#fff', boxShadow: '0 20px 60px rgba(0,0,0,0.5)'}}>-50%</div>
-      <svg width={460} height={260} style={{position: 'absolute', top: 0, left: 0}}>
-        <line x1={20} y1={20} x2={20 + 420 * x} y2={20 + 220 * x} stroke="#111" strokeWidth={22} strokeLinecap="round" />
-        <line x1={440} y1={20} x2={440 - 420 * x} y2={20 + 220 * x} stroke="#111" strokeWidth={22} strokeLinecap="round" />
+        fontFamily: POP, fontWeight: 900, fontSize: 130, color: '#fff', boxShadow: '0 20px 60px rgba(0,0,0,0.5)'}}>-50%</div>
+      <svg width={400} height={226} style={{position: 'absolute', top: 0, left: 0}}>
+        <line x1={18} y1={18} x2={18 + 364 * x} y2={18 + 190 * x} stroke="#111" strokeWidth={22} strokeLinecap="round" />
+        <line x1={382} y1={18} x2={382 - 364 * x} y2={18 + 190 * x} stroke="#111" strokeWidth={22} strokeLinecap="round" />
       </svg>
     </div>
   );
@@ -145,7 +145,7 @@ const Margin: React.FC<{at: number}> = ({at}) => {
   const p = spring({frame: fr - at, fps: FPS, config: {damping: 200}, durationInFrames: 10});
   const g = interpolate(fr, [at + 6, at + 34], [0.15, 0.85], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
   return (
-    <div style={{position: 'absolute', left: 140, top: 330, width: 800, opacity: p, transform: `translateY(${(1 - p) * 30}px)`}}>
+    <div style={{position: 'absolute', left: 140, top: 790, width: 800, opacity: p, transform: `translateY(${(1 - p) * 30}px)`}}>
       <div style={{fontFamily: POP, fontWeight: 800, fontSize: 44, color: '#fff', textShadow: SHADOW, marginBottom: 14}}>Margen de ganancia</div>
       <div style={{height: 70, borderRadius: 35, background: 'rgba(0,0,0,0.55)', border: `4px solid ${YELLOW}`, overflow: 'hidden'}}>
         <div style={{width: `${g * 100}%`, height: '100%', background: YELLOW, borderRadius: 35}} />
@@ -254,6 +254,8 @@ const SCENES: Sc[] = [
 /* ---------- Cámara en las tomas de Sandra: corte seco abierto / primer plano cada ~3 s ---------- */
 const AROLL = SCENES.filter((s) => s.aroll).map((s) => [s.from, s.to] as [number, number]);
 type Shot = {a: number; b: number; close: boolean};
+// escenas con gráfico (-50 %, margen): siempre plano abierto para que el gráfico quede en el pecho y no tape la cara
+const WIDE: [number, number][] = [[26000, 30520], [33240, 37140]];
 const SHOTS: Shot[] = (() => {
   const out: Shot[] = [];
   for (const [a, b] of AROLL) {
@@ -266,6 +268,7 @@ const SHOTS: Shot[] = (() => {
     }
     out.push({a: t, b, close});
   }
+  for (const sh of out) if (WIDE.some(([a, b]) => sh.a < b && sh.b > a)) sh.close = false;
   return out;
 })();
 const Cam: React.FC<{children: React.ReactNode}> = ({children}) => {

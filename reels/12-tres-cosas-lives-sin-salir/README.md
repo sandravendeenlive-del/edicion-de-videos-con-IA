@@ -16,3 +16,4 @@
 - Encuadre de Sandra subido: translateY(-260 px) + scale(1,15) desde arriba (se recorta pared vacía), así los subtítulos quedan en el pecho y no tapan la cara.
 - "TRES COSAS" (5,6–6,76 s) y luego Sandra con "que necesitas para implementar los lives… sin que tú salgas en la cámara".
 - Mezcla: fondo 27,8 dB bajo la voz; peor 6,2 dB (ding del rol 4/4 en la pausa).
+- v3: "-50 %" y barra de margen bajados al pecho (top 700 y 790) y plano abierto fijo mientras están en pantalla, para no tapar la cara.
