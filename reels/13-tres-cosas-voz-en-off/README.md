@@ -12,3 +12,4 @@
 - Tomas distintas a las del reel 12: video de la importadora de juguetes (aut = src_blur del reel 7, número difuminado), c03, c08, c09, c11, s14, s17 y partes no usadas de a01 (8,8 s) y a03 (3,4 s).
 - "Responder los mensajes": ícono de chat (no hay otra toma de WhatsApp).
 - Comentarios con nombres de personas difuminados (BlurBox con backdrop-filter) en aut 23,6 s, s14 y s17.
+- v3: números 1-2-3 centrados en la pantalla (círculo en y 580–1000, título en y 1080) y sin música de fondo (solo voz y efectos).

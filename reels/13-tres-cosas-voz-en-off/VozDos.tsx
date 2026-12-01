@@ -102,12 +102,12 @@ const PointCard: React.FC<{n: number; from: number; title: number[]}> = ({n, fro
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{background: 'radial-gradient(ellipse 70% 50% at 50% 42%, rgba(0,0,0,0.35), rgba(0,0,0,0.75))'}} />
-      <Place y={300}><div style={{fontFamily: POP, fontWeight: 800, fontSize: 46, letterSpacing: '0.3em', color: '#fff', textShadow: SHADOW, opacity: ring}}>NÚMERO</div></Place>
-      <div style={{position: 'absolute', left: 540 - 210, top: 380, width: 420, height: 420, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${p})`}}>
+      <Place y={500}><div style={{fontFamily: POP, fontWeight: 800, fontSize: 46, letterSpacing: '0.3em', color: '#fff', textShadow: SHADOW, opacity: ring}}>NÚMERO</div></Place>
+      <div style={{position: 'absolute', left: 540 - 210, top: 580, width: 420, height: 420, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${p})`}}>
         <svg width={420} height={420} style={{position: 'absolute'}}><circle cx={210} cy={210} r={196} fill="none" stroke={YELLOW} strokeWidth={12} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - ring} transform="rotate(-90 210 210)" /></svg>
         <div style={{fontFamily: POP, fontWeight: 900, fontSize: 330, color: YELLOW, lineHeight: 1, textShadow: '0 10px 50px rgba(0,0,0,0.6)'}}>{n}</div>
       </div>
-      <Place y={880}><Stack t={0} main={title} size={150} from={from} /></Place>
+      <Place y={1080}><Stack t={0} main={title} size={150} from={from} /></Place>
     </AbsoluteFill>
   );
 };
@@ -284,7 +284,7 @@ export const VozDos: React.FC = () => (
   <AbsoluteFill style={{background: '#000'}}>
     {SCENES.map((s, k) => <Sequence key={k} from={f(s.from)} durationInFrames={f(s.to) - f(s.from)}>{s.el(f(s.to) - f(s.from))}</Sequence>)}
     <Audio src={A('vo.wav')} muted={!!P.muteVoice} />
-    <Audio src={A('music.wav')} volume={(fr) => duck(fr)} />
+    {/* sin música de fondo (a pedido): solo voz y efectos */}
     {POPS.map((i) => <Sequence key={`p${i}`} from={ws(i)} durationInFrames={8}><Audio src={staticFile('pop.wav')} volume={0.05 * SFX} /></Sequence>)}
     {SCENES.filter((s) => s.whoosh).map((s) => <Sequence key={`w${s.from}`} from={f(s.from) + 1} durationInFrames={24}><Audio src={staticFile('air.wav')} volume={0.07 * SFX} /></Sequence>)}
     {S.map(([n, t, v, d], k) => <Sequence key={`s${k}`} from={f(t)} durationInFrames={d}><Audio src={staticFile(`${n}.wav`)} volume={v * SFX} /></Sequence>)}
