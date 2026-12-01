@@ -21,3 +21,6 @@
 
 ## Versión 3
 - Micrófono nítido (sin desenfoque, light wrap 0,25): {"mw":470,"rot":-14,"mx":-150,"my":590,"blur":0,"wrap":0.25}. Sin repisa.
+
+## Versión 4 (final)
+- Sin micrófono: toma original con el corte limpio, textos, música y efectos.
