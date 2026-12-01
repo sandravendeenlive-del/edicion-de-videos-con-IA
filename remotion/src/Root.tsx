@@ -6,6 +6,7 @@ import {Dolor, DOLOR_DURATION} from './Dolor';
 import {Voz, VOZ_DURATION} from './Voz';
 import {Podcast, PODCAST_DURATION} from './Podcast';
 import {Tres, TRES_DURATION} from './Tres';
+import {VozDos, VOZ2_DURATION} from './VozDos';
 export const Root: React.FC = () => (
   <>
     <Composition id="Reel" component={Reel} durationInFrames={DURATION} fps={30} width={1080} height={1920} />
@@ -14,5 +15,6 @@ export const Root: React.FC = () => (
     <Composition id="Voz" component={Voz} durationInFrames={VOZ_DURATION} fps={30} width={1080} height={1920} />
     <Composition id="Podcast" component={Podcast} durationInFrames={PODCAST_DURATION} fps={30} width={1080} height={1920} />
     <Composition id="Tres" component={Tres} durationInFrames={TRES_DURATION} fps={30} width={1080} height={1920} />
+    <Composition id="VozDos" component={VozDos} durationInFrames={VOZ2_DURATION} fps={30} width={1080} height={1920} />
   </>
 );
