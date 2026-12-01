@@ -1,0 +1,12 @@
+# 12 · "Las 3 cosas para implementar los lives sin salir tú en cámara" (carpeta "Dolor 3")
+
+- Base: copy_2215707D… (76,4 s). Se quitó la repetición del gancho ("…que necesitas para implementar los lives… sin que tú
+  salgas en la cámara", 6,83 → 11,85 s) → 71,4 s. Texto corregido: "Comenta EMPRESA", "host de venta", "en tu live".
+- Auditorías de alumnas (IMG_4864/4867/9069/9071/9073 → a00–a04). a00 (WhatsApp) desenfocado completo (gblur σ=7):
+  se leían nombre, teléfono y dirección de una clienta. a02 (live en trípode) solo los primeros ~2 s (los comentarios
+  con nombres no se alcanzan a leer). También tomas de bodegas/lives del reel 10 (números ya difuminados).
+- Composición `Tres` (src/Tres.tsx): tarjeta grande por número (1, 2, 3) sobre toma de auditoría, "-50 %" tachado,
+  estrella en el producto, barra de margen, 4 roles "¿Quién va a…?" con contador 1/4…4/4 (despacho con ícono de caja),
+  checklist fábrica / tienda física / producto / inventario / mercancía en stock, cortes abierto/primer plano cada ~3 s.
+- Música: pista 2 de Suno con bucle 56,92 → 20,55 s. Efectos: golpe en cada número, pops, whoosh, ✗, brillo,
+  dings, notificación (WhatsApp), caja registradora, golpe en EMPRESA. Mezcla: fondo 27,6 dB bajo la voz, peor 9,0 dB.
