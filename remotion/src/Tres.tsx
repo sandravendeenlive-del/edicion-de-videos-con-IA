@@ -11,7 +11,8 @@ const POP = 'Poppins';
 const SCRIPT = 'Caveat';
 const YELLOW = '#fdf7ad';
 const W = data.words as {w: string; s: number; e: number}[];
-export const TRES_DURATION = Math.ceil((data.dur / 1000) * FPS);
+const OFF = 5500; // se quita la primera pregunta (0–5,5 s): el video arranca en "Estas son las tres cosas"
+export const TRES_DURATION = Math.ceil(((data.dur - OFF) / 1000) * FPS);
 const f = (ms: number) => Math.round((ms / 1000) * FPS);
 const ws = (i: number) => f(W[i].s);
 const ms = (i: number) => W[i].s;
@@ -204,15 +205,7 @@ const T_: React.FC<{from: number; to: number; texts: T[]; y?: number}> = ({from,
 const sc = (from: number, to: number, el: (len: number) => React.ReactNode, aroll = false): Sc => ({from, to, el, aroll});
 const SCENES: Sc[] = [
   // Gancho
-  sc(0, 5600, () => <T_ from={0} to={5600} texts={[{t: 0, pre: R(0, 2), main: [3], post: R(4, 7)}, {t: 3160, pre: R(11, 16), main: R(17, 20)}]} />, true),
-  sc(5600, 6760, () => (
-    <AbsoluteFill style={{background: '#000'}}>
-      <AbsoluteFill style={{background: `radial-gradient(ellipse 60% 45% at 50% 45%, ${YELLOW}26, rgba(0,0,0,0))`}} />
-      <Place y={560}><Stack t={0} pre={R(21, 23)} main={[24]} size={420} from={f(5600)} /></Place>
-      <Place y={1080}><Stack t={0} main={[25]} size={150} color="#fff" from={f(5600)} /></Place>
-      <Grain />
-    </AbsoluteFill>)),
-  sc(6760, 11880, () => <T_ from={6760} to={11880} texts={[{t: 6760, pre: R(26, 28), main: R(29, 31), post: R(32, 36)}, {t: 9700, pre: R(37, 39), main: R(40, 43)}]} />, true),
+  sc(5500, 11880, () => <T_ from={5500} to={11880} texts={[{t: 5500, pre: R(21, 23), main: R(24, 25)}, {t: 6760, pre: R(26, 28), main: R(29, 31), post: R(32, 36)}, {t: 9700, pre: R(37, 39), main: R(40, 43)}]} />, true),
   // 1. Equipo comercial
   sc(11880, 14200, (n) => <><Foot src="a01" at={0} len={n} dim={0.7} /><PointCard n={1} from={f(11880)} title={R(46, 47)} /></>),
   sc(14200, 18940, () => <T_ from={14200} to={18940} texts={[{t: 14200, pre: R(48, 51), main: [54]}, {t: 16500, pre: R(55, 60), main: R(64, 66)}]} />, true),
@@ -297,7 +290,7 @@ const duck = (fr: number) => {
 };
 const POPS = [3, 17, 54, 64, 72, 75, 92, 97, 106, 116, 122, 134, 140, 144, 153, 165, 169, 175, 178, 186, 195, 217, 223, 230, 247, 252];
 const S: [string, number, number, number][] = [ // [archivo, ms, volumen, cuadros]
-  ['hit', 5600, 0.07, 50], ['shimmer', 5600, 0.04, 50],
+  ['hit', ms(24), 0.05, 50],
   ['hit', 12000, 0.05, 50], ['hit', 23440, 0.06, 50], ['hit', 37140, 0.06, 50],
   ['wrong', ms(97) + 470, 0.05, 20], ['shimmer', ms(107), 0.05, 50], ['tap', ms(116) + 200, 0.08, 12],
   ['correct', 39760, 0.06, 24], ['notif', 40820, 0.06, 20], ['correct', 42140, 0.06, 24], ['correct', 43640, 0.04, 24],
@@ -307,7 +300,7 @@ const S: [string, number, number, number][] = [ // [archivo, ms, volumen, cuadro
 ];
 const WHOOSH = [18940, 21020, 30520, 33240, 46240, 50000, 51560, 53680, 63040, 69040];
 
-export const Tres: React.FC = () => (
+const TresInner: React.FC = () => (
   <AbsoluteFill style={{background: '#000'}}>
     <Cam>
       <OffthreadVideo src={A('aroll.mp4')} muted={!!P.muteVoice} style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'contrast(1.04) saturate(1.02)'}} />
@@ -315,9 +308,15 @@ export const Tres: React.FC = () => (
     <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,0.38) 62%, rgba(0,0,0,0.12) 80%, rgba(0,0,0,0) 100%)'}} />
     {SCENES.map((s, k) => <Sequence key={k} from={f(s.from)} durationInFrames={f(s.to) - f(s.from)}>{s.el(f(s.to) - f(s.from))}</Sequence>)}
 
-    <Audio src={A('music.wav')} volume={(fr) => duck(fr)} />
+    <Audio src={A('music.wav')} volume={(fr) => duck(fr) * Math.min(1, Math.max(0, (fr - f(OFF)) / 15))} />
     {POPS.map((i) => <Sequence key={`p${i}`} from={ws(i)} durationInFrames={8}><Audio src={staticFile('pop.wav')} volume={0.05 * SFX} /></Sequence>)}
     {WHOOSH.map((t) => <Sequence key={`w${t}`} from={f(t) + 1} durationInFrames={24}><Audio src={staticFile('air.wav')} volume={0.08 * SFX} /></Sequence>)}
     {S.map(([n, t, v, d], k) => <Sequence key={`s${k}`} from={f(t)} durationInFrames={d}><Audio src={staticFile(`${n}.wav`)} volume={v * SFX} /></Sequence>)}
   </AbsoluteFill>
+);
+
+export const Tres: React.FC = () => (
+  <Sequence from={-f(OFF)}>
+    <TresInner />
+  </Sequence>
 );

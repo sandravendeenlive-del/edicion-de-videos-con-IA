@@ -17,3 +17,4 @@
 - "TRES COSAS" (5,6–6,76 s) y luego Sandra con "que necesitas para implementar los lives… sin que tú salgas en la cámara".
 - Mezcla: fondo 27,8 dB bajo la voz; peor 6,2 dB (ding del rol 4/4 en la pausa).
 - v3: "-50 %" y barra de margen bajados al pecho (top 700 y 790) y plano abierto fijo mientras están en pantalla, para no tapar la cara.
+- v4 (final): sin la primera pregunta del gancho; arranca en "Estas son las tres cosas…" (OFF = 5,5 s, Sequence negativa) con Sandra a cámara en lugar del cartel negro.
