@@ -172,47 +172,46 @@ const Overlay: React.FC<{src: string; startFrom: number; label: string}> = ({src
 };
 
 /* ---------- Guion ---------- */
-const DUR = 85986;
-const MAP = [63220, 70560];
-const OV1 = [70560, 73820];
-const OV2 = [73820, 77680];
-const DANCE = [22160, 27200];
-const CHIPS = [43960, 50560];
+const DUR = 78779;
+const MAP = [56920, 63960];
+const OV1 = [63960, 66980];
+const OV2 = [66980, 70660];
+const DANCE = [17620, 22420];
+const CHIPS = [38780, 45120];
 const TEXTS: T[] = [
   {t: 0, pre: R(0, 4), main: [5]},
   {t: 2460, pre: R(11, 13), main: [14], post: R(15, 16)},
-  {t: 5040, pre: R(17, 20), main: [21]},
-  {t: 6560, pre: R(25, 28), main: [29], post: R(30, 32)},
-  {t: 9960, pre: R(36, 38), main: R(39, 40), post: R(41, 42)},
-  {t: 13300, pre: R(49, 53), main: [54], script: true},
-  {t: 16680, pre: R(58, 61), main: R(62, 64)},
-  {t: 19640, pre: R(65, 67), main: R(68, 70)},
+  {t: 5200, pre: R(17, 20), main: [21]},
+  {t: 6640, pre: R(25, 28), main: [29], post: R(30, 32)},
+  {t: 10020, pre: R(36, 38), main: R(39, 40), post: R(41, 42)},
+  {t: 13200, pre: R(58, 61), main: R(62, 64)},
+  {t: 15740, pre: R(65, 67), main: R(68, 70)},
   {t: DANCE[0], pre: R(72, 76), main: [77]},
-  {t: 24440, main: R(78, 79)},
-  {t: 25140, pre: R(80, 81), main: [82], script: true},
+  {t: 19600, main: R(78, 79)},
+  {t: 20320, pre: R(80, 81), main: [82], script: true},
   {t: DANCE[1], pre: R(87, 88), main: R(89, 90)},
-  {t: 28160, pre: R(94, 96), main: R(97, 99)},
-  {t: 31660, pre: R(106, 108), main: [109], post: R(110, 113)},
-  {t: 34280, pre: R(114, 117), main: [118], script: true},
-  {t: 36260, pre: R(122, 123), main: R(124, 125)},
-  {t: 38440, pre: R(126, 129), main: R(130, 132)},
-  {t: 41120, pre: R(133, 137), main: R(138, 140)},
+  {t: 23320, pre: R(94, 96), main: R(97, 99)},
+  {t: 26460, pre: R(106, 108), main: [109], post: R(110, 113)},
+  {t: 29080, pre: R(114, 117), main: [118], script: true},
+  {t: 31080, pre: R(122, 123), main: R(124, 125)},
+  {t: 33220, pre: R(126, 129), main: R(130, 132)},
+  {t: 35940, pre: R(133, 137), main: R(138, 140)},
 ];
 const TEXTS_B: T[] = [
   {t: CHIPS[1], pre: R(166, 168), main: [169], post: R(170, 171)},
-  {t: 53900, pre: R(174, 177), main: R(180, 181)},
-  {t: 56500, pre: R(182, 186), main: [187]},
-  {t: 58260, main: [188]},
-  {t: 59020, main: R(189, 190)},
-  {t: 59860, pre: R(192, 195), main: [196]},
-  {t: 61600, pre: R(197, 199), main: R(200, 202)},
+  {t: 48120, pre: R(174, 177), main: R(180, 181)},
+  {t: 50740, pre: R(182, 186), main: [187]},
+  {t: 52300, main: [188]},
+  {t: 53260, main: R(189, 190)},
+  {t: 53980, pre: R(192, 195), main: [196]},
+  {t: 55700, pre: R(197, 199), main: R(200, 202)},
 ];
 const TEXTS_END: T[] = [
   {t: OV2[1], pre: R(252, 253), main: [254]},
-  {t: 78340, pre: R(255, 258), main: R(259, 260)},
-  {t: 80400, pre: [261], main: [262], post: R(264, 267)},
-  {t: 82080, pre: R(272, 275), main: [276], script: true},
-  {t: 84880, pre: R(277, 278), main: R(279, 281)},
+  {t: 71680, pre: R(255, 258), main: R(259, 260)},
+  {t: 73280, pre: [261], main: [262], post: R(264, 267)},
+  {t: 75000, pre: R(272, 275), main: [276], script: true},
+  {t: 77780, pre: R(277, 278), main: R(279, 281)},
 ];
 
 /* ---------- Cámara: corte seco abierto / primer plano cada ~3 s ---------- */
@@ -285,11 +284,11 @@ export const Podcast: React.FC = () => (
     <Sequence from={f(OV1[0])} durationInFrames={f(OV1[1]) - f(OV1[0])}>
       <Overlay src="ov_camara.mp4" startFrom={1.0} label="improvisado" />
     </Sequence>
-    <Texts texts={[{t: OV1[0], pre: R(225, 228), main: R(229, 231)}, {t: 72700, pre: R(232, 234), main: [235], script: true}]} to={OV1[1]} y={1180} />
+    <Texts texts={[{t: OV1[0], pre: R(225, 228), main: R(229, 231)}, {t: W[232].s, pre: R(232, 234), main: [235], script: true}]} to={OV1[1]} y={1180} />
     <Sequence from={f(OV2[0])} durationInFrames={f(OV2[1]) - f(OV2[0])}>
       <Overlay src="ov_canal.mp4" startFrom={0.5} label="con estructura" />
     </Sequence>
-    <Texts texts={[{t: OV2[0], pre: R(236, 240), main: R(243, 245)}, {t: 76180, pre: R(246, 248), main: R(249, 251)}]} to={OV2[1]} y={1180} />
+    <Texts texts={[{t: OV2[0], pre: R(236, 240), main: R(243, 245)}, {t: W[246].s, pre: R(246, 248), main: R(249, 251)}]} to={OV2[1]} y={1180} />
     <Texts texts={TEXTS_END} to={DUR} />
 
     <Audio src={A('music.wav')} volume={(fr) => duck(fr)} />
