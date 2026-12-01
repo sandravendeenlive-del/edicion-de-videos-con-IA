@@ -18,3 +18,6 @@
   de la izquierda, "light wrap" (los bordes toman la luz de la pared) y desenfoque de profundidad 1,4 px; grano igual al video.
   Posición: brazo desde la izquierda a la altura de la boca ({"mw":470,"rot":-14,"mx":-150,"my":590}).
 - Para máximo realismo en próximos videos: grabar con un micrófono real en brazo (no hay que sincronizar nada).
+
+## Versión 3
+- Sin micrófono ni repisa: video original con el corte limpio y la edición (a pedido de Sandra, el micrófono agregado se veía difuminado).
