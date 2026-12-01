@@ -14,7 +14,7 @@ yy,xx=np.mgrid[0:H,0:W]; light=np.clip(1.0+0.18*(1-(xx/600))+0.06*(1-yy/1000),0.
 # light wrap: los bordes toman el color de la pared desenfocada
 b=np.asarray(bg.filter(ImageFilter.GaussianBlur(18))).astype(np.float32)
 am=Image.fromarray((a[...,0]*255).astype(np.uint8)); inner=np.asarray(am.filter(ImageFilter.GaussianBlur(5))).astype(np.float32)[...,None]/255
-wrap=np.clip((a-inner*0.98)*2.2,0,1)*0.55; rgb=rgb*(1-wrap)+b*wrap
+wrap=np.clip((a-inner*0.98)*2.2,0,1)*P.get("wrap",0.55); rgb=rgb*(1-wrap)+b*wrap
 out=Image.fromarray(np.dstack([np.clip(rgb,0,255),a*255]).astype(np.uint8),'RGBA')
 # profundidad: el micrófono está más cerca de la cámara que ella
 out=out.filter(ImageFilter.GaussianBlur(P.get('blur',1.4)))

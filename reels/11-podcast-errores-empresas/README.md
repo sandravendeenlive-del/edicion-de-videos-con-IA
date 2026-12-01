@@ -20,4 +20,4 @@
 - Para máximo realismo en próximos videos: grabar con un micrófono real en brazo (no hay que sincronizar nada).
 
 ## Versión 3
-- Sin micrófono ni repisa: video original con el corte limpio y la edición (a pedido de Sandra, el micrófono agregado se veía difuminado).
+- Micrófono nítido (sin desenfoque, light wrap 0,25): {"mw":470,"rot":-14,"mx":-150,"my":590,"blur":0,"wrap":0.25}. Sin repisa.
