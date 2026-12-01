@@ -11,3 +11,10 @@
 - Edición `Podcast` (src/Podcast.tsx): textos de marca, cortes abierto/primer plano cada ~3 s, bailes de TikTok, checklist,
   mapa conceptual y videos de apoyo "improvisado" / "con estructura" (reutilizados del reel 9).
 - Mezcla: fondo 27,2 dB bajo la voz, peor 10,1 dB.
+
+## Versión 2
+- Sin repisa (se veía falsa).
+- Micrófono integrado con `microfono_integrado.py`: tono igual al negro del pelo con leve tinte frío, realce de la luz que viene
+  de la izquierda, "light wrap" (los bordes toman la luz de la pared) y desenfoque de profundidad 1,4 px; grano igual al video.
+  Posición: brazo desde la izquierda a la altura de la boca ({"mw":470,"rot":-14,"mx":-150,"my":590}).
+- Para máximo realismo en próximos videos: grabar con un micrófono real en brazo (no hay que sincronizar nada).
