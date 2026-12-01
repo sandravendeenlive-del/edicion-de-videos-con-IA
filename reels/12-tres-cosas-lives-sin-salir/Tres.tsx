@@ -205,49 +205,50 @@ const sc = (from: number, to: number, el: (len: number) => React.ReactNode, arol
 const SCENES: Sc[] = [
   // Gancho
   sc(0, 5600, () => <T_ from={0} to={5600} texts={[{t: 0, pre: R(0, 2), main: [3], post: R(4, 7)}, {t: 3160, pre: R(11, 16), main: R(17, 20)}]} />, true),
-  sc(5600, 6900, () => (
+  sc(5600, 6760, () => (
     <AbsoluteFill style={{background: '#000'}}>
       <AbsoluteFill style={{background: `radial-gradient(ellipse 60% 45% at 50% 45%, ${YELLOW}26, rgba(0,0,0,0))`}} />
       <Place y={560}><Stack t={0} pre={R(21, 23)} main={[24]} size={420} from={f(5600)} /></Place>
       <Place y={1080}><Stack t={0} main={[25]} size={150} color="#fff" from={f(5600)} /></Place>
       <Grain />
     </AbsoluteFill>)),
+  sc(6760, 11880, () => <T_ from={6760} to={11880} texts={[{t: 6760, pre: R(26, 28), main: R(29, 31), post: R(32, 36)}, {t: 9700, pre: R(37, 39), main: R(40, 43)}]} />, true),
   // 1. Equipo comercial
-  sc(6900, 9160, (n) => <><Foot src="a01" at={0} len={n} dim={0.7} /><PointCard n={1} from={f(6900)} title={R(28, 29)} /></>),
-  sc(9160, 13920, () => <T_ from={9160} to={13920} texts={[{t: 9160, pre: R(30, 33), main: [36]}, {t: 11480, pre: R(37, 42), main: R(46, 48)}]} />, true),
-  sc(13920, 16000, (n) => <><Foot src="a01" at={4.0} len={n} /><T_ from={13920} to={16000} texts={[{t: 13920, pre: R(49, 52), main: R(54, 55)}]} /></>),
-  sc(16000, 18460, (n) => <><Foot src="a03" at={0.5} len={n} /><T_ from={16000} to={18460} texts={[{t: 16000, pre: [56], main: [57], post: R(58, 63)}]} /></>),
+  sc(11880, 14200, (n) => <><Foot src="a01" at={0} len={n} dim={0.7} /><PointCard n={1} from={f(11880)} title={R(46, 47)} /></>),
+  sc(14200, 18940, () => <T_ from={14200} to={18940} texts={[{t: 14200, pre: R(48, 51), main: [54]}, {t: 16500, pre: R(55, 60), main: R(64, 66)}]} />, true),
+  sc(18940, 21020, (n) => <><Foot src="a01" at={4.0} len={n} /><T_ from={18940} to={21020} texts={[{t: 18940, pre: R(67, 70), main: R(72, 73)}]} /></>),
+  sc(21020, 23440, (n) => <><Foot src="a03" at={0.5} len={n} /><T_ from={21020} to={23440} texts={[{t: 21020, pre: [74], main: [75], post: R(76, 81)}]} /></>),
   // 2. Estrategia del producto
-  sc(18460, 21300, (n) => <><Foot src="c10" at={2.0} len={n} dim={0.7} /><PointCard n={2} from={f(18460)} title={R(66, 68)} /></>),
-  sc(21300, 25620, () => <><HalfPrice at={f(ms(79)) - f(21300)} /><T_ from={21300} to={25620} texts={[{t: 21300, pre: R(69, 73), main: [74]}, {t: 23580, pre: R(76, 78), main: R(79, 81)}]} /></>, true),
-  sc(25620, 28240, (n) => <><Foot src="c13" at={0} len={n} /><Star at={f(ms(89)) - f(25620)} x={330} y={1470} /><T_ from={25620} to={28240} texts={[{t: 25620, pre: R(83, 87), main: R(88, 89)}]} /></>),
-  sc(28240, 32160, () => <><Margin at={f(ms(98)) - f(28240)} /><T_ from={28240} to={32160} texts={[{t: 28240, pre: R(94, 97), main: R(98, 100)}, {t: 30140, pre: R(101, 103), main: R(104, 105)}]} /></>, true),
+  sc(23440, 26000, (n) => <><Foot src="c10" at={2.0} len={n} dim={0.7} /><PointCard n={2} from={f(23440)} title={R(84, 86)} /></>),
+  sc(26000, 30520, () => <><HalfPrice at={f(ms(97)) - f(26000)} /><T_ from={26000} to={30520} texts={[{t: 26000, pre: R(87, 91), main: [92]}, {t: 28600, pre: R(94, 96), main: R(97, 99)}]} /></>, true),
+  sc(30520, 33240, (n) => <><Foot src="c13" at={0} len={n} /><Star at={f(ms(107)) - f(30520)} x={330} y={1470} /><T_ from={30520} to={33240} texts={[{t: 30520, pre: R(101, 105), main: R(106, 107)}]} /></>),
+  sc(33240, 37140, () => <><Margin at={f(ms(116)) - f(33240)} /><T_ from={33240} to={37140} texts={[{t: 33240, pre: R(112, 115), main: R(116, 118)}, {t: 35160, pre: R(119, 121), main: R(122, 123)}]} /></>, true),
   // 3. Estructura de ventas
-  sc(32160, 34760, (n) => <><Foot src="a04" at={0} len={n} dim={0.7} /><PointCard n={3} from={f(32160)} title={R(109, 112)} /></>),
-  sc(34760, 35800, (n) => <Role k={1}><Foot src="a02" at={0} len={n} /><T_ from={34760} to={35800} texts={[{t: 34760, pre: R(113, 115), main: [116]}]} /></Role>),
-  sc(35800, 37100, (n) => <Role k={2}><Foot src="a00" at={0.3} len={n} /><T_ from={35800} to={37100} texts={[{t: 35800, pre: R(117, 121), main: [122]}]} /></Role>),
-  sc(37100, 38780, (n) => <Role k={3}><Foot src="c12" at={0.3} len={n} /><T_ from={37100} to={38780} texts={[{t: 37100, pre: R(123, 125), main: [126], post: R(127, 128)}]} /></Role>),
-  sc(38780, 41220, () => (
+  sc(37140, 39760, (n) => <><Foot src="a04" at={0} len={n} dim={0.7} /><PointCard n={3} from={f(37140)} title={R(127, 130)} /></>),
+  sc(39760, 40820, (n) => <Role k={1}><Foot src="a02" at={0} len={n} /><T_ from={39760} to={40820} texts={[{t: 39760, pre: R(131, 133), main: [134]}]} /></Role>),
+  sc(40820, 42140, (n) => <Role k={2}><Foot src="a00" at={0.3} len={n} /><T_ from={40820} to={42140} texts={[{t: 40820, pre: R(135, 139), main: [140]}]} /></Role>),
+  sc(42140, 43820, (n) => <Role k={3}><Foot src="c12" at={0.3} len={n} /><T_ from={42140} to={43820} texts={[{t: 42140, pre: R(141, 143), main: [144], post: R(145, 146)}]} /></Role>),
+  sc(43820, 46240, () => (
     <Role k={4}>
       <AbsoluteFill style={{background: '#000'}}>
         <AbsoluteFill style={{background: `radial-gradient(ellipse 60% 45% at 50% 40%, ${YELLOW}22, rgba(0,0,0,0))`}} />
         <Pop at={3} x={540} y={600}><BoxIcon /></Pop><Grain />
       </AbsoluteFill>
-      <T_ from={38780} to={41220} texts={[{t: 38780, pre: R(129, 134), main: R(135, 137)}]} />
+      <T_ from={43820} to={46240} texts={[{t: 43820, pre: R(147, 152), main: R(153, 155)}]} />
     </Role>)),
-  sc(41220, 44980, (n) => <><Foot src="a04" at={1.3} len={n} /><T_ from={41220} to={44980} texts={[{t: 41220, pre: R(141, 146), main: [147], post: R(148, 149)}, {t: 43900, pre: [150], main: R(151, 153)}]} /></>),
-  sc(44980, 46540, (n) => <><Foot src="c05" at={0.5} len={n} /><T_ from={44980} to={46540} texts={[{t: 44980, pre: R(154, 156), main: R(157, 158), post: [159]}]} /></>),
-  sc(46540, 48680, (n) => <><Foot src="s15" at={4} len={n} /><T_ from={46540} to={48680} texts={[{t: 46540, main: R(160, 161), post: [162]}]} /></>),
-  sc(48680, 52560, () => <T_ from={48680} to={52560} texts={[{t: 48680, pre: R(163, 167), main: R(168, 169), script: true}, {t: 50920, pre: R(171, 176), main: [177]}]} />, true),
+  sc(46240, 50000, (n) => <><Foot src="a04" at={1.3} len={n} /><T_ from={46240} to={50000} texts={[{t: 46240, pre: R(159, 164), main: [165], post: R(166, 167)}, {t: 48900, pre: [168], main: R(169, 171)}]} /></>),
+  sc(50000, 51560, (n) => <><Foot src="c05" at={0.5} len={n} /><T_ from={50000} to={51560} texts={[{t: 50000, pre: R(172, 174), main: R(175, 176), post: [177]}]} /></>),
+  sc(51560, 53680, (n) => <><Foot src="s15" at={4} len={n} /><T_ from={51560} to={53680} texts={[{t: 51560, main: R(178, 179), post: [180]}]} /></>),
+  sc(53680, 57680, () => <T_ from={53680} to={57680} texts={[{t: 53680, pre: R(181, 185), main: R(186, 187), script: true}, {t: 55760, pre: R(189, 194), main: [195]}]} />, true),
   // Lo que ya tienes
-  sc(52560, 54080, (n) => <><Foot src="c12" at={1.4} len={n} /><Tick label="fábrica" /></>),
-  sc(54080, 55100, (n) => <><Foot src="c06" at={0.5} len={n} /><Tick label="tienda física" /></>),
-  sc(55100, 55740, (n) => <><Foot src="c02" at={1.2} len={n} /><Tick label="producto" /></>),
-  sc(55740, 56460, (n) => <><Foot src="c00" at={5.0} len={n} /><Tick label="inventario" /></>),
-  sc(56460, 58020, (n) => <><Foot src="c00" at={1.0} len={n} /><Tick label="mercancía en stock" /></>),
-  sc(58020, 64040, () => <T_ from={58020} to={64040} texts={[{t: 58020, pre: R(196, 198), main: R(199, 201)}, {t: 60240, pre: R(202, 204), main: R(205, 207)}, {t: 61780, pre: R(208, 211), main: R(212, 214)}]} />, true),
+  sc(57680, 59080, (n) => <><Foot src="c12" at={1.4} len={n} /><Tick label="fábrica" /></>),
+  sc(59080, 60100, (n) => <><Foot src="c06" at={0.5} len={n} /><Tick label="tienda física" /></>),
+  sc(60100, 60740, (n) => <><Foot src="c02" at={1.2} len={n} /><Tick label="producto" /></>),
+  sc(60740, 61480, (n) => <><Foot src="c00" at={5.0} len={n} /><Tick label="inventario" /></>),
+  sc(61480, 63040, (n) => <><Foot src="c00" at={1.0} len={n} /><Tick label="mercancía en stock" /></>),
+  sc(63040, 69040, () => <T_ from={63040} to={69040} texts={[{t: 63040, pre: R(214, 216), main: R(217, 219)}, {t: 65240, pre: R(220, 222), main: R(223, 225)}, {t: 66800, pre: R(226, 229), main: R(230, 232)}]} />, true),
   // Cierre
-  sc(64040, 71371, () => <T_ from={64040} to={71371} texts={[{t: 64040, pre: [215], main: [216], post: R(218, 221)}, {t: 66540, pre: R(223, 228), main: [229], script: true}, {t: 68620, pre: R(230, 233), main: R(234, 236), post: R(237, 239)}]} />, true),
+  sc(69040, 76331, () => <T_ from={69040} to={76331} texts={[{t: 69040, pre: [233], main: [234], post: R(236, 239)}, {t: 71560, pre: R(241, 246), main: [247], script: true}, {t: 73620, pre: R(248, 251), main: R(252, 254), post: R(255, 257)}]} />, true),
 ];
 
 /* ---------- Cámara en las tomas de Sandra: corte seco abierto / primer plano cada ~3 s ---------- */
@@ -274,7 +275,12 @@ const Cam: React.FC<{children: React.ReactNode}> = ({children}) => {
   const t = interpolate(t0, [c.a, c.b], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.sin)});
   const z = c.close ? 1.28 + 0.04 * t : 1.0 + 0.05 * t;
   const s = fr / FPS;
-  return <AbsoluteFill style={{transform: `translate(${4 * Math.sin(s * 0.8)}px, ${3 * Math.sin(s * 1.1 + 0.6)}px) scale(${z})`, transformOrigin: c.close ? '50% 30%' : '50% 35%'}}>{children}</AbsoluteFill>;
+  // encuadre base: sube la imagen ~260 px (hay pared vacía arriba) y amplía 15 % para cubrir abajo
+  return (
+    <AbsoluteFill style={{transform: 'translateY(-260px) scale(1.15)', transformOrigin: '50% 0%'}}>
+      <AbsoluteFill style={{transform: `translate(${4 * Math.sin(s * 0.8)}px, ${3 * Math.sin(s * 1.1 + 0.6)}px) scale(${z})`, transformOrigin: c.close ? '50% 30%' : '50% 35%'}}>{children}</AbsoluteFill>
+    </AbsoluteFill>
+  );
 };
 
 /* ---------- Audio ---------- */
@@ -286,17 +292,17 @@ const duck = (fr: number) => {
   for (let k = -6; k <= 6; k++) acc += voiceAt(((fr + k) / FPS) * 1000) ? 0.028 : 0.06;
   return (acc / 13) * MUS;
 };
-const POPS = [3, 17, 36, 46, 54, 57, 74, 79, 88, 98, 104, 116, 122, 126, 135, 147, 151, 157, 160, 168, 177, 199, 205, 212, 229, 234];
+const POPS = [3, 17, 54, 64, 72, 75, 92, 97, 106, 116, 122, 134, 140, 144, 153, 165, 169, 175, 178, 186, 195, 217, 223, 230, 247, 252];
 const S: [string, number, number, number][] = [ // [archivo, ms, volumen, cuadros]
   ['hit', 5600, 0.07, 50], ['shimmer', 5600, 0.04, 50],
-  ['hit', 6900, 0.08, 50], ['hit', 18460, 0.08, 50], ['hit', 32160, 0.08, 50],
-  ['wrong', ms(79) + 470, 0.05, 20], ['shimmer', ms(89), 0.05, 50], ['tap', ms(98) + 200, 0.08, 12],
-  ['correct', 34760, 0.06, 24], ['notif', 35800, 0.06, 20], ['correct', 37100, 0.06, 24], ['correct', 38780, 0.06, 24],
-  ['kaching', ms(160), 0.06, 30],
-  ['correct', 52560, 0.06, 24], ['correct', 54080, 0.06, 24], ['correct', 55100, 0.06, 24], ['correct', 55740, 0.06, 24], ['correct', 56460, 0.06, 24],
-  ['hit', ms(216), 0.07, 50],
+  ['hit', 12000, 0.05, 50], ['hit', 23440, 0.06, 50], ['hit', 37140, 0.06, 50],
+  ['wrong', ms(97) + 470, 0.05, 20], ['shimmer', ms(107), 0.05, 50], ['tap', ms(116) + 200, 0.08, 12],
+  ['correct', 39760, 0.06, 24], ['notif', 40820, 0.06, 20], ['correct', 42140, 0.06, 24], ['correct', 43640, 0.04, 24],
+  ['kaching', ms(178), 0.06, 30],
+  ['correct', 57680, 0.06, 24], ['correct', 59080, 0.06, 24], ['correct', 60100, 0.06, 24], ['correct', 60740, 0.06, 24], ['correct', 61480, 0.06, 24],
+  ['hit', ms(234), 0.07, 50],
 ];
-const WHOOSH = [13920, 16000, 21300, 25620, 28240, 41220, 44980, 46540, 48680, 58020, 64040];
+const WHOOSH = [18940, 21020, 30520, 33240, 46240, 50000, 51560, 53680, 63040, 69040];
 
 export const Tres: React.FC = () => (
   <AbsoluteFill style={{background: '#000'}}>

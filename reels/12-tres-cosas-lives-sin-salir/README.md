@@ -10,3 +10,9 @@
   checklist fábrica / tienda física / producto / inventario / mercancía en stock, cortes abierto/primer plano cada ~3 s.
 - Música: pista 2 de Suno con bucle 56,92 → 20,55 s. Efectos: golpe en cada número, pops, whoosh, ✗, brillo,
   dings, notificación (WhatsApp), caja registradora, golpe en EMPRESA. Mezcla: fondo 27,6 dB bajo la voz, peor 9,0 dB.
+
+## Versión 2
+- Video original completo, sin quitar la repetición del gancho (76,4 s); las palabras y tiempos se reubicaron (índices +18 desde "Número uno").
+- Encuadre de Sandra subido: translateY(-260 px) + scale(1,15) desde arriba (se recorta pared vacía), así los subtítulos quedan en el pecho y no tapan la cara.
+- "TRES COSAS" (5,6–6,76 s) y luego Sandra con "que necesitas para implementar los lives… sin que tú salgas en la cámara".
+- Mezcla: fondo 27,8 dB bajo la voz; peor 6,2 dB (ding del rol 4/4 en la pausa).
