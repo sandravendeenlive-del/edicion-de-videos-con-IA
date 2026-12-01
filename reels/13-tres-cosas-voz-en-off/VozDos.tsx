@@ -208,45 +208,57 @@ const Dark: React.FC<{children?: React.ReactNode}> = ({children}) => (
   </AbsoluteFill>
 );
 const sc = (from: number, to: number, el: (len: number) => React.ReactNode, whoosh = false): Sc => ({from, to, el, whoosh});
+/* Difumina una zona (comentarios con nombres de personas en los lives) */
+const BlurBox: React.FC<{x: number; y: number; w: number; h: number}> = ({x, y, w, h}) => (
+  <div style={{position: 'absolute', left: x, top: y, width: w, height: h, backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)', background: 'rgba(0,0,0,0.08)', borderRadius: 20}} />
+);
+/* Burbuja de chat (sin logos) */
+const ChatIcon: React.FC = () => (
+  <svg width={380} height={380} viewBox="0 0 100 100"><path d="M50 8C27 8 9 24 9 44c0 9 4 17 10 23l-4 17 18-8c5 2 11 3 17 3 23 0 41-16 41-36S73 8 50 8z" fill={YELLOW} />
+    <circle cx="33" cy="44" r="5" fill="#111" /><circle cx="50" cy="44" r="5" fill="#111" /><circle cx="67" cy="44" r="5" fill="#111" /></svg>
+);
+// Tomas distintas a las del reel 12: importadora de juguetes (aut, número difuminado), c03, c08, c09, c11, s14, s17,
+// y partes no usadas de a01 (8–11 s) y a03 (3,4–5,6 s).
 const SCENES: Sc[] = [
   // Gancho
-  sc(0, 1340, (n) => <><Foot src="c00" at={0.5} len={n} /><T_ from={0} to={1340} texts={[{t: 0, pre: [0, 1], main: [2]}]} /></>),
-  sc(1340, 2200, (n) => <><Foot src="c05" at={0.3} len={n} /><T_ from={1340} to={2200} texts={[{t: 1340, pre: [3], main: [4]}]} /></>, true),
-  sc(2200, 3300, (n) => <><Foot src="c12" at={0.3} len={n} /><T_ from={2200} to={3300} texts={[{t: 2200, pre: R(5, 7), main: [8]}]} /></>, true),
+  sc(0, 1340, (n) => <><Foot src="aut" at={3.9} len={n} /><T_ from={0} to={1340} texts={[{t: 0, pre: [0, 1], main: [2]}]} /></>),
+  sc(1340, 2200, (n) => <><Foot src="aut" at={1.9} len={n} /><T_ from={1340} to={2200} texts={[{t: 1340, pre: [3], main: [4]}]} /></>, true),
+  sc(2200, 3300, (n) => <><Foot src="aut" at={14.2} len={n} /><T_ from={2200} to={3300} texts={[{t: 2200, pre: R(5, 7), main: [8]}]} /></>, true),
   sc(3300, 4580, () => <Dark><Place y={560}><Stack t={0} pre={R(9, 11)} main={[12]} size={420} from={f(3300)} /></Place><Place y={1080}><Stack t={0} main={[13]} size={150} color="#fff" from={f(3300)} /></Place></Dark>),
-  sc(4580, 6900, (n) => <><Foot src="c04" at={1} len={n} /><T_ from={4580} to={6900} texts={[{t: 4580, pre: R(15, 19), main: R(20, 24)}]} /></>, true),
+  sc(4580, 6900, (n) => <><Foot src="aut" at={9.6} len={n} /><T_ from={4580} to={6900} texts={[{t: 4580, pre: R(15, 19), main: R(20, 24)}]} /></>, true),
   // 1. Equipo comercial capacitado
-  sc(6900, 9200, (n) => <><Foot src="a01" at={0} len={n} dim={0.7} /><PointCard n={1} from={f(6900)} title={R(28, 30)} /></>),
-  sc(9200, 11880, (n) => <><Foot src="a03" at={0.5} len={n} /><T_ from={9200} to={11880} texts={[{t: 9200, pre: R(32, 35), main: [36], post: R(37, 39)}]} /></>, true),
-  sc(11880, 15000, (n) => <><Foot src="c10" at={1} len={n} /><T_ from={11880} to={15000} texts={[{t: 11880, pre: R(40, 44), main: [45], post: R(46, 50)}]} /></>, true),
-  sc(15000, 17820, (n) => <><Foot src="a01" at={4} len={n} /><T_ from={15000} to={17820} texts={[{t: 15000, pre: R(52, 55), main: [56], post: R(57, 62)}]} /></>, true),
+  sc(6900, 9200, (n) => <><Foot src="c08" at={0.3} len={n} dim={0.7} /><PointCard n={1} from={f(6900)} title={R(28, 30)} /></>),
+  sc(9200, 11880, (n) => <><Foot src="c11" at={0.1} len={n} /><T_ from={9200} to={11880} texts={[{t: 9200, pre: R(32, 35), main: [36], post: R(37, 39)}]} /></>, true),
+  sc(11880, 15000, (n) => <><Foot src="aut" at={15.95} len={n} /><T_ from={11880} to={15000} texts={[{t: 11880, pre: R(40, 44), main: [45], post: R(46, 50)}]} /></>, true),
+  sc(15000, 17820, (n) => <><Foot src="a01" at={8.8} len={n} /><T_ from={15000} to={17820} texts={[{t: 15000, pre: R(52, 55), main: [56], post: R(57, 62)}]} /></>, true),
   // 2. Estrategia de producto
-  sc(17820, 20180, (n) => <><Foot src="c13" at={0} len={n} dim={0.7} /><PointCard n={2} from={f(17820)} title={R(66, 68)} /></>),
-  sc(20180, 23480, (n) => <><Foot src="c00" at={2} len={n} /><T_ from={20180} to={23480} texts={[{t: 20180, pre: R(69, 73), main: R(74, 76), post: R(77, 83)}]} /></>, true),
-  sc(23480, 26700, (n) => <><Foot src="c10" at={10} len={n} /><Star at={f(ms(87)) - f(23480)} x={300} y={430} /><T_ from={23480} to={26700} texts={[{t: 23480, pre: R(84, 86), main: [87], post: R(88, 91)}]} /></>, true),
-  sc(26700, 30160, (n) => <><Foot src="c10" at={6} len={n} dim={0.5} /><Margin at={f(ms(95)) - f(26700)} /><T_ from={26700} to={30160} texts={[{t: 26700, pre: R(92, 94), main: R(95, 97)}, {t: 28300, pre: R(98, 99), main: [100], post: R(101, 102)}]} /></>, true),
+  sc(17820, 20180, (n) => <><Foot src="c03" at={0.1} len={n} dim={0.7} /><PointCard n={2} from={f(17820)} title={R(66, 68)} /></>),
+  sc(20180, 21900, (n) => <><Foot src="aut" at={5.3} len={n} /><T_ from={20180} to={23480} texts={[{t: 20180, pre: R(69, 73), main: R(74, 76), post: R(77, 83)}]} /></>, true),
+  sc(21900, 23480, (n) => <><Foot src="aut" at={18.9} len={n} /><T_ from={20180} to={23480} texts={[{t: 20180, pre: R(69, 73), main: R(74, 76), post: R(77, 83)}]} /></>),
+  sc(23480, 26700, (n) => <><Foot src="c08" at={3.3} len={n} /><Star at={f(ms(87)) - f(23480)} x={300} y={520} /><T_ from={23480} to={26700} texts={[{t: 23480, pre: R(84, 86), main: [87], post: R(88, 91)}]} /></>, true),
+  sc(26700, 30160, (n) => <><Foot src="s14" at={10} len={n} dim={0.55} /><BlurBox x={0} y={1400} w={1080} h={520} /><Margin at={f(ms(95)) - f(26700)} /><T_ from={26700} to={30160} texts={[{t: 26700, pre: R(92, 94), main: R(95, 97)}, {t: 28300, pre: R(98, 99), main: [100], post: R(101, 102)}]} /></>, true),
   // 3. Estrategia de ventas
-  sc(30160, 32480, (n) => <><Foot src="a04" at={0} len={n} dim={0.7} /><PointCard n={3} from={f(30160)} title={R(106, 108)} /></>),
-  sc(32480, 33360, (n) => <Role k={1}><Foot src="a02" at={0} len={n} /><T_ from={32480} to={33360} texts={[{t: 32480, pre: R(109, 111), main: [112]}]} /></Role>),
-  sc(33360, 34580, (n) => <Role k={2}><Foot src="a00" at={0.3} len={n} /><T_ from={33360} to={34580} texts={[{t: 33360, pre: R(113, 115), main: [116], post: R(117, 118)}]} /></Role>),
-  sc(34580, 35820, (n) => <Role k={3}><Foot src="s15" at={4} len={n} /><T_ from={34580} to={35820} texts={[{t: 34580, pre: R(119, 121), main: [122], post: R(123, 124)}]} /></Role>),
+  sc(30160, 32480, (n) => <><Foot src="c09" at={0.5} len={n} dim={0.7} /><PointCard n={3} from={f(30160)} title={R(106, 108)} /></>),
+  sc(32480, 33360, (n) => <Role k={1}><Foot src="aut" at={21.0} len={n} /><T_ from={32480} to={33360} texts={[{t: 32480, pre: R(109, 111), main: [112]}]} /></Role>),
+  sc(33360, 34580, () => <Role k={2}><Dark><Pop at={3} x={540} y={600}><ChatIcon /></Pop></Dark><T_ from={33360} to={34580} texts={[{t: 33360, pre: R(113, 115), main: [116], post: R(117, 118)}]} /></Role>),
+  sc(34580, 35820, (n) => <Role k={3}><Foot src="aut" at={23.6} len={n} /><BlurBox x={0} y={1420} w={1080} h={500} /><T_ from={34580} to={35820} texts={[{t: 34580, pre: R(119, 121), main: [122], post: R(123, 124)}]} /></Role>),
   sc(35820, 37400, () => (
     <Role k={4}>
       <Dark><Pop at={3} x={540} y={600}><BoxIcon /></Pop></Dark>
       <T_ from={35820} to={37400} texts={[{t: 35820, pre: R(125, 127), main: [128], post: R(129, 130)}]} />
     </Role>)),
-  sc(37400, 40020, (n) => <><Foot src="a04" at={2.4} len={n} /><T_ from={37400} to={40020} texts={[{t: 37400, pre: R(131, 135), main: R(136, 137), post: R(138, 139)}]} /></>, true),
-  sc(40020, 43220, (n) => <><Foot src="c07" at={1} len={n} /><T_ from={40020} to={43220} texts={[{t: 40020, pre: R(140, 143), main: R(144, 145), post: R(146, 149)}]} /></>, true),
+  sc(37400, 40020, (n) => <><Foot src="aut" at={29.9} len={n} /><T_ from={37400} to={40020} texts={[{t: 37400, pre: R(131, 135), main: R(136, 137), post: R(138, 139)}]} /></>, true),
+  sc(40020, 43220, (n) => <><Foot src="aut" at={33.0} len={n} /><T_ from={40020} to={43220} texts={[{t: 40020, pre: R(140, 143), main: R(144, 145), post: R(146, 149)}]} /></>, true),
   // Lo interesante
   sc(43220, 44880, () => <Dark><T_ from={43220} to={44880} y={820} texts={[{t: 43220, pre: R(150, 155), main: [156], script: true}]} /></Dark>, true),
-  sc(44880, 46260, (n) => <><Foot src="c12" at={0.5} len={n} /><Tick label="fábrica" /></>),
-  sc(46260, 47400, (n) => <><Foot src="c00" at={5} len={n} /><Tick label="distribuidora" /></>),
-  sc(47400, 48220, (n) => <><Foot src="c06" at={0.5} len={n} /><Tick label="tienda establecida" /></>),
-  sc(48220, 51100, (n) => <><Foot src="c09" at={1} len={n} /><T_ from={48220} to={51100} texts={[{t: 48220, pre: R(168, 171), main: R(172, 173), post: R(174, 177)}]} /></>, true),
+  sc(44880, 46260, (n) => <><Foot src="aut" at={36.7} len={n} /><Tick label="fábrica" /></>),
+  sc(46260, 47400, (n) => <><Foot src="s17" at={14.2} len={n} /><BlurBox x={0} y={1230} w={1080} h={690} /><Tick label="distribuidora" /></>),
+  sc(47400, 48220, (n) => <><Foot src="s15" at={12} len={n} /><Tick label="tienda establecida" /></>),
+  sc(48220, 51100, (n) => <><Foot src="s17" at={30} len={n} /><BlurBox x={0} y={1230} w={1080} h={690} /><T_ from={48220} to={51100} texts={[{t: 48220, pre: R(168, 171), main: R(172, 173), post: R(174, 177)}]} /></>, true),
   sc(51100, 53260, (n) => <><Foot src="a03" at={3.4} len={n} /><T_ from={51100} to={53260} texts={[{t: 51100, pre: R(178, 182), main: R(183, 185)}]} /></>, true),
-  sc(53260, 55480, (n) => <><Foot src="c04" at={4} len={n} /><T_ from={53260} to={55480} texts={[{t: 53260, pre: R(186, 190), main: R(191, 193)}]} /></>, true),
+  sc(53260, 55480, (n) => <><Foot src="c04" at={5.5} len={n} /><T_ from={53260} to={55480} texts={[{t: 53260, pre: R(186, 190), main: R(191, 193)}]} /></>, true),
   // Cierre
-  sc(55480, 59740, (n) => <><Foot src="a01" at={7.8} len={n} dim={0.6} /><T_ from={55480} to={59740} texts={[{t: 55480, pre: [194], main: [195], post: R(197, 200)}, {t: 57180, pre: R(201, 204), main: R(205, 206), post: R(207, 211)}]} /></>, true),
+  sc(55480, 59740, (n) => <><Foot src="c07" at={6.0} len={n} dim={0.6} /><T_ from={55480} to={59740} texts={[{t: 55480, pre: [194], main: [195], post: R(197, 200)}, {t: 57180, pre: R(201, 204), main: R(205, 206), post: R(207, 211)}]} /></>, true),
 ];
 
 /* ---------- Audio ---------- */

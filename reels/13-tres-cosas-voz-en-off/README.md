@@ -7,3 +7,8 @@
   barra de margen, 4 roles "¿Quién va a…?" (1/4…4/4), checklist fábrica / distribuidora / tienda establecida.
   Tomas: auditorías a00–a04 (WhatsApp desenfocado) + bodegas, tiendas y lives del reel 10 (números difuminados).
 - Música: pista 1 de Suno desde 3 s. Mezcla: fondo 24,2 dB bajo la voz, peor 10,1 dB.
+
+## Versión 2 (tomas nuevas)
+- Tomas distintas a las del reel 12: video de la importadora de juguetes (aut = src_blur del reel 7, número difuminado), c03, c08, c09, c11, s14, s17 y partes no usadas de a01 (8,8 s) y a03 (3,4 s).
+- "Responder los mensajes": ícono de chat (no hay otra toma de WhatsApp).
+- Comentarios con nombres de personas difuminados (BlurBox con backdrop-filter) en aut 23,6 s, s14 y s17.
