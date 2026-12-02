@@ -235,13 +235,14 @@ const SandraWin: React.FC = () => {
   const fr = useCurrentFrame();
   const s = fr / FPS;
   // fuente 1080x1920: se muestra la franja de la cara y las manos (sin el cuaderno)
-  // más cerca y corrido a la derecha: así no se ve el celular del trípode que está a su izquierda
-  const scale = CAM.w / 1080 * 1.3, srcTop = 480, centerX = 625;
+  // encuadre original (como la primera versión); el trípode se borra con un parche de pared desde el segundo plano (≈5 s)
+  const scale = CAM.w / 1080 * 1.06, srcTop = 430, centerX = 540;
   return (
     <div style={{position: 'absolute', left: CAM.x, top: CAM.y, width: CAM.w, height: CAM.h, borderRadius: 40, overflow: 'hidden', background: '#111',
       boxShadow: '0 30px 80px rgba(0,0,0,0.6)'}}>
       <div style={{position: 'absolute', left: CAM.w / 2 - centerX * scale + 3 * Math.sin(s * 0.8), top: -srcTop * scale + 2 * Math.sin(s * 1.1), width: 1080 * scale, height: 1920 * scale}}>
         <OffthreadVideo src={A('aroll.mp4')} muted={!!P.muteVoice} style={{width: '100%', height: '100%', filter: 'contrast(1.04) saturate(1.02)'}} />
+        {fr >= f(4980) && <Img src={A('parche_tripode.png')} style={{position: 'absolute', left: 0, top: 0, width: '100%', height: '100%', filter: 'contrast(1.04) saturate(1.02)'}} />}
       </div>
     </div>
   );
