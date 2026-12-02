@@ -235,11 +235,12 @@ const SandraWin: React.FC = () => {
   const fr = useCurrentFrame();
   const s = fr / FPS;
   // fuente 1080x1920: se muestra la franja de la cara y las manos (sin el cuaderno)
-  const scale = CAM.w / 1080 * 1.06, srcTop = 430;
+  // más cerca y corrido a la derecha: así no se ve el celular del trípode que está a su izquierda
+  const scale = CAM.w / 1080 * 1.3, srcTop = 480, centerX = 625;
   return (
     <div style={{position: 'absolute', left: CAM.x, top: CAM.y, width: CAM.w, height: CAM.h, borderRadius: 40, overflow: 'hidden', background: '#111',
       boxShadow: '0 30px 80px rgba(0,0,0,0.6)'}}>
-      <div style={{position: 'absolute', left: -(1080 * scale - CAM.w) / 2 + 3 * Math.sin(s * 0.8), top: -srcTop * scale + 2 * Math.sin(s * 1.1), width: 1080 * scale, height: 1920 * scale}}>
+      <div style={{position: 'absolute', left: CAM.w / 2 - centerX * scale + 3 * Math.sin(s * 0.8), top: -srcTop * scale + 2 * Math.sin(s * 1.1), width: 1080 * scale, height: 1920 * scale}}>
         <OffthreadVideo src={A('aroll.mp4')} muted={!!P.muteVoice} style={{width: '100%', height: '100%', filter: 'contrast(1.04) saturate(1.02)'}} />
       </div>
     </div>

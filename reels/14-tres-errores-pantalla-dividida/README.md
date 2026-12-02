@@ -7,3 +7,4 @@
     Los trazos se ajustan al ancho real del texto (medido con canvas).
   - Abajo: Sandra en ventana redondeada sobre negro (estilo referencia @ramiro.contenido), mostrando cara y manos, sin el cuaderno.
 - Sonido: voz + marcador escribiendo (public/marker.wav, sintetizado) + ding en ✓ + golpe en EMPRESA. Sin música.
+- Encuadre de Sandra más cerrado (×1,3, centro x=625, desde y=480) para que no se vea el celular del trípode.
