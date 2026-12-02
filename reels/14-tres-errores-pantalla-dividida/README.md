@@ -9,3 +9,4 @@
 - Sonido: voz + marcador escribiendo (public/marker.wav, sintetizado) + ding en ✓ + golpe en EMPRESA. Sin música.
 - Encuadre de Sandra más cerrado (×1,3, centro x=625, desde y=480) para que no se vea el celular del trípode.
 - v2: vuelve el encuadre original (×1,06) y el trípode se borra con `parche_tripode.png` (pared reconstruida a partir de la mediana del plano fijo, degradado por fila + grano), aplicado desde 4,98 s (el primer plano no tiene trípode).
+- v3 (final): encuadre intermedio ×1,18 (centro x=585, desde y=455), sin parche; puede asomarse un borde del trípode.
