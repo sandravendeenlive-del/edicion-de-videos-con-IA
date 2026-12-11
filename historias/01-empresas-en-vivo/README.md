@@ -7,3 +7,6 @@
 ## v4 (animada, Remotion)
 - `HistoriaEmpresas.tsx` (composición `HistoriaEmpresas`): las palabras entran una por una, las etiquetas "empresas" y "en vivo" saltan con rebote y laten con cada corte del video, el punto rojo de live late, "conmigo" se escribe a mano y luego se dibuja el subrayado.
 - Video de fondo: `remotion/public/historia1.mp4` (original convertido a h264, ignorado en git).
+
+## v5 (centrada, sin animación)
+- `titulo-centro.html` → `titulo-centro.png`, superpuesto fijo con ffmpeg en el centro vertical del video, con un velo suave solo en la franja del título.
