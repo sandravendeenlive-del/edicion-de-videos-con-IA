@@ -1,0 +1,128 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:P;font-weight:900;src:url(../remotion/public/fonts/poppins-900.woff2)}
+@font-face{font-family:P;font-weight:800;src:url(../remotion/public/fonts/poppins-800.woff2)}
+@font-face{font-family:P;font-weight:700;src:url(../remotion/public/fonts/poppins-700.woff2)}
+@font-face{font-family:C;src:url(../remotion/public/fonts/caveat-700.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1600px;height:1200px;position:relative;overflow:hidden;font-family:P;background:#EDE3D2}
+.abs{position:absolute}
+/* pared */
+.wall{left:0;top:0;width:1600px;height:960px;background:
+ radial-gradient(ellipse 700px 520px at 800px 520px,rgba(255,244,205,.55),rgba(255,244,205,0) 70%),
+ linear-gradient(180deg,#F1E9DB 0%,#E9DDC8 100%)}
+.wall:after{content:"";position:absolute;inset:0;opacity:.35;background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 3px,rgba(0,0,0,.015) 3px 7px)}
+/* piso */
+.floor{left:0;top:960px;width:1600px;height:240px;background:linear-gradient(180deg,#C8AC88,#B8986F);}
+.floor:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(80,50,25,.10) 0 2px,transparent 2px 200px)}
+.base{left:0;top:948px;width:1600px;height:14px;background:#F7F1E6;box-shadow:0 2px 0 rgba(0,0,0,.06)}
+.rug{left:420px;top:1010px;width:760px;height:170px;border-radius:50%;background:radial-gradient(ellipse at center,#F4ECDD 0%,#EADDC6 70%,#E2D2B6 100%);box-shadow:0 6px 18px rgba(60,40,20,.15)}
+/* panel de listones */
+.slats{left:520px;top:150px;width:560px;height:800px;border-radius:10px;background:repeating-linear-gradient(90deg,#8A6647 0 30px,#5E4330 30px 38px);box-shadow:0 0 0 0 transparent,0 0 120px 20px rgba(246,223,131,.55),0 30px 50px rgba(60,40,20,.25)}
+.slats:after{content:"";position:absolute;inset:0;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(0,0,0,.12))}
+/* neon */
+.neon{left:520px;width:560px;top:250px;text-align:center;font-family:C;font-size:120px;color:#FFF6CC;text-shadow:0 0 6px #FFF3B8,0 0 18px #F6DF83,0 0 42px #F2D36B,0 0 80px rgba(242,211,107,.8)}
+.neon2{left:520px;width:560px;top:395px;text-align:center;font-family:P;font-weight:800;font-size:30px;letter-spacing:12px;color:#FFF6CC;text-shadow:0 0 10px #F6DF83,0 0 30px rgba(242,211,107,.9)}
+.dot{display:inline-block;width:22px;height:22px;border-radius:50%;background:#FE2C55;box-shadow:0 0 14px #FE2C55,0 0 30px rgba(254,44,85,.7);margin-right:14px;position:relative;top:-2px}
+/* repisas */
+.shelf{width:250px;height:18px;background:#7A5A41;border-radius:3px;box-shadow:0 10px 16px rgba(60,40,20,.22)}
+.book{position:absolute;bottom:18px;border-radius:2px}
+.pot{position:absolute;bottom:18px;width:54px;height:50px;border-radius:6px 6px 16px 16px;background:#F4ECDD;box-shadow:inset -8px 0 0 rgba(0,0,0,.05)}
+.leaf{position:absolute;border-radius:60% 0 60% 0;background:#8FA77A}
+/* escritorio */
+.top{left:430px;top:690px;width:740px;height:34px;background:linear-gradient(180deg,#D9BF98,#C9AB80);border-radius:4px;box-shadow:0 14px 24px rgba(60,40,20,.25)}
+.edge{left:430px;top:724px;width:740px;height:14px;background:#F7F3EC}
+.leg{top:738px;width:22px;height:230px;background:#F7F3EC;box-shadow:inset -4px 0 0 rgba(0,0,0,.06)}
+.ledstrip{left:445px;top:738px;width:710px;height:6px;background:#FFE9A0;box-shadow:0 0 30px 10px rgba(246,223,131,.55);border-radius:3px}
+/* silla */
+.chair{left:640px;top:520px;width:320px;height:200px;border-radius:120px 120px 30px 30px;background:radial-gradient(circle at 30% 30%,#F8F2E8,#E8DCC9);box-shadow:inset 0 -12px 20px rgba(0,0,0,.06),0 10px 24px rgba(60,40,20,.18)}
+/* laptop (de espaldas) */
+.lap{left:700px;top:585px;width:200px;height:108px;background:linear-gradient(180deg,#3B3F4A,#2E323B);border-radius:8px 8px 2px 2px}
+.lap:after{content:"";position:absolute;left:90px;top:40px;width:20px;height:24px;border-radius:50%;background:rgba(255,255,255,.12)}
+/* micrófono con brazo */
+.arm1{left:1035px;top:560px;width:10px;height:135px;background:#2A2A2E;border-radius:5px}
+.arm2{left:930px;top:548px;width:120px;height:10px;background:#2A2A2E;border-radius:5px;transform:rotate(-14deg);transform-origin:right center}
+.mic{left:905px;top:548px;width:40px;height:84px;border-radius:20px;background:repeating-linear-gradient(180deg,#3A3A40 0 5px,#2A2A2E 5px 9px);transform:rotate(-20deg)}
+/* luz led (la que ya tienes) */
+.stand{width:8px;background:#1E1E22}
+.panel{width:190px;height:120px;background:#1E1E22;border-radius:6px;padding:10px}
+.panel i{display:block;width:100%;height:100%;border-radius:3px;background:radial-gradient(#fff,#FFF3D0);box-shadow:0 0 60px 20px rgba(255,243,208,.6)}
+/* pantalla vertical */
+.tv{left:1250px;top:160px;width:300px;height:534px;border-radius:22px;background:#111;padding:10px;box-shadow:0 30px 60px rgba(30,20,10,.35)}
+.scr{width:100%;height:100%;border-radius:14px;overflow:hidden;position:relative;background:linear-gradient(170deg,#F6DF83 0%,#EBD8A6 45%,#C9A97E 100%)}
+.pole{left:1394px;top:694px;width:12px;height:268px;background:linear-gradient(90deg,#2A2A2E,#45454C)}
+.feet{left:1300px;top:956px;width:200px;height:14px;border-radius:7px;background:#2A2A2E}
+.lbl{width:50px;height:50px;border-radius:50%;background:#3B2A1E;color:#F6DF83;font-weight:900;font-size:26px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,.25);border:3px solid #F6DF83}
+.title{left:40px;top:34px;font-weight:900;font-size:40px;color:#3B2A1E;letter-spacing:-1px}
+.title small{display:block;font-family:C;font-size:38px;color:#8A6647;font-weight:700;letter-spacing:0;margin-top:-6px}
+</style></head><body>
+<div class="abs wall"></div>
+<div class="abs base"></div>
+<div class="abs floor"></div>
+<div class="abs rug"></div>
+
+<!-- panel de listones + neón -->
+<div class="abs slats"></div>
+<div class="abs neon">Vende en vivo</div>
+<div class="abs neon2"><span class="dot"></span>ON AIR</div>
+
+<!-- repisas izquierda -->
+<div class="abs" style="left:262px;top:330px">
+  <div class="shelf"></div>
+  <div class="book" style="left:20px;width:26px;height:120px;background:#C9A97E"></div>
+  <div class="book" style="left:48px;width:22px;height:104px;background:#F4ECDD"></div>
+  <div class="book" style="left:72px;width:30px;height:128px;background:#8A6647"></div>
+  <div class="book" style="left:104px;width:22px;height:96px;background:#F6DF83;transform:rotate(14deg);transform-origin:bottom left"></div>
+  <div class="pot" style="left:170px"></div>
+  <div class="leaf" style="left:172px;bottom:64px;width:40px;height:56px"></div><div class="leaf" style="left:196px;bottom:58px;width:34px;height:64px;transform:scaleX(-1)"></div><div class="leaf" style="left:186px;bottom:80px;width:26px;height:58px"></div>
+</div>
+<div class="abs" style="left:262px;top:540px">
+  <div class="shelf"></div>
+  <div class="abs" style="left:18px;bottom:18px;width:150px;height:78px;border-radius:8px;background:#F4ECDD;border:6px solid #C9A97E;display:flex;align-items:center;justify-content:center;font-family:C;font-size:26px;color:#3B2A1E;width:150px">Sandra Ibáñez</div>
+  <div class="abs" style="left:184px;bottom:18px;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFF6CC,#F6DF83);box-shadow:0 0 30px rgba(246,223,131,.8)"></div>
+</div>
+
+<!-- luz LED que ya tienes (izquierda) -->
+<div class="abs stand" style="left:128px;top:520px;height:440px"></div>
+<div class="abs" style="left:68px;top:950px;width:130px;height:10px;background:#1E1E22;border-radius:5px"></div>
+<div class="abs panel" style="left:38px;top:410px;transform:rotate(-8deg)"><i></i></div>
+
+<!-- silla, escritorio -->
+<div class="abs chair"></div>
+<div class="abs lap"></div>
+<div class="abs top"></div>
+<div class="abs edge"></div>
+<div class="abs ledstrip"></div>
+<div class="abs leg" style="left:460px"></div><div class="abs leg" style="left:1118px"></div>
+<!-- cosas en el escritorio -->
+<div class="abs" style="left:480px;top:640px;width:46px;height:50px;border-radius:6px 6px 14px 14px;background:#F4ECDD"></div>
+<div class="abs leaf" style="left:484px;top:592px;width:30px;height:50px"></div><div class="abs leaf" style="left:500px;top:598px;width:26px;height:46px;transform:scaleX(-1)"></div>
+<div class="abs" style="left:560px;top:655px;width:110px;height:36px;border-radius:4px;background:#F6DF83;box-shadow:inset 0 -6px 0 #E8CF6A"></div>
+<div class="abs" style="left:566px;top:640px;width:100px;height:16px;border-radius:3px;background:#F4ECDD"></div>
+<div class="abs arm1"></div><div class="abs arm2"></div><div class="abs mic"></div>
+
+<!-- pantalla vertical con paral -->
+<div class="abs pole"></div>
+<div class="abs feet"></div>
+<div class="abs tv"><div class="scr">
+  <div class="abs" style="left:14px;top:14px;background:#FE2C55;color:#fff;font-weight:800;font-size:15px;padding:4px 10px;border-radius:6px">● LIVE</div>
+  <div class="abs" style="right:14px;top:14px;background:rgba(0,0,0,.35);color:#fff;font-weight:700;font-size:14px;padding:4px 10px;border-radius:6px">👁 1.248</div>
+  <div class="abs" style="left:0;right:0;top:92px;text-align:center;font-family:C;font-size:40px;color:#3B2A1E">Curso</div>
+  <div class="abs" style="left:18px;right:18px;top:136px;text-align:center;font-weight:900;font-size:40px;line-height:1;color:#3B2A1E;letter-spacing:-1px">VENDE<br>EN VIVO</div>
+  <div class="abs" style="left:40px;right:40px;top:240px;height:44px;border-radius:22px;background:#3B2A1E;color:#F6DF83;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center">Inscríbete hoy</div>
+  <div class="abs" style="left:14px;bottom:84px;background:rgba(255,255,255,.8);border-radius:12px;padding:6px 10px;font-size:13px;font-weight:700;color:#3B2A1E">¿Cuándo empieza? 🙌</div>
+  <div class="abs" style="left:14px;bottom:44px;background:rgba(255,255,255,.8);border-radius:12px;padding:6px 10px;font-size:13px;font-weight:700;color:#3B2A1E">Quiero el curso!! 🔥</div>
+  <div class="abs" style="left:14px;bottom:12px;background:rgba(59,42,30,.85);border-radius:12px;padding:6px 10px;font-size:13px;font-weight:700;color:#F6DF83">LIVE 💬 me inscribo</div>
+</div></div>
+
+<div class="abs title">Tu set para lives<small>propuesta · paleta beige, café y amarillo mantequilla</small></div>
+
+<!-- marcadores -->
+<div class="abs lbl" style="left:1095px;top:160px">1</div>
+<div class="abs lbl" style="left:1080px;top:270px">2</div>
+<div class="abs lbl" style="left:1530px;top:140px">3</div>
+<div class="abs lbl" style="left:505px;top:270px">4</div>
+<div class="abs lbl" style="left:20px;top:380px">5</div>
+<div class="abs lbl" style="left:1180px;top:740px">6</div>
+<div class="abs lbl" style="left:985px;top:500px">7</div>
+<div class="abs lbl" style="left:620px;top:480px">8</div>
+</body></html>
