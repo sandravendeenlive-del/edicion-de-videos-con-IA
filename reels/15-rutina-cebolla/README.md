@@ -20,3 +20,6 @@
 - v7: solo 8 efectos de sonido suaves (golpe en "calva", brillo en productos, whoosh en los pasos, un pop en beneficios); pista original al 90%.
 - v8: vuelven los efectos de la v6 pero sin ningún "soplo" (air/whoosh).
 - v9: solo pops (14) en las etiquetas, notas y "calva"; sin sonidos de viento/brillo.
+
+## Versión LIVE
+Mismo video y edición (v9), con el cierre nuevo: "¿quieres comprarlo ya mismo? · entra al LIVE · precios especiales". Composición `RutinaLive`; usa las imágenes del video original con el audio nuevo (el archivo nuevo de Drive trae la imagen solo hasta el segundo 25).

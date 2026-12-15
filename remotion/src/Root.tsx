@@ -10,6 +10,7 @@ import {VozDos, VOZ2_DURATION} from './VozDos';
 import {Pizarra, PIZARRA_DURATION} from './Pizarra';
 import {HistoriaEmpresas, HISTORIA_DURATION} from './HistoriaEmpresas';
 import {Rutina, RUTINA_DURATION} from './Rutina';
+import {RutinaLive, RUTINA_LIVE_DURATION} from './RutinaLive';
 export const Root: React.FC = () => (
   <>
     <Composition id="Reel" component={Reel} durationInFrames={DURATION} fps={30} width={1080} height={1920} />
@@ -22,5 +23,6 @@ export const Root: React.FC = () => (
     <Composition id="Pizarra" component={Pizarra} durationInFrames={PIZARRA_DURATION} fps={30} width={1080} height={1920} />
     <Composition id="HistoriaEmpresas" component={HistoriaEmpresas} durationInFrames={HISTORIA_DURATION} fps={30} width={1080} height={1920} />
     <Composition id="Rutina" component={Rutina} durationInFrames={RUTINA_DURATION} fps={30} width={1080} height={1920} />
+    <Composition id="RutinaLive" component={RutinaLive} durationInFrames={RUTINA_LIVE_DURATION} fps={30} width={1080} height={1920} />
   </>
 );
