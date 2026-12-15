@@ -227,22 +227,44 @@ const ProductGlow: React.FC = () => {
   return <Img src={staticFile(`prod/o_${String(f).padStart(5, '0')}.png`)} style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920}} />;
 };
 
+
+/* destello de luz suave sobre el producto (momentos sin máscara limpia) */
+const LightFlash: React.FC<{at: number; x: number; y: number; r?: number}> = ({at, x, y, r = 380}) => {
+  const t = useT(); const d = t - at;
+  if (d < 0 || d > 1.3) return null;
+  const glow = interpolate(d, [0, 0.25, 0.7, 1.3], [0, 0.85, 0.5, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const sw = interpolate(d, [0.1, 0.95], [-1.2, 1.2], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  return <>
+    <div style={{position: 'absolute', left: x - r, top: y - r * 1.3, width: r * 2, height: r * 2.6, borderRadius: '50%', mixBlendMode: 'screen', opacity: glow,
+      background: 'radial-gradient(closest-side, rgba(255,255,255,.55), rgba(241,232,255,.25) 55%, rgba(241,232,255,0) 100%)'}} />
+    <div style={{position: 'absolute', left: x - r, top: y - r * 1.3, width: r * 2, height: r * 2.6, overflow: 'hidden', mixBlendMode: 'screen', opacity: glow,
+      WebkitMaskImage: 'radial-gradient(closest-side, #000 60%, transparent 100%)'}}>
+      <div style={{position: 'absolute', left: `${sw * 100}%`, top: '-20%', width: '40%', height: '140%', transform: 'rotate(22deg)',
+        background: 'linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.75), rgba(255,255,255,0))'}} />
+    </div>
+    <Glitter x={x - r * 0.55} y={y - r * 0.7} at={at + 0.15} s={46} /><Glitter x={x + r * 0.6} y={y - r * 0.2} at={at + 0.3} s={36} /><Glitter x={x + r * 0.3} y={y + r * 0.8} at={at + 0.45} s={28} />
+  </>;
+};
+
 /* ---------- efectos de sonido (más presentes: la pista ya trae música) ---------- */
 const SFX: [number, string, number][] = [
-  [0.35, 'air.wav', 0.5], [2.1, 'air.wav', 0.55], [3.58, 'hit.wav', 0.75], [4.0, 'air.wav', 0.55], [4.65, 'shimmer.wav', 0.7],
-  [6.45, 'shimmer.wav', 0.6], [7.8, 'air.wav', 0.55], [8.9, 'shimmer.wav', 0.6], [10.06, 'air.wav', 0.55],
-  [13.88, 'pop.wav', 0.7], [14.34, 'pop.wav', 0.7], [14.76, 'pop.wav', 0.7], [16.42, 'tap.wav', 0.8], [16.55, 'shimmer.wav', 0.6],
-  [18.06, 'air.wav', 0.55], [19.44, 'pop.wav', 0.7], [22.64, 'tap.wav', 0.8], [25.0, 'air.wav', 0.5],
-  [26.38, 'air.wav', 0.55], [27.05, 'shimmer.wav', 0.65], [29.6, 'shimmer.wav', 0.7], [30.52, 'correct.wav', 0.45], [31.64, 'correct.wav', 0.45],
-  [32.46, 'air.wav', 0.55], [34.3, 'pop.wav', 0.7], [35.02, 'pop.wav', 0.7], [36.1, 'pop.wav', 0.55], [39.1, 'air.wav', 0.5],
-  [40.9, 'pop.wav', 0.65], [41.52, 'pop.wav', 0.65], [41.94, 'shimmer.wav', 0.75], [42.5, 'air.wav', 0.5], [42.82, 'shimmer.wav', 0.7], [44.12, 'pop.wav', 0.75],
+  [0.35, 'air_l.wav', 0.5], [2.1, 'air_l.wav', 0.55], [3.58, 'hit.wav', 0.75], [4.0, 'air_l.wav', 0.55], [4.65, 'shimmer_l.wav', 0.7],
+  [6.45, 'shimmer_l.wav', 0.6], [7.8, 'air_l.wav', 0.55], [8.9, 'shimmer_l.wav', 0.6], [10.06, 'air_l.wav', 0.55],
+  [13.88, 'pop_l.wav', 0.8], [14.34, 'pop_l.wav', 0.8], [14.76, 'pop_l.wav', 0.8], [16.42, 'tap_l.wav', 0.9], [16.55, 'shimmer_l.wav', 0.6],
+  [18.06, 'air_l.wav', 0.55], [19.44, 'pop_l.wav', 0.8], [22.64, 'tap_l.wav', 0.9], [25.0, 'air_l.wav', 0.5],
+  [26.38, 'air_l.wav', 0.55], [27.05, 'shimmer_l.wav', 0.65], [29.6, 'shimmer_l.wav', 0.7], [30.52, 'correct_l.wav', 0.55], [31.64, 'correct_l.wav', 0.55],
+  [32.46, 'air_l.wav', 0.55], [34.3, 'pop_l.wav', 0.8], [35.02, 'pop_l.wav', 0.8], [36.1, 'pop_l.wav', 0.8], [39.1, 'air_l.wav', 0.5],
+  [40.9, 'pop_l.wav', 0.8], [41.52, 'pop_l.wav', 0.8], [41.94, 'shimmer_l.wav', 0.75], [42.5, 'air_l.wav', 0.5], [42.82, 'shimmer_l.wav', 0.7], [44.12, 'pop_l.wav', 0.8],
 ];
 
 export const Rutina: React.FC = () => (
   <AbsoluteFill style={{background: '#000'}}>
-    <OffthreadVideo src={staticFile('rutina.mp4')} />
+    <OffthreadVideo src={staticFile('rutina.mp4')} volume={0.7} />
     {SFX.map(([at, f, v], i) => <Sequence key={i} from={Math.round(at * FPS)} durationInFrames={75}><Audio src={staticFile(f)} volume={v} /></Sequence>)}
     <ProductGlow />
+    <LightFlash at={4.65} x={330} y={980} r={330} />
+    <LightFlash at={16.55} x={460} y={520} r={330} />
+    <LightFlash at={27.05} x={300} y={820} r={340} />
     <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(20,10,35,.34) 0%, rgba(20,10,35,.10) 26%, rgba(20,10,35,0) 38%)'}} />
 
     <Captions />

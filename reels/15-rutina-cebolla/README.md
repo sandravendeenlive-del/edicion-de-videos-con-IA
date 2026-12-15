@@ -5,3 +5,9 @@
 - Composición Remotion `Rutina` (`remotion/src/Rutina.tsx`), palabras en `rutina_words.json` (ms).
 - Fondo: `remotion/public/rutina.mp4` (original pasado a h264, ignorado en git).
 - Render: `npx remotion render src/index.ts Rutina out/rutina_raw.mp4 --codec=h264 --crf=16` + `ffmpeg -c:v libx264 -crf 20 -af loudnorm=I=-14:TP=-1.5:LRA=11`.
+
+## v2
+- Tipografía estilo referencias: Montserrat (línea fina + palabra fuerte), palabras pastel con brillo lila, caligrafía Great Vibes, estrellitas plateadas, corazón y perla.
+- Resaltado de luz blanca (contorno + brillo + barrido) en los productos del cierre: máscaras con CLIPSeg + SlimSAM (`segprod.py`) y superposición con `glowprod.py` → `remotion/public/prod/` (no versionado).
+- En los pasos (shampoo, mascarilla, acondicionador) hay un destello de luz suave con estrellitas.
+- SFX reforzados (`*_l.wav`) y la pista original al 70% para dar espacio; se normaliza a -14 LUFS.
