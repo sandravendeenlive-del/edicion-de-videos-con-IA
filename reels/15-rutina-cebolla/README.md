@@ -11,3 +11,6 @@
 - Resaltado de luz blanca (contorno + brillo + barrido) en los productos del cierre: máscaras con CLIPSeg + SlimSAM (`segprod.py`) y superposición con `glowprod.py` → `remotion/public/prod/` (no versionado).
 - En los pasos (shampoo, mascarilla, acondicionador) hay un destello de luz suave con estrellitas.
 - SFX reforzados (`*_l.wav`) y la pista original al 70% para dar espacio; se normaliza a -14 LUFS.
+
+## v3
+- Textos reubicados para no taparle la cara: "Capilar" y "caída" bajan al pecho, etiquetas de beneficios a la derecha, "dale click aquí abajo" sobre la flecha, "raíz a medios" sale antes de que aparezca su cara.

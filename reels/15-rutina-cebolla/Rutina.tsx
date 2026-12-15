@@ -209,7 +209,9 @@ const CTA: React.FC = () => {
       <div style={{position: 'absolute', left: 0, right: 0, top: 230, textAlign: 'center'}}>
         <div style={{fontFamily: MS, fontWeight: 500, fontSize: 56, color: '#fff', textShadow: soft, opacity: p1, transform: `translateY(${(1 - p1) * 16}px)`}}>¿quieres probar esta</div>
         <div style={{fontFamily: GV, fontSize: 140, color: '#fff', lineHeight: 1.0, textShadow: `0 0 16px rgba(255,255,255,.6), ${soft}`, clipPath: `inset(-30% ${(1 - interpolate(t, [42.6, 43.3], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})) * 100}% -30% -5%)`}}>Rutina?</div>
-        <div style={{display: 'inline-block', marginTop: 18, fontFamily: MS, fontWeight: 700, fontSize: 52, color: '#4A2F84', background: 'rgba(255,255,255,.95)', borderRadius: 999, padding: '12px 40px 14px',
+        </div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1290, textAlign: 'center'}}>
+        <div style={{display: 'inline-block', fontFamily: MS, fontWeight: 700, fontSize: 52, color: '#4A2F84', background: 'rgba(255,255,255,.95)', borderRadius: 999, padding: '12px 40px 14px',
           boxShadow: '0 0 0 3px rgba(205,182,245,.9), 0 0 26px rgba(205,182,245,.8)', transform: `scale(${p2})`}}>dale click aquí abajo</div>
       </div>
       {t > 44.1 && <svg viewBox="0 0 60 90" style={{position: 'absolute', left: 500, top: 1430 + b, width: 80, height: 120, filter: 'drop-shadow(0 0 10px rgba(205,182,245,.95)) drop-shadow(0 4px 8px rgba(0,0,0,.4))'}}>
@@ -248,7 +250,7 @@ const LightFlash: React.FC<{at: number; x: number; y: number; r?: number}> = ({a
 
 /* ---------- efectos de sonido (más presentes: la pista ya trae música) ---------- */
 const SFX: [number, string, number][] = [
-  [0.35, 'air_l.wav', 0.5], [2.1, 'air_l.wav', 0.55], [3.58, 'hit.wav', 0.75], [4.0, 'air_l.wav', 0.55], [4.65, 'shimmer_l.wav', 0.7],
+  [0.35, 'air_l.wav', 0.5], [2.1, 'air_l.wav', 0.55], [3.58, 'hit.wav', 0.75], [4.55, 'air_l.wav', 0.55], [4.65, 'shimmer_l.wav', 0.7],
   [6.45, 'shimmer_l.wav', 0.6], [7.8, 'air_l.wav', 0.55], [8.9, 'shimmer_l.wav', 0.6], [10.06, 'air_l.wav', 0.55],
   [13.88, 'pop_l.wav', 0.8], [14.34, 'pop_l.wav', 0.8], [14.76, 'pop_l.wav', 0.8], [16.42, 'tap_l.wav', 0.9], [16.55, 'shimmer_l.wav', 0.6],
   [18.06, 'air_l.wav', 0.55], [19.44, 'pop_l.wav', 0.8], [22.64, 'tap_l.wav', 0.9], [25.0, 'air_l.wav', 0.5],
@@ -273,29 +275,29 @@ export const Rutina: React.FC = () => (
     <Arrow from={0.3} to={2.1} x={700} y={170} w={170} rot={-150} />
     <Title from={2.1} to={4.0} small="antes casi me quedo" main="calva" size={150} style="pastel" deco="heart" />
     {/* rutina */}
-    <Title from={4.0} to={7.2} small="mi rutina" main="Capilar" size={120} style="script" deco="stars" />
-    <Title from={7.8} to={10.0} small="adiós a la" main="caída" size={140} style="pastel" deco="stars" />
+    <Title from={4.55} to={7.2} small="mi rutina" main="Capilar" size={120} style="script" deco="stars" y={1330} />
+    <Title from={7.8} to={10.0} small="adiós a la" main="caída" size={140} style="pastel" deco="stars" y={1300} />
 
     {/* paso 1 */}
     <Title from={10.06} to={12.4} small="paso 1" main="Mascarilla" size={112} deco="pearl" />
-    <Tag from={13.88} to={17.9} x={270} y={900} text="Biotina" rot={-4} />
-    <Tag from={14.34} to={17.9} x={800} y={1060} text="Queratina" rot={3} />
-    <Tag from={14.76} to={17.9} x={300} y={1230} text="Aminoácidos" rot={-2} />
+    <Tag from={13.88} to={17.9} x={790} y={1260} text="Biotina" rot={-4} />
+    <Tag from={14.34} to={17.9} x={830} y={1420} text="Queratina" rot={3} />
+    <Tag from={14.76} to={17.9} x={770} y={1580} text="Aminoácidos" rot={-2} />
     <Note from={16.4} to={17.95} x={330} y={500} lines={['20 minutos', 'y enjuago']} />
     <Circle from={16.5} to={17.95} x={325} y={500} w={340} h={180} />
 
     {/* paso 2 */}
     <Title from={18.06} to={20.4} small="paso 2" main="Shampoo" size={120} deco="pearl" />
-    <Tag from={19.44} to={22.3} x={790} y={760} text="raíz a medios" />
-    <Arrow from={19.6} to={22.3} x={560} y={790} w={150} rot={150} />
+    <Tag from={19.44} to={21.4} x={790} y={760} text="raíz a medios" />
+    <Arrow from={19.6} to={21.4} x={560} y={790} w={150} rot={150} />
     <Note from={22.6} to={24.9} x={790} y={760} lines={['3 minutos más']} />
     <Title from={25.0} to={26.35} small="ayuda a disminuir la" main="caída" size={120} style="pastel" deco="none" />
 
     {/* paso 3 */}
     <Title from={26.38} to={28.8} small="paso 3" main="Acondicionador" size={96} deco="pearl" />
     <Title from={29.6} to={30.5} small="con" main="Vitamina E" size={100} style="script" deco="stars" />
-    <Tag from={30.52} to={32.4} x={290} y={950} text="desenreda" icon="check" rot={-3} />
-    <Tag from={31.64} to={32.4} x={790} y={1090} text="suavidad" icon="check" rot={3} />
+    <Tag from={30.52} to={32.4} x={790} y={1380} text="desenreda" icon="check" rot={-3} />
+    <Tag from={31.64} to={32.4} x={820} y={1540} text="suavidad" icon="check" rot={3} />
 
     {/* paso 4 */}
     <Title from={32.46} to={34.0} small="último paso" main="Tónico" size={124} deco="pearl" />
