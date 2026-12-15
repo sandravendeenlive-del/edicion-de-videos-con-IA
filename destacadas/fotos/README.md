@@ -4,3 +4,4 @@ Recortes cuadrados (1080x1080) sacados del material ya subido:
 - empresas-a.jpg: auditando una bodega con el cliente (historia1.mp4, 16.2 s).
 - empresas-b.jpg: asesorando a una clienta en su local (historia1.mp4, 3.6 s).
 - empresas-c.jpg: en la bodega de jeans (fondo-4 del carrusel).
+- asi-vendo-live-b.jpg: dentro del live (grabación de pantalla, aut.mp4 11.0 s), recortado sin el letrero ni los comentarios.
