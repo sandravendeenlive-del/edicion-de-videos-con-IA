@@ -250,13 +250,18 @@ const LightFlash: React.FC<{at: number; x: number; y: number; r?: number}> = ({a
 
 /* ---------- efectos de sonido (más presentes: la pista ya trae música) ---------- */
 const SFX: [number, string, number][] = [
-  [3.58, 'hit.wav', 0.55], [4.65, 'shimmer.wav', 0.45], [10.06, 'air.wav', 0.35], [13.88, 'pop.wav', 0.45],
-  [18.06, 'air.wav', 0.35], [26.38, 'air.wav', 0.35], [32.46, 'air.wav', 0.35], [42.82, 'shimmer.wav', 0.5],
+  [3.58, 'hit.wav', 0.75], [4.65, 'shimmer_l.wav', 0.7],
+  [6.45, 'shimmer_l.wav', 0.6], [8.9, 'shimmer_l.wav', 0.6],
+  [13.88, 'pop_l.wav', 0.8], [14.34, 'pop_l.wav', 0.8], [14.76, 'pop_l.wav', 0.8], [16.42, 'tap_l.wav', 0.9], [16.55, 'shimmer_l.wav', 0.6],
+  [19.44, 'pop_l.wav', 0.8], [22.64, 'tap_l.wav', 0.9],
+  [27.05, 'shimmer_l.wav', 0.65], [29.6, 'shimmer_l.wav', 0.7], [30.52, 'correct_l.wav', 0.55], [31.64, 'correct_l.wav', 0.55],
+  [34.3, 'pop_l.wav', 0.8], [35.02, 'pop_l.wav', 0.8], [36.1, 'pop_l.wav', 0.8],
+  [40.9, 'pop_l.wav', 0.8], [41.52, 'pop_l.wav', 0.8], [41.94, 'shimmer_l.wav', 0.75], [42.82, 'shimmer_l.wav', 0.7], [44.5, 'pop_l.wav', 0.8],
 ];
 
 export const Rutina: React.FC = () => (
   <AbsoluteFill style={{background: '#000'}}>
-    <OffthreadVideo src={staticFile('rutina.mp4')} volume={0.9} />
+    <OffthreadVideo src={staticFile('rutina.mp4')} volume={0.7} />
     {SFX.map(([at, f, v], i) => <Sequence key={i} from={Math.round(at * FPS)} durationInFrames={75}><Audio src={staticFile(f)} volume={v} /></Sequence>)}
     <ProductGlow />
     <LightFlash at={4.65} x={330} y={980} r={330} />
