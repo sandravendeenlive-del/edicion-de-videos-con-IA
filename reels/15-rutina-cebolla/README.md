@@ -17,3 +17,4 @@
 - v4: "hermoso / suave / Radiante" y "¿quieres probar esta Rutina?" bajan para no taparle la cara; "dale click aquí abajo" y la flecha van justo debajo.
 - v5: textos del final aún más abajo (pecho), con sombra lila oscura para leerse sobre el producto.
 - v6: flecha del inicio más abajo, señalando el pelo que se cae.
+- v7: solo 8 efectos de sonido suaves (golpe en "calva", brillo en productos, whoosh en los pasos, un pop en beneficios); pista original al 90%.
