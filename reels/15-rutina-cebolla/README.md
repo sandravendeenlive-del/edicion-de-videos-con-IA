@@ -14,3 +14,4 @@
 
 ## v3
 - Textos reubicados para no taparle la cara: "Capilar" y "caída" bajan al pecho, etiquetas de beneficios a la derecha, "dale click aquí abajo" sobre la flecha, "raíz a medios" sale antes de que aparezca su cara.
+- v4: "hermoso / suave / Radiante" y "¿quieres probar esta Rutina?" bajan para no taparle la cara; "dale click aquí abajo" y la flecha van justo debajo.

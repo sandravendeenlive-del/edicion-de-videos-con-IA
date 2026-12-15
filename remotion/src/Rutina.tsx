@@ -192,7 +192,7 @@ const Trio: React.FC = () => {
   if (t < 40.85 || t > 42.45) return null;
   const p1 = pop(t, 40.9), p2 = pop(t, 41.52), r = interpolate(t, [41.94, 42.35], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   return (
-    <div style={{position: 'absolute', left: 0, right: 0, top: 220, textAlign: 'center', opacity: fadeOut(t, 42.45)}}>
+    <div style={{position: 'absolute', left: 0, right: 0, top: 1180, textAlign: 'center', opacity: fadeOut(t, 42.45)}}>
       <div style={{fontFamily: MS, fontWeight: 500, fontSize: 64, color: '#fff', textShadow: soft, opacity: p1, transform: `scale(${0.8 + 0.2 * p1})`}}>hermoso</div>
       <div style={{fontFamily: MS, fontWeight: 700, fontSize: 104, letterSpacing: -2, lineHeight: 1.05, ...pastel(104), opacity: Math.min(1, p2 * 1.5), transform: `scale(${0.7 + 0.3 * p2})`}}>suave</div>
       <div style={{fontFamily: GV, fontSize: 150, color: '#fff', lineHeight: 1.0, textShadow: `0 0 16px rgba(255,255,255,.6), ${soft}`, clipPath: `inset(-30% ${(1 - r) * 100}% -30% -5%)`}}>Radiante</div>
@@ -203,21 +203,21 @@ const Trio: React.FC = () => {
 const CTA: React.FC = () => {
   const t = useT();
   if (t < 42.46) return null;
-  const p1 = pop(t, 42.5, 13), p2 = pop(t, 44.1, 10), b = Math.abs(Math.sin((t - 44.1) * 4)) * 22;
+  const p1 = pop(t, 42.5, 13), p2 = pop(t, 44.5, 10), b = Math.abs(Math.sin((t - 44.5) * 4)) * 22;
   return (
     <>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 230, textAlign: 'center'}}>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 780, textAlign: 'center'}}>
         <div style={{fontFamily: MS, fontWeight: 500, fontSize: 56, color: '#fff', textShadow: soft, opacity: p1, transform: `translateY(${(1 - p1) * 16}px)`}}>¿quieres probar esta</div>
         <div style={{fontFamily: GV, fontSize: 140, color: '#fff', lineHeight: 1.0, textShadow: `0 0 16px rgba(255,255,255,.6), ${soft}`, clipPath: `inset(-30% ${(1 - interpolate(t, [42.6, 43.3], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})) * 100}% -30% -5%)`}}>Rutina?</div>
         </div>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 1290, textAlign: 'center'}}>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1010, textAlign: 'center'}}>
         <div style={{display: 'inline-block', fontFamily: MS, fontWeight: 700, fontSize: 52, color: '#4A2F84', background: 'rgba(255,255,255,.95)', borderRadius: 999, padding: '12px 40px 14px',
           boxShadow: '0 0 0 3px rgba(205,182,245,.9), 0 0 26px rgba(205,182,245,.8)', transform: `scale(${p2})`}}>dale click aquí abajo</div>
       </div>
-      {t > 44.1 && <svg viewBox="0 0 60 90" style={{position: 'absolute', left: 500, top: 1430 + b, width: 80, height: 120, filter: 'drop-shadow(0 0 10px rgba(205,182,245,.95)) drop-shadow(0 4px 8px rgba(0,0,0,.4))'}}>
+      {t > 44.5 && <svg viewBox="0 0 60 90" style={{position: 'absolute', left: 500, top: 1110 + b, width: 80, height: 120, filter: 'drop-shadow(0 0 10px rgba(205,182,245,.95)) drop-shadow(0 4px 8px rgba(0,0,0,.4))'}}>
         <path d="M30 6V78M10 56l20 22 20-22" fill="none" stroke="#fff" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
       </svg>}
-      <Glitter x={180} y={300} at={42.7} s={48} /><Glitter x={900} y={420} at={42.9} s={36} /><Heart x={850} y={230} at={43.0} s={60} rot={12} />
+      <Glitter x={180} y={860} at={42.7} s={48} /><Glitter x={900} y={960} at={42.9} s={36} /><Heart x={850} y={780} at={43.0} s={60} rot={12} />
     </>
   );
 };
@@ -256,7 +256,7 @@ const SFX: [number, string, number][] = [
   [18.06, 'air_l.wav', 0.55], [19.44, 'pop_l.wav', 0.8], [22.64, 'tap_l.wav', 0.9], [25.0, 'air_l.wav', 0.5],
   [26.38, 'air_l.wav', 0.55], [27.05, 'shimmer_l.wav', 0.65], [29.6, 'shimmer_l.wav', 0.7], [30.52, 'correct_l.wav', 0.55], [31.64, 'correct_l.wav', 0.55],
   [32.46, 'air_l.wav', 0.55], [34.3, 'pop_l.wav', 0.8], [35.02, 'pop_l.wav', 0.8], [36.1, 'pop_l.wav', 0.8], [39.1, 'air_l.wav', 0.5],
-  [40.9, 'pop_l.wav', 0.8], [41.52, 'pop_l.wav', 0.8], [41.94, 'shimmer_l.wav', 0.75], [42.5, 'air_l.wav', 0.5], [42.82, 'shimmer_l.wav', 0.7], [44.12, 'pop_l.wav', 0.8],
+  [40.9, 'pop_l.wav', 0.8], [41.52, 'pop_l.wav', 0.8], [41.94, 'shimmer_l.wav', 0.75], [42.5, 'air_l.wav', 0.5], [42.82, 'shimmer_l.wav', 0.7], [44.5, 'pop_l.wav', 0.8],
 ];
 
 export const Rutina: React.FC = () => (
