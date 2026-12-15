@@ -1,0 +1,7 @@
+# Reel 15 – Rutina capilar línea de cebolla (Anyeluz)
+
+- Video ya cortado por la usuaria (Drive), 47 s. Voz original, normalizada a -14 LUFS.
+- Estilo según 3 referencias (títulos sobre la cabeza mezclando letra a mano + palabra fuerte, etiquetas flotantes, notas tipo celular, garabatos, texto en curva, estrellitas). Colores lila/morado del producto.
+- Composición Remotion `Rutina` (`remotion/src/Rutina.tsx`), palabras en `rutina_words.json` (ms).
+- Fondo: `remotion/public/rutina.mp4` (original pasado a h264, ignorado en git).
+- Render: `npx remotion render src/index.ts Rutina out/rutina_raw.mp4 --codec=h264 --crf=16` + `ffmpeg -c:v libx264 -crf 20 -af loudnorm=I=-14:TP=-1.5:LRA=11`.
