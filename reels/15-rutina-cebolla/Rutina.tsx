@@ -192,7 +192,7 @@ const Trio: React.FC = () => {
   if (t < 40.85 || t > 42.45) return null;
   const p1 = pop(t, 40.9), p2 = pop(t, 41.52), r = interpolate(t, [41.94, 42.35], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   return (
-    <div style={{position: 'absolute', left: 0, right: 0, top: 1180, textAlign: 'center', opacity: fadeOut(t, 42.45)}}>
+    <div style={{position: 'absolute', left: 0, right: 0, top: 1340, textAlign: 'center', opacity: fadeOut(t, 42.45)}}>
       <div style={{fontFamily: MS, fontWeight: 500, fontSize: 64, color: '#fff', textShadow: soft, opacity: p1, transform: `scale(${0.8 + 0.2 * p1})`}}>hermoso</div>
       <div style={{fontFamily: MS, fontWeight: 700, fontSize: 104, letterSpacing: -2, lineHeight: 1.05, ...pastel(104), opacity: Math.min(1, p2 * 1.5), transform: `scale(${0.7 + 0.3 * p2})`}}>suave</div>
       <div style={{fontFamily: GV, fontSize: 150, color: '#fff', lineHeight: 1.0, textShadow: `0 0 16px rgba(255,255,255,.6), ${soft}`, clipPath: `inset(-30% ${(1 - r) * 100}% -30% -5%)`}}>Radiante</div>
@@ -206,18 +206,18 @@ const CTA: React.FC = () => {
   const p1 = pop(t, 42.5, 13), p2 = pop(t, 44.5, 10), b = Math.abs(Math.sin((t - 44.5) * 4)) * 22;
   return (
     <>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 780, textAlign: 'center'}}>
-        <div style={{fontFamily: MS, fontWeight: 500, fontSize: 56, color: '#fff', textShadow: soft, opacity: p1, transform: `translateY(${(1 - p1) * 16}px)`}}>¿quieres probar esta</div>
-        <div style={{fontFamily: GV, fontSize: 140, color: '#fff', lineHeight: 1.0, textShadow: `0 0 16px rgba(255,255,255,.6), ${soft}`, clipPath: `inset(-30% ${(1 - interpolate(t, [42.6, 43.3], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})) * 100}% -30% -5%)`}}>Rutina?</div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1290, textAlign: 'center'}}>
+        <div style={{fontFamily: MS, fontWeight: 500, fontSize: 56, color: '#fff', textShadow: `0 2px 14px rgba(40,20,70,.9), ${soft}`, opacity: p1, transform: `translateY(${(1 - p1) * 16}px)`}}>¿quieres probar esta</div>
+        <div style={{fontFamily: GV, fontSize: 140, color: '#fff', lineHeight: 1.0, textShadow: `0 2px 16px rgba(40,20,70,.9), 0 0 16px rgba(255,255,255,.5), ${soft}`, clipPath: `inset(-30% ${(1 - interpolate(t, [42.6, 43.3], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})) * 100}% -30% -5%)`}}>Rutina?</div>
         </div>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 1010, textAlign: 'center'}}>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1515, textAlign: 'center'}}>
         <div style={{display: 'inline-block', fontFamily: MS, fontWeight: 700, fontSize: 52, color: '#4A2F84', background: 'rgba(255,255,255,.95)', borderRadius: 999, padding: '12px 40px 14px',
           boxShadow: '0 0 0 3px rgba(205,182,245,.9), 0 0 26px rgba(205,182,245,.8)', transform: `scale(${p2})`}}>dale click aquí abajo</div>
       </div>
-      {t > 44.5 && <svg viewBox="0 0 60 90" style={{position: 'absolute', left: 500, top: 1110 + b, width: 80, height: 120, filter: 'drop-shadow(0 0 10px rgba(205,182,245,.95)) drop-shadow(0 4px 8px rgba(0,0,0,.4))'}}>
+      {t > 44.5 && <svg viewBox="0 0 60 90" style={{position: 'absolute', left: 500, top: 1610 + b, width: 80, height: 120, filter: 'drop-shadow(0 0 10px rgba(205,182,245,.95)) drop-shadow(0 4px 8px rgba(0,0,0,.4))'}}>
         <path d="M30 6V78M10 56l20 22 20-22" fill="none" stroke="#fff" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
       </svg>}
-      <Glitter x={180} y={860} at={42.7} s={48} /><Glitter x={900} y={960} at={42.9} s={36} /><Heart x={850} y={780} at={43.0} s={60} rot={12} />
+      <Glitter x={180} y={1370} at={42.7} s={48} /><Glitter x={900} y={1470} at={42.9} s={36} /><Heart x={850} y={1290} at={43.0} s={60} rot={12} />
     </>
   );
 };
