@@ -272,7 +272,7 @@ export const Rutina: React.FC = () => (
     <Captions />
 
     {/* gancho */}
-    <Arrow from={0.3} to={2.1} x={700} y={170} w={170} rot={-150} />
+    <Arrow from={0.3} to={2.1} x={820} y={800} w={200} rot={95} />
     <Title from={2.1} to={4.0} small="antes casi me quedo" main="calva" size={150} style="pastel" deco="heart" />
     {/* rutina */}
     <Title from={4.55} to={7.2} small="mi rutina" main="Capilar" size={120} style="script" deco="stars" y={1330} />
