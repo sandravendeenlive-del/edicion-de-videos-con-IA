@@ -10,3 +10,6 @@ Nota: TikTok no tiene un "semáforo" oficial con ese nombre. El semáforo es una
 - Comprobación/Estado de la cuenta en TikTok Studio (✓ sin problemas, ⚠ hay un problema).
 - Infracciones (strikes) que caducan a los 90 días; la primera suele ser solo advertencia.
 - Restricciones de funciones (LIVE, comentarios, Para Ti) y, si se acumulan o hay falta grave, bloqueo de LIVE o de la cuenta. Crear otra cuenta para evadir es infracción.
+
+
+Nota de audio: a la usuaria no le gustaron ni la música ni los pops. Entregar estas historias SIN sonido (pista de audio en silencio): `*-sin-sonido.mp4`. La música se pone en Instagram.
