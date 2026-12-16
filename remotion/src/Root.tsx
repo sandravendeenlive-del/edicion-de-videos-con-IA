@@ -14,6 +14,7 @@ import {RutinaLive, RUTINA_LIVE_DURATION} from './RutinaLive';
 import {Romero, ROMERO_DURATION} from './Romero';
 import {Cierre, CIERRE_DURATION} from './Cierre';
 import {HistoriaLive, HLIVE_DURATION} from './HistoriaLive';
+import {Semaforo, SEMAFORO_DURATION} from './Semaforo';
 export const Root: React.FC = () => (
   <>
     <Composition id="Reel" component={Reel} durationInFrames={DURATION} fps={30} width={1080} height={1920} />
@@ -30,5 +31,6 @@ export const Root: React.FC = () => (
     <Composition id="RutinaLive" component={RutinaLive} durationInFrames={RUTINA_LIVE_DURATION} fps={30} width={1080} height={1920} />
     <Composition id="Cierre" component={Cierre} durationInFrames={CIERRE_DURATION} fps={30} width={1080} height={1920} />
     <Composition id="HistoriaLive" component={HistoriaLive} durationInFrames={HLIVE_DURATION} fps={30} width={1080} height={1920} />
+    <Composition id="Semaforo" component={Semaforo} durationInFrames={SEMAFORO_DURATION} fps={30} width={1080} height={1920} />
   </>
 );

@@ -4,6 +4,7 @@
 2. (pendiente) Qué revisa Sandra primero en una cuenta antes de empezar con una empresa.
 3. `semaforo.html` → `semaforo.png`: "El semáforo de tu cuenta" (verde / amarillo / rojo).
    - `semaforo-top.html` → `semaforo-top.png`: versión premium fondo oscuro, luces con brillo, tarjetas de vidrio con íconos ✓ ! ✕ y pie amarillo "¿En qué color está tu cuenta?".
+   - `Semaforo.tsx` (composición `Semaforo`, 12 s): versión animada de la premium. El semáforo entra desde la izquierda, cada luz parpadea al encenderse con su resplandor y su tarjeta entra desde la derecha con los puntos uno a uno (verde 1.5 s, amarillo 3.9 s, rojo 6.3 s), el pie entra a los 8.6 s. Solo pops. Salida: `remotion/out/semaforo-normativas-animado.mp4`.
 
 Nota: TikTok no tiene un "semáforo" oficial con ese nombre. El semáforo es una forma de explicar su sistema real de sanciones:
 - Comprobación/Estado de la cuenta en TikTok Studio (✓ sin problemas, ⚠ hay un problema).
