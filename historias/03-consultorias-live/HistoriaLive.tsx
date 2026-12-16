@@ -19,14 +19,15 @@ const YEL = '#F6DF83', CREAM = '#FFF8E6', BROWN = '#3B2A1E', RED = '#FE2C55', WA
 const useT = () => useCurrentFrame() / FPS;
 const pop = (t: number, at: number, d = 11) => (t < at ? 0 : spring({frame: (t - at) * FPS, fps: FPS, config: {damping: d, stiffness: 150, mass: 0.7}}));
 
-const PHOTOS = [
-  {src: 'live/l1.jpg', at: 0.7, rot: -4, dx: -10},
-  {src: 'live/l2.jpg', at: 3.3, rot: 3.5, dx: 12},
-  {src: 'live/l3.jpg', at: 5.9, rot: -2.5, dx: -6},
-  {src: 'live/l4.jpg', at: 8.5, rot: 4, dx: 10},
-  {src: 'live/l5.jpg', at: 11.1, rot: -3, dx: 0},
-];
-const SIZE = 760;
+const SHOTS = [1, 2, 3, 4, 5, 6].map((i) => `live/full${i}.jpg`);
+const T0 = 0.3, HOLD = 1.95, MOVE = 0.5, STEP = HOLD + MOVE;
+const PW = 560, PH = Math.round(PW * 2306 / 1125); // pantalla del celular
+const io = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const slideIdx = (t: number) => {
+  if (t < T0) return 0;
+  const j = Math.floor((t - T0) / STEP), loc = t - T0 - j * STEP;
+  return Math.min(SHOTS.length - 1, j + io(Math.min(1, Math.max(0, (loc - HOLD) / MOVE))));
+};
 
 const WaIcon: React.FC<{s: number}> = ({s}) => (
   <svg width={s} height={s} viewBox="0 0 48 48">
@@ -36,20 +37,17 @@ const WaIcon: React.FC<{s: number}> = ({s}) => (
   </svg>
 );
 
-const Polaroid: React.FC<{p: typeof PHOTOS[number]; t: number; covered: number}> = ({p, t, covered}) => {
-  const s = pop(t, p.at, 13);
-  if (s <= 0) return null;
-  const zoom = 1 + Math.min(0.12, (t - p.at) * 0.022);
-  const dot = 0.6 + 0.4 * Math.abs(Math.sin((t - p.at) * 4));
+const Phone: React.FC<{src: string; pos: number; enter: number}> = ({src, pos, enter}) => {
+  const ap = Math.abs(pos);
+  if (ap > 1.9) return null;
+  const sc = (1 - 0.22 * Math.min(1, ap)) * (0.6 + 0.4 * enter);
   return (
-    <div style={{position: 'absolute', left: (1080 - SIZE - 40) / 2 + p.dx, top: 550, width: SIZE + 40, padding: 20, paddingBottom: 20, background: '#fff', borderRadius: 14,
-      boxShadow: '0 22px 50px rgba(59,42,30,.28), 0 4px 10px rgba(59,42,30,.15)',
-      transform: `translateY(${(1 - s) * 900}px) rotate(${p.rot + (1 - s) * 12}deg)`, filter: `brightness(${1 - covered * 0.06})`}}>
-      <div style={{width: SIZE, height: SIZE, overflow: 'hidden', borderRadius: 8}}>
-        <Img src={staticFile(p.src)} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${zoom})`}} />
-      </div>
-      <div style={{position: 'absolute', left: 44, top: 44, display: 'flex', alignItems: 'center', gap: 10, background: RED, color: '#fff', fontFamily: 'P', fontWeight: 900, fontSize: 28, letterSpacing: 2, padding: '6px 18px 6px 14px', borderRadius: 10, boxShadow: '0 6px 16px rgba(0,0,0,.25)'}}>
-        <span style={{width: 14, height: 14, borderRadius: 7, background: '#fff', opacity: dot}} />LIVE
+    <div style={{position: 'absolute', left: 540 - PW / 2 - 14, top: 300, width: PW + 28, height: PH + 28, borderRadius: 62, background: '#1b1512', padding: 14,
+      boxShadow: '0 30px 60px rgba(59,42,30,.35), 0 6px 14px rgba(59,42,30,.2), inset 0 0 0 2px #3a302b',
+      transform: `translateX(${pos * 400}px) translateY(${(1 - enter) * 1200}px) scale(${sc}) rotate(${pos * 6}deg)`, zIndex: 100 - Math.round(ap * 10),
+      opacity: Math.min(1, (1.9 - ap) * 2), filter: `brightness(${1 - 0.12 * Math.min(1, ap)})`}}>
+      <div style={{width: PW, height: PH, borderRadius: 50, overflow: 'hidden'}}>
+        <Img src={staticFile(src)} style={{width: '100%', height: '100%', display: 'block'}} />
       </div>
     </div>
   );
@@ -62,23 +60,23 @@ export const HistoriaLive: React.FC = () => {
   const pulse = t > 2.4 ? 1 + 0.035 * Math.sin((t - 2.4) * 2 * Math.PI * 0.9) : 1;
   const ring = t > 2.2 ? ((t - 2.2) % 1.6) / 1.6 : -1;
   const shine = t > 2.6 ? ((t - 2.6) % 2.4) / 2.4 : -1;
-  const shown = PHOTOS.filter((p) => t >= p.at).length;
+  const idx = slideIdx(t), enter = pop(t, 0.15, 14);
   return (
     <AbsoluteFill style={{background: `radial-gradient(ellipse 90% 60% at 50% 45%, #FFFDF5 0%, ${CREAM} 55%, #F9E9B8 100%)`}}>
       {/* puntitos decorativos */}
       <AbsoluteFill style={{backgroundImage: 'radial-gradient(rgba(59,42,30,.07) 2.5px, transparent 3px)', backgroundSize: '44px 44px', opacity: 0.8}} />
       {/* título */}
-      <div style={{position: 'absolute', left: 0, right: 0, top: 200, textAlign: 'center'}}>
-        <div style={{fontFamily: 'C', fontWeight: 700, fontSize: 104, lineHeight: 1, color: BROWN, opacity: Math.min(1, t1), transform: `translateY(${(1 - t1) * 30}px)`}}>Consultorías</div>
-        <div style={{display: 'inline-flex', alignItems: 'center', gap: 18, marginTop: 14, background: BROWN, color: YEL, fontFamily: 'P', fontWeight: 900, fontSize: 64, letterSpacing: 1, padding: '10px 36px 14px 30px', borderRadius: 22,
+      <div style={{position: 'absolute', left: 0, right: 0, top: 70, textAlign: 'center'}}>
+        <div style={{fontFamily: 'C', fontWeight: 700, fontSize: 92, lineHeight: 1, color: BROWN, opacity: Math.min(1, t1), transform: `translateY(${(1 - t1) * 30}px)`}}>Consultorías</div>
+        <div style={{display: 'inline-flex', alignItems: 'center', gap: 18, marginTop: 14, background: BROWN, color: YEL, fontFamily: 'P', fontWeight: 900, fontSize: 56, letterSpacing: 1, padding: '10px 36px 14px 30px', borderRadius: 22,
           transform: `scale(${t2}) rotate(-2deg)`, boxShadow: '0 14px 30px rgba(59,42,30,.25)'}}>
           <span style={{width: 26, height: 26, borderRadius: 13, background: RED, boxShadow: `0 0 0 ${6 + 3 * Math.sin(t * 8)}px rgba(254,44,85,.3)`}} />
           LIVE MANAGER
         </div>
       </div>
-      {PHOTOS.map((p, i) => <Polaroid key={p.src} p={p} t={t} covered={Math.max(0, shown - 1 - i)} />)}
+      <AbsoluteFill>{SHOTS.map((src, k) => <Phone key={src} src={src} pos={k - idx} enter={enter} />)}</AbsoluteFill>
       {/* botón WhatsApp (aquí va el sticker de enlace) */}
-      <div style={{position: 'absolute', left: 0, right: 0, top: 1475, display: 'flex', justifyContent: 'center'}}>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1525, display: 'flex', justifyContent: 'center'}}>
         <div style={{position: 'relative', transform: `scale(${btn * pulse})`, opacity: Math.min(1, btn * 1.5)}}>
           {ring >= 0 && <div style={{position: 'absolute', inset: 0, borderRadius: 60, border: `4px solid ${WA}`, transform: `scale(${1 + ring * 0.22}, ${1 + ring * 0.6})`, opacity: 1 - ring}} />}
           <div style={{position: 'relative', overflow: 'hidden', display: 'flex', alignItems: 'center', gap: 18, padding: '18px 44px 18px 22px', borderRadius: 60,
@@ -92,7 +90,7 @@ export const HistoriaLive: React.FC = () => {
           </div>
         </div>
       </div>
-      {PHOTOS.map((p) => <Sequence key={'s' + p.src} from={Math.round((p.at + 0.08) * FPS)}><Audio src={staticFile('pop_l.wav')} volume={0.55} /></Sequence>)}
+      {SHOTS.slice(1).map((src, j) => <Sequence key={'s' + src} from={Math.round((T0 + j * STEP + HOLD + 0.3) * FPS)}><Audio src={staticFile('pop_l.wav')} volume={0.5} /></Sequence>)}
       <Sequence from={Math.round(1.6 * FPS)}><Audio src={staticFile('pop_l.wav')} volume={0.45} /></Sequence>
     </AbsoluteFill>
   );
