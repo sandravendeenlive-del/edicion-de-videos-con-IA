@@ -13,3 +13,9 @@ Nota: TikTok no tiene un "semáforo" oficial con ese nombre. El semáforo es una
 
 
 Nota de audio: a la usuaria no le gustaron ni la música ni los pops. Entregar estas historias SIN sonido (pista de audio en silencio): `*-sin-sonido.mp4`. La música se pone en Instagram.
+
+## Semáforo v3 (corrección de la usuaria)
+- ROJO = ADVERTENCIA: restricciones por 7 días · suspensión temporal del LIVE · cierre por elusión.
+- AMARILLO = RESTRICCIONES TEMPORALES (mismos puntos).
+- VERDE igual (cuenta sana).
+- Sin sonido. Salida: `remotion/out/semaforo-normativas-animado-v3.mp4` y `semaforo-top.png`.

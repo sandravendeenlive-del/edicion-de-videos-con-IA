@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, spring, interpolate, delayRender, continueRender} from 'remotion';
+import {AbsoluteFill, staticFile, useCurrentFrame, spring, interpolate, delayRender, continueRender} from 'remotion';
 
 /* Historia normativas: "el semáforo de TU CUENTA" animado (versión premium fondo oscuro) */
 if (typeof document !== 'undefined' && !document.getElementById('sema-fonts')) {
@@ -21,9 +21,9 @@ const pop = (t: number, at: number, d = 12) => (t < at ? 0 : spring({frame: (t -
 const ease = (t: number, a: number, b: number) => interpolate(t, [a, b], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: (x) => 1 - Math.pow(1 - x, 3)});
 
 const LIGHTS = [
-  {c: '#FF3D63', glow: 'rgba(255,61,99,', grad: 'radial-gradient(circle at 40% 35%,#FFC2CC,#FF3D63 40%,#D4103A 75%,#8E0A25)', t: 'ROJO', s: 'RIESGO DE BLOQUEO', at: 1.5,
-    items: [<>Infracciones acumuladas o falta grave</>, <>Te quitan el LIVE <b>o la cuenta</b></>, <>Abrir otra para evadir <b>también es infracción</b></>], icon: 'x'},
-  {c: '#FFC83A', glow: 'rgba(255,200,58,', grad: 'radial-gradient(circle at 40% 35%,#FFF4B8,#FFC83A 40%,#E39A07 75%,#A86C00)', t: 'AMARILLO', s: 'ADVERTENCIA', at: 3.9,
+  {c: '#FF3D63', glow: 'rgba(255,61,99,', grad: 'radial-gradient(circle at 40% 35%,#FFC2CC,#FF3D63 40%,#D4103A 75%,#8E0A25)', t: 'ROJO', s: 'ADVERTENCIA', at: 1.5,
+    items: [<>Restricciones por <b>7 días</b></>, <>Suspensión temporal del <b>LIVE</b></>, <>Cierre por <b>elusión</b></>], icon: 'x'},
+  {c: '#FFC83A', glow: 'rgba(255,200,58,', grad: 'radial-gradient(circle at 40% 35%,#FFF4B8,#FFC83A 40%,#E39A07 75%,#A86C00)', t: 'AMARILLO', s: 'RESTRICCIONES TEMPORALES', at: 3.9,
     items: [<>Infracciones activas <b>(duran 90 días)</b></>, <>Fuera de Para Ti: menos alcance</>, <>LIVE o funciones limitadas un tiempo</>], icon: 'warn'},
   {c: '#2BE06C', glow: 'rgba(43,224,108,', grad: 'radial-gradient(circle at 40% 35%,#B6FFC9,#2BE06C 40%,#119C44 75%,#0A6A2D)', t: 'VERDE', s: 'CUENTA SANA', at: 6.3,
     items: [<>Sin infracciones activas</>, <>LIVE, regalos y Para Ti <b>funcionando</b></>, <>Vendes y creces sin freno</>], icon: 'check'},
@@ -133,10 +133,6 @@ export const Semaforo: React.FC = () => {
         </div>
       </div>
 
-      {/* sonidos: solo pops */}
-      {[0.55, ...LIGHTS.map((L) => L.at), 8.6].map((s, i) => (
-        <Sequence key={'a' + i} from={Math.round(s * FPS)}><Audio src={staticFile('pop_l.wav')} volume={i === 0 ? 0.45 : 0.6} /></Sequence>
-      ))}
     </AbsoluteFill>
   );
 };
