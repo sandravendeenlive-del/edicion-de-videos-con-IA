@@ -1,7 +1,7 @@
 # Historias de normativas
 
 1. (pendiente) Cómo perdió sus 4 cuentas: recopilación + texto.
-2. (pendiente) Qué revisa Sandra primero en una cuenta antes de empezar con una empresa.
+2. "Lo primero que reviso": `Revision.tsx` (composición `Revision`, 13.9 s). Video de Drive con el número de teléfono de la diapositiva (9.0–11.6 s) difuminado con seguimiento (`remotion/public/revision.mp4`, ignorado en git). Poco texto, 4 golpes: "ANTES DE TRABAJAR CON UNA EMPRESA / lo primero que reviso…" → "no son sus ~~ventas~~ ni ~~seguidores~~" → "sino la [salud de su cuenta]" → mini semáforo que se enciende + "con el semáforo de normativas / SIGUIENTE HISTORIA →". Sin audio original, solo pops. Salida: `remotion/out/historia-lo-primero-que-reviso.mp4`.
 3. `semaforo.html` → `semaforo.png`: "El semáforo de tu cuenta" (verde / amarillo / rojo).
    - `semaforo-top.html` → `semaforo-top.png`: versión premium fondo oscuro, luces con brillo, tarjetas de vidrio con íconos ✓ ! ✕ y pie amarillo "¿En qué color está tu cuenta?".
    - `Semaforo.tsx` (composición `Semaforo`, 12 s): versión animada de la premium. El semáforo entra desde la izquierda, cada luz parpadea al encenderse con su resplandor y su tarjeta entra desde la derecha con los puntos uno a uno (v2: orden rojo arriba, amarillo, verde abajo; rojo 1.5 s, amarillo 3.9 s, verde 6.3 s), el pie entra a los 8.6 s. Solo pops. Salida: `remotion/out/semaforo-normativas-animado-v2.mp4`.
