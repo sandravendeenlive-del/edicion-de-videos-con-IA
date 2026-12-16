@@ -1,0 +1,68 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:P;font-weight:900;src:url(file:///home/user/edicion-de-videos-con-ia/remotion/public/fonts/poppins-900.woff2)}
+@font-face{font-family:P;font-weight:800;src:url(file:///home/user/edicion-de-videos-con-ia/remotion/public/fonts/poppins-800.woff2)}
+@font-face{font-family:P;font-weight:700;src:url(file:///home/user/edicion-de-videos-con-ia/remotion/public/fonts/poppins-700.woff2)}
+@font-face{font-family:M;font-weight:500;src:url(file:///home/user/edicion-de-videos-con-ia/remotion/public/fonts/montserrat-500.woff2)}
+@font-face{font-family:M;font-weight:600;src:url(file:///home/user/edicion-de-videos-con-ia/remotion/public/fonts/montserrat-600.woff2)}
+@font-face{font-family:C;src:url(file:///home/user/edicion-de-videos-con-ia/remotion/public/fonts/caveat-700.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden}
+body{background:#0E0B09;position:relative;color:#FFF8E6}
+.bg{position:absolute;inset:0;background:
+ radial-gradient(600px 520px at 18% 37%,rgba(29,185,84,.20),transparent 70%),
+ radial-gradient(600px 520px at 18% 57%,rgba(247,183,49,.17),transparent 70%),
+ radial-gradient(600px 520px at 18% 77%,rgba(254,44,85,.20),transparent 70%),
+ radial-gradient(900px 600px at 70% 8%,rgba(246,223,131,.10),transparent 70%)}
+.bg:after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,248,230,.05) 2px,transparent 2.5px);background-size:40px 40px}
+.head{position:absolute;top:140px;left:0;right:0;text-align:center}
+.k{display:inline-flex;align-items:center;gap:14px;font-family:P;font-weight:700;font-size:26px;letter-spacing:6px;color:#F6DF83;border:2px solid rgba(246,223,131,.4);border-radius:40px;padding:10px 28px}
+.k i{width:14px;height:14px;border-radius:50%;background:#FE2C55;box-shadow:0 0 0 5px rgba(254,44,85,.25)}
+.h{font-family:C;font-size:100px;line-height:1;margin-top:26px;color:#FFF8E6}
+.big{font-family:P;font-weight:900;font-size:110px;line-height:.95;letter-spacing:-2px;margin-top:4px;background:linear-gradient(180deg,#FFF3B8,#F6DF83 50%,#E2B84E);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 8px 24px rgba(246,223,131,.25))}
+.wrap{position:absolute;top:590px;left:64px;right:64px;display:flex;gap:38px}
+.light{width:216px;flex:none;background:linear-gradient(90deg,#1b1613,#2c2420 45%,#16120f);border-radius:108px;padding:62px 28px;display:flex;flex-direction:column;gap:170px;position:relative;
+ box-shadow:0 30px 70px rgba(0,0,0,.7),inset 0 0 0 3px #3d332d,inset 0 2px 0 rgba(255,255,255,.08)}
+.light:before,.light:after{content:"";position:absolute;left:50%;width:30px;margin-left:-15px;background:#231c18}
+.light:after{bottom:-60px;height:60px;border-radius:0 0 6px 6px}
+.cell{position:relative;width:160px;height:160px}
+.visor{position:absolute;left:-14px;right:-14px;top:-30px;height:60px;border-radius:90px 90px 0 0;background:linear-gradient(180deg,#3a302a,#1b1613);opacity:.9}
+.b{position:absolute;inset:0;border-radius:50%}
+.b:after{content:"";position:absolute;left:30px;top:20px;width:54px;height:30px;border-radius:50%;background:rgba(255,255,255,.5);transform:rotate(-25deg)}
+.g{background:radial-gradient(circle at 40% 35%,#B6FFC9,#2BE06C 40%,#119C44 75%,#0A6A2D);box-shadow:0 0 30px #2BE06C,0 0 90px rgba(43,224,108,.6)}
+.y{background:radial-gradient(circle at 40% 35%,#FFF4B8,#FFC83A 40%,#E39A07 75%,#A86C00);box-shadow:0 0 30px #FFC83A,0 0 90px rgba(255,200,58,.55)}
+.r{background:radial-gradient(circle at 40% 35%,#FFC2CC,#FF3D63 40%,#D4103A 75%,#8E0A25);box-shadow:0 0 30px #FF3D63,0 0 90px rgba(255,61,99,.6)}
+.cards{flex:1;display:flex;flex-direction:column;gap:46px}
+.c{position:relative;border-radius:30px;padding:26px 30px 26px 30px;height:284px;background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.03));
+ border:2px solid color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 0 40px color-mix(in srgb,var(--c) 18%,transparent),inset 0 1px 0 rgba(255,255,255,.12)}
+.row{display:flex;align-items:center;gap:16px}
+.ic{width:58px;height:58px;border-radius:50%;background:var(--c);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px color-mix(in srgb,var(--c) 45%,transparent)}
+.t{font-family:P;font-weight:900;font-size:46px;line-height:1;color:var(--c)}
+.s{font-family:P;font-weight:700;font-size:22px;letter-spacing:3px;color:rgba(255,248,230,.75);margin-top:4px}
+ul{margin-top:16px;list-style:none}
+li{font-family:M;font-weight:500;font-size:25px;line-height:1.3;padding-left:26px;position:relative;margin-top:6px;color:#FFF8E6}
+li:before{content:"";position:absolute;left:2px;top:12px;width:10px;height:10px;border-radius:50%;background:var(--c)}
+li b{font-family:M;font-weight:600;color:#fff}
+.foot{position:absolute;left:64px;right:64px;top:1610px;display:flex;align-items:center;gap:22px;background:#F6DF83;color:#2A1E16;border-radius:26px;padding:22px 28px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.foot .q{font-family:P;font-weight:900;font-size:26px;line-height:1.15}
+.foot .p{font-family:M;font-weight:600;font-size:23px;margin-top:4px}
+.ph{flex:none;width:62px;height:62px;border-radius:18px;background:#2A1E16;display:flex;align-items:center;justify-content:center}
+</style></head><body><div class="bg"></div>
+<div class="head"><div class="k"><i></i>NORMATIVAS DE TIKTOK</div><div class="h">el semáforo de</div><div class="big">TU CUENTA</div></div>
+<div class="wrap">
+ <div class="light">
+  <div class="cell"><div class="b g"></div></div>
+  <div class="cell"><div class="b y"></div></div>
+  <div class="cell"><div class="b r"></div></div>
+ </div>
+ <div class="cards">
+  <div class="c" style="--c:#2BE06C"><div class="row"><div class="ic"><svg width="32" height="32" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#0E0B09" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="t">VERDE</div><div class="s">CUENTA SANA</div></div></div><ul>
+   <li>Sin infracciones activas</li><li>LIVE, regalos y Para Ti <b>funcionando</b></li><li>Vendes y creces sin freno</li></ul></div>
+  <div class="c" style="--c:#FFC83A"><div class="row"><div class="ic"><svg width="32" height="32" viewBox="0 0 24 24"><path d="M12 5v9" stroke="#0E0B09" stroke-width="3.4" stroke-linecap="round"/><circle cx="12" cy="19" r="2" fill="#0E0B09"/></svg></div><div><div class="t">AMARILLO</div><div class="s">ADVERTENCIA</div></div></div><ul>
+   <li>Infracciones activas <b>(duran 90 días)</b></li><li>Fuera de Para Ti: menos alcance</li><li>LIVE o funciones limitadas un tiempo</li></ul></div>
+  <div class="c" style="--c:#FF3D63"><div class="row"><div class="ic"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#0E0B09" stroke-width="3.4" stroke-linecap="round"/></svg></div><div><div class="t">ROJO</div><div class="s">RIESGO DE BLOQUEO</div></div></div><ul>
+   <li>Infracciones acumuladas o falta grave</li><li>Te quitan el LIVE <b>o la cuenta</b></li><li>Abrir otra para evadir <b>también es infracción</b></li></ul></div>
+ </div>
+</div>
+<div class="foot"><div class="ph"><svg width="34" height="34" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3" fill="none" stroke="#F6DF83" stroke-width="2.2"/><circle cx="12" cy="18" r="1.2" fill="#F6DF83"/></svg></div>
+ <div><div class="q">¿En qué color está tu cuenta?</div><div class="p">Perfil → ☰ → TikTok Studio → Comprobación de cuenta</div></div></div>
+</body></html>
