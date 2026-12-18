@@ -30,8 +30,8 @@ Nota de audio: a la usuaria no le gustaron ni la música ni los pops. Entregar e
 - Salida: `remotion/out/historia-por-que-te-cortan-un-live.mp4`.
 
 ## 5. "Caso real: así se pierde una cuenta" (estilo editorial claro, más profesional)
-- `Bloqueo.tsx` (composición `Bloqueo`, 17 s, sin sonido). Fondo papel claro con cuadrícula sutil, Playfair itálica + Montserrat, acento rojo.
+- `Bloqueo.tsx` (composición `Bloqueo`, 30 s, sin sonido; v2 más despacio para alcanzar a leer: 0–9 s captura, 9–21 s pasos cada 3.5 s, 21–30 s qué hacer). Fondo papel claro con cuadrícula sutil, Playfair itálica + Montserrat, acento rojo.
 - 0–5.2 s: captura real "Cuenta bloqueada… infracción por elusión" en un celular (nombre, foto y @ de la cuenta difuminados: `remotion/public/bloqueo.jpg`, ignorado en git), círculo rojo en "infracción por elusión" + nota "¿y eso qué significa? Que intentaron saltarse una sanción anterior".
 - 5.2–12.4 s: "Cómo pasa, paso a paso": 01 te cortan un LIVE (bienes y servicios regulados) → 02 intentas saltarte la sanción (otra cuenta, otro celular, volver a transmitir) → 03 bloqueo permanente por elusión.
 - 12.4–17 s: "Si te cortan un live": ✕ no abras otra cuenta · ✓ apela y corrige el motivo + "¿Tu cuenta está en riesgo? / Escríbeme y la revisamos".
-- Salida: `remotion/out/historia-caso-real-cuenta-bloqueada.mp4`.
+- Salida: `remotion/out/historia-caso-real-cuenta-bloqueada-lenta.mp4`.

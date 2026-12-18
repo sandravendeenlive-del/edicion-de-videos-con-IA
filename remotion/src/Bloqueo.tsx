@@ -14,7 +14,7 @@ if (typeof document !== 'undefined' && !document.getElementById('blq-fonts')) {
     .then(() => continueRender(h)).catch(() => continueRender(h));
 }
 
-export const BLOQUEO_DURATION = 510; // 17 s
+export const BLOQUEO_DURATION = 900; // 30 s (más despacio para leer)
 const FPS = 30;
 const PAPER = '#F6F3EC', INK = '#16120F', MUTED = '#6E655D', RED = '#E0243F', LINE = '#D9D2C6', GREEN = '#1E9E55';
 const useT = () => useCurrentFrame() / FPS;
@@ -22,7 +22,7 @@ const pop = (t: number, at: number, d = 14) => (t < at ? 0 : spring({frame: (t -
 const ease = (t: number, a: number, b: number) => interpolate(t, [a, b], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: (x) => 1 - Math.pow(1 - x, 3)});
 const vis = (t: number, a: number, b: number) => Math.min(ease(t, a, a + 0.35), 1 - ease(t, b - 0.35, b));
 
-const S1 = [0, 5.2], S2 = [5.2, 12.4], S3 = [12.4, 17];
+const S1 = [0, 9], S2 = [9, 21], S3 = [21, 30];
 const PW = 500, SCALE = PW / 591;
 
 const STEPS = [
@@ -64,11 +64,11 @@ export const Bloqueo: React.FC = () => {
           </div>
         </div>
         {/* nota al margen */}
-        <div style={{position: 'absolute', left: 640, top: 330, width: 360, opacity: ease(t, 2.5, 3.0), transform: `translateX(${(1 - ease(t, 2.5, 3.0)) * 40}px)`}}>
+        <div style={{position: 'absolute', left: 640, top: 330, width: 360, opacity: ease(t, 3.0, 3.6), transform: `translateX(${(1 - ease(t, 3.0, 3.6)) * 40}px)`}}>
           <svg width={120} height={70} viewBox="0 0 120 70" style={{marginLeft: -40}}><path d="M115 50 C 80 60, 40 50, 8 18" fill="none" stroke={RED} strokeWidth={4} strokeLinecap="round" /><path d="M8 18 l4 18 M8 18 l18 2" stroke={RED} strokeWidth={4} strokeLinecap="round" /></svg>
           <div style={{fontFamily: 'M', fontWeight: 700, fontSize: 24, letterSpacing: 4, color: RED}}>"INFRACCIÓN POR ELUSIÓN"</div>
           <div style={{fontFamily: 'PF', fontStyle: 'italic', fontWeight: 500, fontSize: 46, lineHeight: 1.1, marginTop: 12}}>¿y eso qué significa?</div>
-          <div style={{fontFamily: 'M', fontWeight: 500, fontSize: 28, lineHeight: 1.35, color: MUTED, marginTop: 14, opacity: ease(t, 3.3, 3.8)}}>Que intentaron saltarse una sanción anterior.</div>
+          <div style={{fontFamily: 'M', fontWeight: 500, fontSize: 28, lineHeight: 1.35, color: MUTED, marginTop: 14, opacity: ease(t, 4.6, 5.2)}}>Que intentaron saltarse una sanción anterior.</div>
         </div>
       </div>
 
@@ -77,9 +77,9 @@ export const Bloqueo: React.FC = () => {
         <div style={{fontFamily: 'M', fontWeight: 700, fontSize: 24, letterSpacing: 6, color: MUTED}}>CÓMO PASA, PASO A PASO</div>
         <div style={{position: 'relative', marginTop: 40}}>
           <div style={{position: 'absolute', left: 43, top: 40, width: 3, height: 470, background: LINE}} />
-          <div style={{position: 'absolute', left: 43, top: 40, width: 3, height: 470 * ease(t, S2[0] + 0.4, S2[0] + 4.6), background: INK}} />
+          <div style={{position: 'absolute', left: 43, top: 40, width: 3, height: 470 * ease(t, S2[0] + 0.5, S2[0] + 7.5), background: INK}} />
           {STEPS.map((s, i) => {
-            const at = S2[0] + 0.4 + i * 2.1;
+            const at = S2[0] + 0.5 + i * 3.5;
             const p = pop(t, at, 15);
             return (
               <div key={s.n} style={{position: 'relative', display: 'flex', gap: 36, marginTop: i ? 70 : 0, opacity: Math.min(1, p * 1.4), transform: `translateY(${(1 - p) * 40}px)`}}>
@@ -100,7 +100,7 @@ export const Bloqueo: React.FC = () => {
       <div style={{position: 'absolute', left: 90, right: 90, top: 640, opacity: v3}}>
         <div style={{fontFamily: 'M', fontWeight: 700, fontSize: 24, letterSpacing: 6, color: MUTED}}>SI TE CORTAN UN LIVE</div>
         {[{ok: false, txt: <>No abras otra cuenta para seguir vendiendo</>}, {ok: true, txt: <>Apela desde la notificación y <b>corrige el motivo</b></>}].map((r, i) => {
-          const p = pop(t, S3[0] + 0.4 + i * 0.6, 15);
+          const p = pop(t, S3[0] + 0.5 + i * 1.6, 15);
           return (
             <div key={i} style={{display: 'flex', alignItems: 'center', gap: 28, marginTop: 40, paddingBottom: 36, borderBottom: `2px solid ${LINE}`, opacity: Math.min(1, p * 1.4), transform: `translateX(${(1 - p) * 60}px)`}}>
               <div style={{flex: 'none', width: 76, height: 76, borderRadius: 38, background: r.ok ? GREEN : RED, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
@@ -110,7 +110,7 @@ export const Bloqueo: React.FC = () => {
             </div>
           );
         })}
-        <div style={{marginTop: 90, opacity: ease(t, S3[0] + 1.8, S3[0] + 2.3), transform: `translateY(${(1 - ease(t, S3[0] + 1.8, S3[0] + 2.3)) * 30}px)`}}>
+        <div style={{marginTop: 90, opacity: ease(t, S3[0] + 4.0, S3[0] + 4.6), transform: `translateY(${(1 - ease(t, S3[0] + 4.0, S3[0] + 4.6)) * 30}px)`}}>
           <div style={{fontFamily: 'PF', fontStyle: 'italic', fontWeight: 500, fontSize: 64, lineHeight: 1.1}}>¿Tu cuenta está en riesgo?</div>
           <div style={{display: 'inline-flex', alignItems: 'center', gap: 18, marginTop: 30, background: INK, color: PAPER, fontFamily: 'M', fontWeight: 700, fontSize: 34, letterSpacing: 1, padding: '24px 40px', borderRadius: 60}}>
             Escríbeme y la revisamos
