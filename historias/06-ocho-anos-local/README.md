@@ -8,11 +8,11 @@ Texto:
 - "con mi local"
 - *"en un centro comercial en Cúcuta."*
 
-Audio: el sonido ambiente original del video (+7 dB) más efectos suaves del SFX Kit (wyzowl, CC0). Sin música.
+Audio: solo efectos suaves del SFX Kit (wyzowl, CC0). Se quitó el sonido original del video porque traía una canción de fondo que no gustó.
 El número de WhatsApp del letrero del local queda visible porque es el número del negocio.
 
 Archivos:
 - Video fuente: `remotion/public/local8.mp4` (ignorado en git).
 - Composición: `OchoAnos`.
 - Efectos: `ocho_sfx.py`.
-- Salida: `remotion/out/historia-8-anos-local-cucuta-amarillo.mp4`.
+- Salida: `remotion/out/historia-8-anos-local-cucuta-solo-efectos.mp4`.
