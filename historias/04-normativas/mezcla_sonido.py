@@ -9,7 +9,7 @@ out=np.zeros((N,2),np.float32)
 m=load('/home/user/mg/m1.wav')[:N]; m=np.pad(m,((0,N-len(m)),(0,0)))
 t=np.arange(N)/SR; env=np.clip(t/0.6,0,1)*np.clip((DUR-t)/2.5,0,1)
 music_gain=10**((float(sys.argv[1]) if len(sys.argv)>1 else -21 - (-14.5))/20)
-out+=m*env[:,None]*music_gain
+#out+=m*env[:,None]*music_gain
 TARGET=-15.0
 def sfx(name,at,db=0,trim=None):
     s=load(f'/home/user/sfxkit/{name}.wav'); md=meta[name]
