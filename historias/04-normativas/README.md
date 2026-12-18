@@ -19,3 +19,12 @@ Nota de audio: a la usuaria no le gustaron ni la música ni los pops. Entregar e
 - AMARILLO = RESTRICCIONES TEMPORALES (mismos puntos).
 - VERDE igual (cuenta sana).
 - Sin sonido. Salida: `remotion/out/semaforo-normativas-animado-v3.mp4` y `semaforo-top.png`.
+
+## 4. "¿Por qué te cortan un LIVE?" — Bienes y servicios regulados
+- `Regulados.tsx` (composición `Regulados`, 14 s, sin sonido), mismo estilo oscuro del semáforo, título fijo "¿por qué te cortan un LIVE?".
+- 0–4 s: aviso rojo "LIVE finalizado · Bienes y servicios regulados" (dibujado, no es captura) que se sacude.
+- 4–8.4 s: "LO QUE LA ACTIVA": réplicas o "tipo marca", alcohol o vape a la vista, suplementos o medicamentos, rifas o cajas misteriosas.
+- 8.4–11.6 s: "CÓMO EVITARLA": vende originales o tu marca, fondo limpio, cuida lo que dices.
+- 11.6–14 s: "¿te cortaron un live? / escríbeme ↓" con espacio para el sticker de WhatsApp.
+- La captura que mandó la usuaria es de "cuenta bloqueada por elusión" (otra norma): se guarda para la historia de las cuentas perdidas, no se usó aquí.
+- Salida: `remotion/out/historia-por-que-te-cortan-un-live.mp4`.
