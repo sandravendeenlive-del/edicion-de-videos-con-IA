@@ -9,3 +9,4 @@ Historia 1080×1920, 12 s, solo efectos de sonido (SFX Kit de wyzowl, CC0), sin 
 Historial: v3 recortaba la captura arriba y abajo. v1 "Así empezó todo" (26 s, 3 partes) y v2 (celular + polaroid, fondo de papel cuadriculado). Las dos fueron rechazadas por verse "de cuaderno" y poco profesionales.
 Fotos en `remotion/public/capsula_*.jpg` (ignoradas en git). En la captura del live se difuminaron los 2 números de teléfono de los comentarios.
 Composición `Capsula`. Efectos: `capsula_sfx.py`. Salida: `remotion/out/capsula-sandra-donde-todo-empezo-v4.mp4`.
+- **Versión foto (la que se sube):** `remotion/out/capsula-sandra-donde-todo-empezo.jpg` (1080×1920, cuadro de los 6 s con todo visible). Exportar: `npx remotion still src/index.ts Capsula out/capsula-sandra-donde-todo-empezo.png --frame=180 --scale=1`.
