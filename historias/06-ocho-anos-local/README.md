@@ -4,7 +4,7 @@ Historia 1080×1920 de 13.5 s, hecha sobre el video del local ISCALA que mandó 
 
 Texto:
 - "● HOY"
-- "**8** años", con el 8 en rojo que cuenta de 1 a 8
+- "**8** años", con el 8 en amarillo (#FFD84D) que cuenta de 1 a 8. El punto de "HOY" también va en amarillo
 - "con mi local"
 - *"en un centro comercial en Cúcuta."*
 
@@ -15,4 +15,4 @@ Archivos:
 - Video fuente: `remotion/public/local8.mp4` (ignorado en git).
 - Composición: `OchoAnos`.
 - Efectos: `ocho_sfx.py`.
-- Salida: `remotion/out/historia-8-anos-local-cucuta.mp4`.
+- Salida: `remotion/out/historia-8-anos-local-cucuta-amarillo.mp4`.
