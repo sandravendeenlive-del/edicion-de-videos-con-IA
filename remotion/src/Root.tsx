@@ -18,6 +18,7 @@ import {Semaforo, SEMAFORO_DURATION} from './Semaforo';
 import {Revision, REVISION_DURATION} from './Revision';
 import {Regulados, REGULADOS_DURATION} from './Regulados';
 import {Bloqueo, BLOQUEO_DURATION} from './Bloqueo';
+import {Capsula, CAPSULA_DURATION} from './Capsula';
 export const Root: React.FC = () => (
   <>
     <Composition id="Reel" component={Reel} durationInFrames={DURATION} fps={30} width={1080} height={1920} />
@@ -38,5 +39,6 @@ export const Root: React.FC = () => (
     <Composition id="Revision" component={Revision} durationInFrames={REVISION_DURATION} fps={30} width={1080} height={1920} />
     <Composition id="Regulados" component={Regulados} durationInFrames={REGULADOS_DURATION} fps={30} width={1080} height={1920} />
     <Composition id="Bloqueo" component={Bloqueo} durationInFrames={BLOQUEO_DURATION} fps={30} width={1080} height={1920} />
+    <Composition id="Capsula" component={Capsula} durationInFrames={CAPSULA_DURATION} fps={30} width={1080} height={1920} />
   </>
 );
