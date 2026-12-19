@@ -2,7 +2,7 @@
 
 Foto para historia, 1080×1920. Usa la imagen de Sandra rodeada de gente (la versión de ChatGPT con su cara original y sin texto: `fix2_notext.png` del carrusel centro-vs-live-v3), recortada a 9:16 y centrada en ella.
 
-Texto en blanco **arriba**, en el espacio del cielo y los cables, con un degradado oscuro suave arriba (v2: antes iba abajo):
+Texto en blanco **arriba**, en el espacio del cielo y los cables, centrado, con un degradado oscuro suave arriba (v3: antes iba abajo y luego a un lado):
 - "Si quieres lograr esto"
 - "en el **2027**" ("2027" en amarillo #FFD84D)
 - Botón amarillo grande: "SÍGUEME →" (sin el usuario, a pedido)
