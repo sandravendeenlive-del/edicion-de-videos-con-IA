@@ -22,3 +22,10 @@ Solo el audio real: las voces con highpass y loudnorm por frase, y el ambiente b
 - `build.py` corta y concatena los segmentos (el audio de las palabras va sobre las tomas de los momentos donde sirve) y genera `cut.mov`.
 - La composición de Remotion es `Compartir`, sobre `public/compartir_cut.mp4`, que está ignorado en git.
 - Salida: `remotion/out/compartir-fin-de-ano-2026-v2.mp4`.
+
+## v3 (67 s)
+- **Inicio:** montaje de 6 momentos de 1.3 s cada uno (risas, regalos, karaoke) con el sonido ambiente y el título "2026" en la parte baja. Se quitaron la toma movida de las anchetas y la toma mal grabada del que habla.
+- **Palabras:** casi todas van sobre momentos de la noche (risas, regalos, participaciones) y ya no sobre el mismo fondo. Solo se ven en cámara las dos participaciones del público (señora del vestido y joven de camisa blanca).
+- **La pregunta** "¿cómo definirías este año en una palabra?" ahora es una toma continua de 5.9 s. Después vienen solo dos respuestas: GRATITUD y ESFUERZO.
+- `shake.py` mide cuánto se mueve la cámara en cada segundo (phaseCorrelate). Sirvió para elegir solo tomas estables.
+- Salida: `remotion/out/compartir-fin-de-ano-2026-v3.mp4`.
