@@ -29,3 +29,6 @@ Solo el audio real: las voces con highpass y loudnorm por frase, y el ambiente b
 - **La pregunta** "¿cómo definirías este año en una palabra?" ahora es una toma continua de 5.9 s. Después vienen solo dos respuestas: GRATITUD y ESFUERZO.
 - `shake.py` mide cuánto se mueve la cámara en cada segundo (phaseCorrelate). Sirvió para elegir solo tomas estables.
 - Salida: `remotion/out/compartir-fin-de-ano-2026-v3.mp4`.
+
+## v3 sin subtítulos
+La usuaria pidió quitar los subtítulos. `SHOW_SUBS = false` en Compartir.tsx apaga las frases habladas. Se mantienen el título inicial, GRATITUD / ESFUERZO y el cierre 2027. Salida: `remotion/out/compartir-fin-de-ano-2026-v3-sin-subtitulos.mp4`.

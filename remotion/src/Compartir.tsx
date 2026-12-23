@@ -11,6 +11,7 @@ if (typeof document !== 'undefined' && !document.getElementById('cmp-fonts')) {
   Promise.all(['600 40px M', '700 40px M', 'italic 500 40px PF'].map((x) => document.fonts.load(x, 'áéíóúñ¿'))).then(() => continueRender(h)).catch(() => continueRender(h));
 }
 
+export const SHOW_SUBS = false;
 export const COMPARTIR_DURATION = 2011; // 67.05 s
 const FPS = 30, YEL = '#FFD84D';
 const ease = (t: number, a: number, b: number) => interpolate(t, [a, b], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: (x) => 1 - Math.pow(1 - x, 3)});
@@ -52,7 +53,7 @@ export const Compartir: React.FC = () => {
       </div>
 
       {/* subtítulos */}
-      {SUBS.map(([a, b, txt], i) => {
+      {SHOW_SUBS && SUBS.map(([a, b, txt], i) => {
         const o = vis(a, b);
         if (o <= 0) return null;
         return (
