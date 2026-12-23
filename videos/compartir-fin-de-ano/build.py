@@ -3,9 +3,7 @@ P='/home/user/comp/palabras.mov'; M='/home/user/comp/momentos.mov'
 # (audio_src, a_in, dur, [(video_src, v_in, v_dur), ...], mode)  mode: speech|amb
 S=[(M,0.5,2.6,[(M,0.5,2.6)],'amb'),
    (P,41.95,6.3,[(P,41.95,6.3)],'speech'),
-   (P,61.70,0.8,[(P,61.70,0.8)],'speech'),
-   (P,64.50,3.85,[(P,64.50,3.85)],'speech'),
-   (P,73.40,4.55,[(M,18.0,4.55)],'speech'),
+   (P,9.05,8.1,[(M,48.0,4.0),(M,132.0,4.1)],'speech'),
    (P,136.45,9.2,[(P,136.45,3.4),(M,19.0,2.9),(M,120.0,2.9)],'speech'),
    (P,206.40,5.65,[(P,206.40,5.65)],'speech'),
    (P,286.30,6.8,[(P,286.30,6.8)],'speech'),

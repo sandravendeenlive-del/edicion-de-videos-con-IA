@@ -11,7 +11,7 @@ if (typeof document !== 'undefined' && !document.getElementById('cmp-fonts')) {
   Promise.all(['600 40px M', '700 40px M', 'italic 500 40px PF'].map((x) => document.fonts.load(x, 'áéíóúñ¿'))).then(() => continueRender(h)).catch(() => continueRender(h));
 }
 
-export const COMPARTIR_DURATION = 1782; // 59.4 s
+export const COMPARTIR_DURATION = 1749; // 58.3 s
 const FPS = 30, YEL = '#FFD84D';
 const ease = (t: number, a: number, b: number) => interpolate(t, [a, b], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: (x) => 1 - Math.pow(1 - x, 3)});
 const sh = '0 3px 18px rgba(0,0,0,.65), 0 0 2px rgba(0,0,0,.5)';
@@ -20,23 +20,23 @@ const Y = ({children}: {children: React.ReactNode}) => <span style={{color: YEL}
 const SUBS: [number, number, React.ReactNode][] = [
   [2.7, 5.9, <>Llegar al final de un año<br />nos invita a mirar atrás</>],
   [5.9, 8.75, <>y recordar todo<br />lo que <Y>hemos vivido</Y></>],
-  [8.8, 13.45, <>Hubo momentos de ventas bajas,<br />momentos de estrés…</>],
-  [13.5, 18.0, <>pero en medio de todo eso<br /><Y>pudimos avanzar</Y></>],
-  [18.1, 22.3, <>Una empresa no se construye<br />solo con instalaciones,<br />productos o ventas…</>],
-  [22.3, 27.2, <>se construye principalmente<br />con <Y>personas</Y></>],
-  [27.3, 30.1, <>Los resultados son importantes,</>],
-  [30.1, 32.85, <>pero las <Y>personas</Y><br />que los hacen posibles<br />son mucho más importantes</>],
-  [32.95, 39.6, <>Los veo como mis colaboradores,<br />porque somos como una <Y>familia</Y></>],
-  [39.75, 42.8, <>Más allá de un equipo de trabajo,<br />hay una <Y>familia</Y></>],
-  [42.9, 45.1, <>¿Cómo definirías este año<br />en una palabra?</>],
-  [49.3, 55.9, <>Que el próximo año llegue<br />cargado de nuevas oportunidades<br />y <Y>sueños cumplidos</Y></>],
+  [9.0, 13.6, <>Agradezco a cada uno de ustedes<br />por el trabajo que hacen</>],
+  [13.7, 16.95, <>Yo sé que lo hacen<br />de <Y>corazón</Y></>],
+  [17.00, 21.20, <>Una empresa no se construye<br />solo con instalaciones,<br />productos o ventas…</>],
+  [21.20, 26.10, <>se construye principalmente<br />con <Y>personas</Y></>],
+  [26.20, 29.00, <>Los resultados son importantes,</>],
+  [29.00, 31.75, <>pero las <Y>personas</Y><br />que los hacen posibles<br />son mucho más importantes</>],
+  [31.85, 38.50, <>Los veo como mis colaboradores,<br />porque somos como una <Y>familia</Y></>],
+  [38.65, 41.70, <>Más allá de un equipo de trabajo,<br />hay una <Y>familia</Y></>],
+  [41.80, 44.00, <>¿Cómo definirías este año<br />en una palabra?</>],
+  [48.20, 54.80, <>Que el próximo año llegue<br />cargado de nuevas oportunidades<br />y <Y>sueños cumplidos</Y></>],
 ];
-const WORDS: [number, number, string][] = [[45.15, 47.0, 'GRATITUD'], [47.0, 48.1, 'ESFUERZO'], [48.1, 49.3, 'PASIÓN']];
+const WORDS: [number, number, string][] = [[44.05, 45.90, 'GRATITUD'], [45.90, 47.00, 'ESFUERZO'], [47.00, 48.20, 'PASIÓN']];
 
 export const Compartir: React.FC = () => {
   const t = useCurrentFrame() / FPS;
   const vis = (a: number, b: number) => Math.min(ease(t, a, a + 0.25), 1 - ease(t, b - 0.2, b));
-  const intro = 1 - ease(t, 2.3, 2.6), outro = ease(t, 56.3, 56.9);
+  const intro = 1 - ease(t, 2.3, 2.6), outro = ease(t, 55.2, 55.8);
   return (
     <AbsoluteFill style={{background: '#000'}}>
       <OffthreadVideo src={staticFile('compartir_cut.mp4')} muted />
@@ -70,9 +70,9 @@ export const Compartir: React.FC = () => {
 
       {/* cierre */}
       <div style={{position: 'absolute', left: 0, right: 0, top: 740, textAlign: 'center', color: '#fff', textShadow: sh, opacity: outro}}>
-        <div style={{fontFamily: 'PF', fontStyle: 'italic', fontWeight: 500, fontSize: 70, transform: `translateY(${(1 - ease(t, 56.4, 57.0)) * 24}px)`}}>Vamos por el</div>
-        <div style={{fontFamily: 'M', fontWeight: 700, fontSize: 230, lineHeight: 1, letterSpacing: -8, color: YEL, transform: `scale(${0.9 + 0.1 * ease(t, 56.7, 57.6)})`, opacity: ease(t, 56.7, 57.2)}}>2027</div>
-        <div style={{fontFamily: 'M', fontWeight: 700, fontSize: 30, letterSpacing: 9, marginTop: 18, opacity: ease(t, 57.4, 57.9)}}>¡ÉXITOS PARA TODOS!</div>
+        <div style={{fontFamily: 'PF', fontStyle: 'italic', fontWeight: 500, fontSize: 70, transform: `translateY(${(1 - ease(t, 55.3, 55.9)) * 24}px)`}}>Vamos por el</div>
+        <div style={{fontFamily: 'M', fontWeight: 700, fontSize: 230, lineHeight: 1, letterSpacing: -8, color: YEL, transform: `scale(${0.9 + 0.1 * ease(t, 55.6, 56.5)})`, opacity: ease(t, 55.6, 56.1)}}>2027</div>
+        <div style={{fontFamily: 'M', fontWeight: 700, fontSize: 30, letterSpacing: 9, marginTop: 18, opacity: ease(t, 56.3, 56.8)}}>¡ÉXITOS PARA TODOS!</div>
       </div>
     </AbsoluteFill>
   );
