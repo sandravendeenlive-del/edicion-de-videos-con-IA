@@ -20,6 +20,7 @@ import {Regulados, REGULADOS_DURATION} from './Regulados';
 import {Bloqueo, BLOQUEO_DURATION} from './Bloqueo';
 import {Capsula, CAPSULA_DURATION} from './Capsula';
 import {OchoAnos, OCHO_DURATION} from './OchoAnos';
+import {Compartir, COMPARTIR_DURATION} from './Compartir';
 export const Root: React.FC = () => (
   <>
     <Composition id="Reel" component={Reel} durationInFrames={DURATION} fps={30} width={1080} height={1920} />
@@ -42,5 +43,6 @@ export const Root: React.FC = () => (
     <Composition id="Bloqueo" component={Bloqueo} durationInFrames={BLOQUEO_DURATION} fps={30} width={1080} height={1920} />
     <Composition id="Capsula" component={Capsula} durationInFrames={CAPSULA_DURATION} fps={30} width={1080} height={1920} />
     <Composition id="OchoAnos" component={OchoAnos} durationInFrames={OCHO_DURATION} fps={30} width={1080} height={1920} />
+    <Composition id="Compartir" component={Compartir} durationInFrames={COMPARTIR_DURATION} fps={30} width={1080} height={1920} />
   </>
 );
