@@ -8,3 +8,11 @@ La base es la edición final que hizo la usuaria en CapCut (Drive, 51.1 s de con
 - **Audio:** el original con fade, más un brillo (shimmer) y un pop suave al aparecer el logo (SFX Kit, CC0).
 
 Los archivos `remotion/public/botalon_*` (video, foto final y logo) están ignorados en git. Salida: `remotion/out/compartir-el-botalon-navidad.mp4`.
+
+## v2
+- **Subtítulos:** se agregaron en las partes habladas que no los traían quemados: 1.1–12.7 s y 16.8–35.8 s. Las palabras clave van en rojo. Durante el título, el subtítulo va más arriba (y=1030) para no chocar.
+- **Título del inicio:** el quemado dura hasta 1.9 s. Desde el cuadro 57 se dibuja el mismo título en la misma posición hasta los 4.6 s.
+- **`rojo.py`:** ahora recolorea solo dentro de la zona exacta de cada texto, con umbrales más amplios para que las transiciones también queden rojas sin teñir la limonada ni las manos.
+- **Cierre:** el fondo es una toma sin texto (3.0 s) desenfocada. Tiene 5 cohetes de pólvora visuales sincronizados con el sonido.
+- **`navidad_sfx.py`:** sonido sintetizado de cohetes (silbido, estallido y chispas), cascabeles y una campanita do-mi-sol-do.
+- Salida: `remotion/out/compartir-el-botalon-navidad-v2.mp4`.
