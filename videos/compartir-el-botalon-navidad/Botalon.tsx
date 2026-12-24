@@ -31,7 +31,7 @@ const SUBS: [number, number, React.ReactNode, boolean?][] = [
   [29.70, 32.50, <>no como trabajadores, porque también<br />somos como una <R>familia</R></>],
   [32.60, 35.80, <>Más allá de un equipo de trabajo,<br />hay una <R>familia</R></>],
 ];
-type FW = {at: number; x: number; y: number; c: string[]};
+export type FW = {at: number; x: number; y: number; c: string[]};
 const FIRE: FW[] = [
   {at: 51.55, x: 250, y: 300, c: ['#FF3B3B', '#FFD34D', '#FFFFFF']},
   {at: 52.45, x: 830, y: 250, c: ['#FFD34D', '#FF3B3B', '#FFE9A8']},
@@ -39,7 +39,7 @@ const FIRE: FW[] = [
   {at: 54.65, x: 190, y: 1640, c: ['#FFD34D', '#FFFFFF', '#FF3B3B']},
   {at: 55.25, x: 880, y: 1600, c: ['#FF3B3B', '#FFFFFF', '#FFD34D']},
 ];
-const Firework: React.FC<{t: number; f: FW}> = ({t, f}) => {
+export const Firework: React.FC<{t: number; f: FW}> = ({t, f}) => {
   const d = t - f.at;
   const rise = 0.5;
   if (d < -rise || d > 2.2) return null;
@@ -65,7 +65,7 @@ const ease = (t: number, a: number, b: number) => interpolate(t, [a, b], [0, 1],
 const pop = (t: number, at: number) => (t < at ? 0 : spring({frame: (t - at) * FPS, fps: FPS, config: {damping: 12, stiffness: 150, mass: 0.7}}));
 const rnd = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
-const Snow: React.FC<{t: number; n: number; op: number}> = ({t, n, op}) => (
+export const Snow: React.FC<{t: number; n: number; op: number}> = ({t, n, op}) => (
   <AbsoluteFill style={{pointerEvents: 'none', opacity: op}}>
     {Array.from({length: n}).map((_, i) => {
       const sz = 3 + rnd(i) * 9, sp = 60 + rnd(i + 9) * 110, x0 = rnd(i + 3) * 1080, ph = rnd(i + 5) * 2000;
@@ -75,7 +75,7 @@ const Snow: React.FC<{t: number; n: number; op: number}> = ({t, n, op}) => (
   </AbsoluteFill>
 );
 
-const Lights: React.FC<{t: number}> = ({t}) => {
+export const Lights: React.FC<{t: number}> = ({t}) => {
   const cols = ['#FF2B2B', '#FFD34D', '#2BD46B', '#FFFFFF'];
   const N = 15;
   return (
