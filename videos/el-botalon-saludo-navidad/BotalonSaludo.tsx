@@ -38,7 +38,7 @@ export const BotalonSaludo: React.FC = () => {
   const f1 = pop(t, 14.2), f2 = ease(t, 15.0, 15.5), f3 = pop(t, 15.5), f4 = ease(t, 16.4, 17.0);
   return (
     <AbsoluteFill style={{background: '#200004'}}>
-      <Img src={staticFile('botalon_saludo_bg.jpg')} style={{width: 1080, height: 1920, transform: `scale(${1.06 + 0.06 * ease(t, 0, 19)})`}} />
+      <Img src={staticFile('botalon_saludo_bg.png')} style={{width: 1080, height: 1920, transform: `scale(${1.06 + 0.06 * ease(t, 0, 19)})`}} />
       <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 50%, rgba(110,0,8,.45) 0%, rgba(30,0,3,.82) 78%)'}} />
       <Lights t={t} />
       {/* logo: grande al inicio y luego arriba */}
@@ -86,8 +86,9 @@ export const BotalonTarjeta: React.FC = () => {
   const t = 15.5; // momento con pólvora abierta
   return (
     <AbsoluteFill style={{background: '#200004'}}>
-      <Img src={staticFile('botalon_saludo_bg.jpg')} style={{width: 1080, height: 1920, transform: 'scale(1.08)'}} />
+      <Img src={staticFile('botalon_saludo_bg.png')} style={{width: 1080, height: 1920, transform: 'scale(1.08)'}} />
       <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 50%, rgba(110,0,8,.45) 0%, rgba(30,0,3,.84) 78%)'}} />
+      <svg width={1080} height={1920} style={{position: 'absolute', inset: 0, opacity: 0.07, mixBlendMode: 'overlay'}}><filter id="gr"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" /></filter><rect width="100%" height="100%" filter="url(#gr)" /></svg>
       <Lights t={1.3} />
       <div style={{position: 'absolute', left: 0, right: 0, top: 330, textAlign: 'center'}}>
         <Img src={staticFile('botalon_logo.png')} style={{width: 540, filter: 'drop-shadow(0 18px 40px rgba(0,0,0,.5))'}} />

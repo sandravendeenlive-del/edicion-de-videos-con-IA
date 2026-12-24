@@ -125,7 +125,7 @@ export const Botalon: React.FC = () => {
       })}
       {e > -0.4 && (
         <AbsoluteFill style={{opacity: fin}}>
-          <Img src={staticFile('botalon_fin.jpg')} style={{width: 1080, height: 1920, transform: `scale(${1.05 + 0.03 * ease(t, VID, VID + END)})`}} />
+          <Img src={staticFile('botalon_fin.png')} style={{width: 1080, height: 1920, transform: `scale(${1.05 + 0.03 * ease(t, VID, VID + END)})`}} />
           <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, rgba(120,0,8,.35) 0%, rgba(40,0,4,.75) 75%)'}} />
           <Lights t={t} />
           <div style={{position: 'absolute', left: 0, right: 0, top: 470, textAlign: 'center'}}>
