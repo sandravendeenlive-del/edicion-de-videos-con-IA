@@ -75,12 +75,11 @@ export const Snow: React.FC<{t: number; n: number; op: number}> = ({t, n, op}) =
   </AbsoluteFill>
 );
 
-export const Lights: React.FC<{t: number}> = ({t}) => {
-  const cols = ['#FF2B2B', '#FFD34D', '#2BD46B', '#FFFFFF'];
+export const Lights: React.FC<{t: number; cols?: string[]; wire?: string}> = ({t, cols = ['#FF2B2B', '#FFD34D', '#2BD46B', '#FFFFFF'], wire = '#1b3a20'}) => {
   const N = 15;
   return (
     <svg width={1080} height={110} style={{position: 'absolute', left: 0, top: 0}}>
-      <path d={`M -20 16 ${Array.from({length: N + 1}).map((_, i) => `Q ${i * 76 + 18} 70 ${(i + 1) * 76 - 20} 16`).join(' ')}`} stroke="#1b3a20" strokeWidth={3} fill="none" opacity={0.9} />
+      <path d={`M -20 16 ${Array.from({length: N + 1}).map((_, i) => `Q ${i * 76 + 18} 70 ${(i + 1) * 76 - 20} 16`).join(' ')}`} stroke={wire} strokeWidth={3} fill="none" opacity={0.9} />
       {Array.from({length: N}).map((_, i) => {
         const x = i * 76 + 18, y = 44, c = cols[i % 4];
         const on = 0.55 + 0.45 * Math.max(0, Math.sin(t * 3 + i * 1.7));
