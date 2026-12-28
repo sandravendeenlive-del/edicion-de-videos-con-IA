@@ -25,6 +25,7 @@ import {Helados, HELADOS_DURATION} from './Helados';
 import {Botalon, BOTALON_DURATION} from './Botalon';
 import {BotalonSaludo, BotalonTarjeta, SALUDO_DURATION} from './BotalonSaludo';
 import {Baletas, BaletasTarjeta, BALETAS_DURATION} from './Baletas';
+import {NoSeDice, NOSEDICE_DURATION} from './NoSeDice';
 export const Root: React.FC = () => (
   <>
     <Composition id="Reel" component={Reel} durationInFrames={DURATION} fps={30} width={1080} height={1920} />
@@ -54,5 +55,6 @@ export const Root: React.FC = () => (
     <Composition id="BotalonTarjeta" component={BotalonTarjeta} durationInFrames={1} fps={30} width={1080} height={1920} />
     <Composition id="Baletas" component={Baletas} durationInFrames={BALETAS_DURATION} fps={30} width={1080} height={1920} />
     <Composition id="BaletasTarjeta" component={BaletasTarjeta} durationInFrames={1} fps={30} width={1080} height={1920} />
+    <Composition id="NoSeDice" component={NoSeDice} durationInFrames={NOSEDICE_DURATION} fps={30} width={1080} height={1920} />
   </>
 );
