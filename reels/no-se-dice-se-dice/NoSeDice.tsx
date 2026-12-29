@@ -28,6 +28,9 @@ const ROWS: [string, string, number, number][] = [
 ];
 const TOP = 960, STEP = 94, COLW = 470, GAP = 24, LEFT = (1080 - COLW * 2 - GAP) / 2;
 const TABLE_OUT = 50.55;
+// acercamientos: [inicio, escala]; corte seco al cambiar de "No se dice" a "Se dice"
+const ZOOM: [number, number][] = [[0, 1], [3.08, 1.14], [5.32, 1], [9.76, 1.14], [12.26, 1.04], [16.52, 1.18], [20.02, 1], [24.12, 1.14],
+  [28.58, 1.04], [32.78, 1.18], [35.14, 1], [39.28, 1.14], [43.48, 1.04], [47.96, 1.18], [50.6, 1.28], [54.7, 1.06]];
 
 // palabras del cierre, una a la vez (estilo referencia)
 const CAP: [number, string][] = [
@@ -54,9 +57,11 @@ export const NoSeDice: React.FC = () => {
   const typed = 'LIVE'.slice(0, Math.max(0, Math.min(4, Math.floor((t - 55.85) / 0.12) + 1)));
   const sent = t > 56.7;
   const cap = [...CAP].reverse().find(([a]) => t >= a);
+  const zi = ZOOM.map(([a]) => a).filter((a) => t >= a).length - 1;
+  const zs = ZOOM[zi][1] + 0.015 * (t - ZOOM[zi][0]); // empuje lento dentro de cada toma
   return (
     <AbsoluteFill style={{background: '#000'}}>
-      <OffthreadVideo src={staticFile('nosedice_src.mp4')} muted style={{filter: 'brightness(.82) contrast(1.06)'}} />
+      <OffthreadVideo src={staticFile('nosedice_src.mp4')} muted style={{filter: 'brightness(.82) contrast(1.06)', transform: `scale(${zs})`, transformOrigin: '540px 520px'}} />
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,.25) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 36%, rgba(0,0,0,.72) 50%, rgba(0,0,0,.86) 100%)', opacity: 0.35 + 0.65 * tab}} />
 
       {tab > 0 && (
