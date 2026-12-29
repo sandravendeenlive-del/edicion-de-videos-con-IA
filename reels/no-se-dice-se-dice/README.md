@@ -15,3 +15,8 @@ El video ya venía cortado. El formato copia la referencia que mandó la usuaria
 - **Fondo:** el video original un poco más oscuro, con un degradado negro en la mitad de abajo para que se lea la tabla. La cara no se tapa.
 - **Audio:** la voz original normalizada a −15 LUFS. Encima van sonidos sintetizados (`nsd_sfx.py`): un barrido por cada bloque, el tecleo y un "pop" al enviar. No lleva música.
 - **Composición:** `NoSeDice`. Los archivos fuente `remotion/public/nosedice_*` están ignorados en git. Salida: `remotion/out/no-se-dice-se-dice-live.mp4`.
+
+## v2
+- La foto del círculo del comentario ahora es la foto de perfil que mandó la usuaria (recorte de la cara).
+- Acercamientos: corte seco a 1.14–1.18 en cada "Se dice", vuelta a 1.0–1.04 en cada "No se dice", 1.28 en el cierre y empuje lento dentro de cada toma (`ZOOM` en NoSeDice.tsx).
+- Salida: `remotion/out/no-se-dice-se-dice-live-v2.mp4`.
