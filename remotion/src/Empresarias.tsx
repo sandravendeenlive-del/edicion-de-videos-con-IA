@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, OffthreadVideo, staticFile, useCurrentFrame, interpolate, spring, delayRender, continueRender} from 'remotion';
+import {AbsoluteFill, Img, OffthreadVideo, staticFile, useCurrentFrame, interpolate, spring, delayRender, continueRender} from 'remotion';
 
 /* Reel "Consejos de empresarias exitosas" (Sandra). Estructura de la referencia (foto de cada empresaria sobre el pecho, palabras sueltas)
    con la tipografía de sus reels: número crema Poppins 900, palabra gruesa blanca y cursiva Playfair. */
@@ -240,7 +240,7 @@ const CAPS: [number, string][] = [
   [63.32, "a"],
   [63.62, "venderlo"]
 ];
-// [inicio, fin, número, nombre, inicio lección, fin lección, lección gruesa, lección cursiva]; foto en public/empresarias_<n>.jpg
+// [inicio, fin, número, nombre, inicio lección, fin lección, lección gruesa, lección cursiva]; fotos en public/empresarias_<n>_<k>.jpg
 const PTS: [number, number, string, string, number, number, string, string][] = [
   [2.2, 6.4, '1', 'Carolina Herrera', 11.94, 14.9, 'Vende lo que', 'quieren comprar'],
   [14.95, 19.9, '2', 'Jennifer López', 23.0, 27.0, 'Escucha lo que', 'te preguntan'],
@@ -252,7 +252,22 @@ const PTS: [number, number, string, string, number, number, string, string][] = 
 const CREAM = '#FFF0B3';
 const heavy = (size: number, color = '#fff'): React.CSSProperties => ({fontFamily: 'P', fontWeight: 900, fontSize: size, lineHeight: 0.95, color, textShadow: sh, letterSpacing: -1});
 const serif = (size: number): React.CSSProperties => ({fontFamily: 'PF', fontStyle: 'italic', fontWeight: 600, fontSize: size, lineHeight: 1, color: CREAM, textShadow: sh});
-const HAS_PHOTOS = false;
+const HAS_PHOTOS = true;
+const NPHOTOS: Record<string, number> = {'1': 3, '2': 3, '3': 2, '4': 3, '5': 3};
+const AR: Record<string, number> = {"1_1": 0.667, "1_2": 0.733, "1_3": 0.667, "2_1": 0.75, "2_2": 0.667, "2_3": 0.667, "3_1": 0.623, "3_2": 0.788, "4_1": 0.679, "4_2": 0.724, "4_3": 0.562, "5_1": 0.763, "5_2": 0.586, "5_3": 0.681}; // ancho/alto de cada foto: el recuadro toma su forma para no recortarla
+
+// fotos de la empresaria arriba de la cabeza (sin tapar la cara): van cambiando mientras cuenta su historia (como los recuadros de la referencia)
+const Photos: React.FC<{t: number; a: number; b: number; n: string}> = ({t, a, b, n}) => {
+  if (t < a || t > b) return null;
+  const k = NPHOTOS[n], seg = (b - a) / k, i = Math.min(k - 1, Math.floor((t - a) / seg)), at = a + i * seg;
+  const p = pop(t, at), out = 1 - ease(t, b - 0.2, b);
+  return (
+    <div style={{position: 'absolute', left: 0, right: 0, top: 80, display: 'flex', justifyContent: 'center', opacity: out}}>
+      <Img src={staticFile(`empresarias_${n}_${i + 1}.jpg`)} style={{height: 480, width: Math.min(600, 480 * AR[`${n}_${i + 1}`]), objectFit: 'cover', objectPosition: 'center 18%', borderRadius: 18, border: '6px solid #fff',
+        boxShadow: '0 14px 40px rgba(0,0,0,.45)', transform: `scale(${0.75 + 0.25 * p}) rotate(${(i % 2 ? -2 : 2) + (1 - p) * (i % 2 ? 6 : -6)}deg)`, opacity: Math.min(1, p * 2)}} />
+    </div>
+  );
+};
 
 // número grande + nombre, con la foto de la empresaria encima (como los recuadros de la referencia)
 const Name: React.FC<{t: number; a: number; b: number; n: string; name: string}> = ({t, a, b, n, name}) => {
@@ -260,10 +275,8 @@ const Name: React.FC<{t: number; a: number; b: number; n: string; name: string}>
   const p = pop(t, a), q = pop(t, a + 0.25), out = 1 - ease(t, b - 0.2, b);
   const [first, ...rest] = name.split(' ');
   return (
-    <div style={{position: 'absolute', left: 0, right: 0, top: HAS_PHOTOS ? 1060 : 1180, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: out}}>
-      {HAS_PHOTOS && <img src={staticFile(`empresarias_${n}.jpg`)} style={{width: 470, height: 520, objectFit: 'cover', borderRadius: 18, border: '6px solid #fff', boxShadow: '0 14px 40px rgba(0,0,0,.45)',
-        transform: `scale(${0.7 + 0.3 * p}) rotate(${(1 - p) * -6 + 2}deg)`, opacity: Math.min(1, p * 2)}} />}
-      <div style={{display: 'flex', alignItems: 'flex-end', gap: 14, marginTop: HAS_PHOTOS ? -90 : 0}}>
+    <div style={{position: 'absolute', left: 0, right: 0, top: 1180, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: out}}>
+      <div style={{display: 'flex', alignItems: 'flex-end', gap: 14, marginTop: 0}}>
         <div style={{...heavy(230, CREAM), lineHeight: 0.8, transform: `scale(${q})`, transformOrigin: 'bottom center'}}>{n}</div>
         <div style={{display: 'flex', flexDirection: 'column', paddingBottom: 6, opacity: Math.min(1, q * 2), transform: `translateX(${(1 - q) * 40}px)`}}>
           <div style={heavy(rest.length ? 70 : 96)}>{first}</div>
@@ -310,6 +323,7 @@ export const Empresarias: React.FC = () => {
 
       {PTS.map(([a, b, n, name, la, lb, big, script]) => (
         <React.Fragment key={n}>
+          {HAS_PHOTOS && <Photos t={t} a={a + 0.6} b={la - 0.1} n={n} />}
           <Name t={t} a={a} b={b} n={n} name={name} />
           <Lesson t={t} a={la} b={lb} big={big} script={script} />
         </React.Fragment>
