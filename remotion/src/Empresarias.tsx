@@ -303,7 +303,8 @@ export const Empresarias: React.FC = () => {
   const zi = ZOOM.filter(([a]) => t >= a).length - 1;
   const zs = ZOOM[zi][1] + 0.012 * (t - ZOOM[zi][0]);
   const cap = [...CAPS].reverse().find(([a]) => t >= a);
-  const capOn = cap && t - cap[0] < 0.8 && t >= 2.9 && t < 64.0;
+  const busy = PTS.some(([a, b, , , la, lb]) => (t >= a && t <= b) || (t >= la && t <= lb));
+  const capOn = cap && t - cap[0] < 0.8 && t >= 2.2 && t < 64.0 && !busy; // como en Primeros5: a la altura del pecho y solo cuando no hay título
   return (
     <AbsoluteFill style={{background: '#000'}}>
       <OffthreadVideo src={staticFile('empresarias_src.mp4')} muted style={{transform: `scale(${zs})`, transformOrigin: '520px 820px'}} />
@@ -342,7 +343,7 @@ export const Empresarias: React.FC = () => {
       })()}
 
       {capOn && (
-        <div style={{position: 'absolute', left: 0, right: 0, top: 1740, textAlign: 'center', fontFamily: 'P', fontWeight: 800, fontSize: 58, color: '#fff', textShadow: sh,
+        <div style={{position: 'absolute', left: 0, right: 0, top: 1240, textAlign: 'center', fontFamily: 'P', fontWeight: 800, fontSize: 60, color: '#fff', textShadow: sh,
           transform: `scale(${0.85 + 0.15 * ease(t, cap![0], cap![0] + 0.12)})`}}>{cap![1]}</div>
       )}
     </AbsoluteFill>
