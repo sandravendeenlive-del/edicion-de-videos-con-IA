@@ -62,8 +62,14 @@ export const NoSeDice: React.FC = () => {
   return (
     <AbsoluteFill style={{background: '#000'}}>
       <OffthreadVideo src={staticFile('nosedice_src.mp4')} muted style={{filter: 'brightness(.82) contrast(1.06)', transform: `scale(${zs})`, transformOrigin: '540px 520px'}} />
-      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,.25) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 36%, rgba(0,0,0,.72) 50%, rgba(0,0,0,.86) 100%)', opacity: 0.35 + 0.65 * tab}} />
+      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 20%, rgba(0,0,0,0) 36%, rgba(0,0,0,.72) 50%, rgba(0,0,0,.86) 100%)', opacity: 0.35 + 0.65 * tab}} />
 
+      {tab > 0 && (
+        <div style={{position: 'absolute', left: 0, right: 0, top: 96, textAlign: 'center', opacity: ease(t, 0, 0.3) * (1 - ease(t, 7.0, 7.5)), fontFamily: 'M', fontWeight: 700, color: '#fff', textShadow: '0 3px 16px rgba(0,0,0,.75)'}}>
+          <div style={{fontSize: 46, letterSpacing: 2}}>LO QUE DEBES DECIR</div>
+          <div style={{fontSize: 78, lineHeight: 1.05, marginTop: 4}}>en tus <span style={{color: TXT_Y}}>LIVES</span></div>
+        </div>
+      )}
       {tab > 0 && (
         <div style={{position: 'absolute', inset: 0, opacity: tab}}>
           <div style={{position: 'absolute', left: LEFT, top: TOP - 74, width: COLW, textAlign: 'center', fontFamily: 'M', fontWeight: 700, fontSize: 44, color: '#fff'}}>No se dice</div>

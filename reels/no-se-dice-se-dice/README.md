@@ -20,3 +20,7 @@ El video ya venía cortado. El formato copia la referencia que mandó la usuaria
 - La foto del círculo del comentario ahora es la foto de perfil que mandó la usuaria (recorte de la cara).
 - Acercamientos: corte seco a 1.14–1.18 en cada "Se dice", vuelta a 1.0–1.04 en cada "No se dice", 1.28 en el cierre y empuje lento dentro de cada toma (`ZOOM` en NoSeDice.tsx).
 - Salida: `remotion/out/no-se-dice-se-dice-live-v2.mp4`.
+
+## v3
+- Título arriba solo los primeros 7 s: "LO QUE DEBES DECIR / en tus LIVES" (LIVES en amarillo), con un degradado oscuro arriba.
+- Salida: `remotion/out/no-se-dice-se-dice-live-v3.mp4`.
