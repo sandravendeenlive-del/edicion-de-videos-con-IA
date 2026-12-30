@@ -29,6 +29,7 @@ import {NoSeDice, NOSEDICE_DURATION} from './NoSeDice';
 import {Primeros5, PRIMEROS5_DURATION} from './Primeros5';
 import {Empresarias, EMPRESARIAS_DURATION} from './Empresarias';
 import {Reglas, REGLAS_DURATION} from './Reglas';
+import {Carniceria, CARNICERIA_DURATION} from './Carniceria';
 export const Root: React.FC = () => (
   <>
     <Composition id="Reel" component={Reel} durationInFrames={DURATION} fps={30} width={1080} height={1920} />
@@ -62,5 +63,6 @@ export const Root: React.FC = () => (
     <Composition id="Primeros5" component={Primeros5} durationInFrames={PRIMEROS5_DURATION} fps={30} width={1080} height={1920} />
     <Composition id="Empresarias" component={Empresarias} durationInFrames={EMPRESARIAS_DURATION} fps={30} width={1080} height={1920} />
     <Composition id="Reglas" component={Reglas} durationInFrames={REGLAS_DURATION} fps={30} width={1080} height={1920} />
+    <Composition id="Carniceria" component={Carniceria} durationInFrames={CARNICERIA_DURATION} fps={30} width={1080} height={1920} />
   </>
 );
