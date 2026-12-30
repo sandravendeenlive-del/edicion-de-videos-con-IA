@@ -85,7 +85,7 @@ const CAPS: [number, string][] = [ // sin las palabras que ya muestran los texto
 const CUTS: [number, number, string, string, string, string][] = [
   [5.58, 8.0, 'BONDIOLA', '$18.000', '', ''],
   [9.6, 12.45, 'PANCETA', '$11.000', 'la libra', ''],
-  [12.48, 16.85, 'COSTILLA', '$20.000', 'el kilo', ''],
+  [12.48, 16.85, 'COSTICHI', '$20.000', 'el kilo', ''],
   [16.9, 20.1, 'PAPADA', '', '', 'ideal para chicharrones'],
   [20.16, 22.5, 'ESPINAZO', '$4.000', 'el kilo', ''],
   [22.54, 26.65, 'TOCINO', '$12.000', 'el kilo', 'para hallacas'],

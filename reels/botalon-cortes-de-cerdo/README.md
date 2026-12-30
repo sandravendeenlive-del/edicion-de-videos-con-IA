@@ -6,7 +6,7 @@ El video ya venía cortado. Se le agregaron títulos llamativos en rojo (pedido 
 - **Cortes** (caja roja con el nombre + etiqueta blanca con el precio en rojo):
   - BONDIOLA $18.000
   - PANCETA $11.000 la libra
-  - COSTILLA $20.000 el kilo (en el audio dice "costichi")
+  - COSTICHI $20.000 el kilo (así lo conocen allá)
   - PAPADA, *ideal para chicharrones*
   - ESPINAZO $4.000 el kilo
   - TOCINO $12.000 el kilo, *para hallacas*
