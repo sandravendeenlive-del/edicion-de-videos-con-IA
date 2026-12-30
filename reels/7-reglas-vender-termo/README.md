@@ -28,7 +28,9 @@ El video ya venía cortado. Lo que pidió la usuaria:
 - Link en la *biografía*
 - Subtítulos de una palabra a la vez (top 1180).
 
-**Acercamientos:** van de 1.0 a 1.36. Desde 62.9 s el plano queda abierto porque el video trae el pantallazo de la bio.
+**Zona segura:** los títulos empiezan en y > 260 px, van en x 90–910 y no hay nada esencial bajo 1400 px. Los textos son más chicos para que no se corten al subirlos.
+
+**Acercamientos:** van de 1.0 a 1.24. El origen del zoom está alto (460px 230px) para que empuje la cabeza hacia abajo y el título de atrás se siga leyendo. Desde 62.9 s el plano queda abierto porque el video trae el pantallazo de la bio.
 
 **Audio:** la voz original a −15 LUFS, más SFX sintetizados (`rg_sfx.py`). No lleva música.
 

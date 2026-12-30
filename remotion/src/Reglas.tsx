@@ -3,6 +3,7 @@ import {AbsoluteFill, OffthreadVideo, staticFile, useCurrentFrame, interpolate, 
 
 /* Reel "7 reglas para vender cualquier cosa" (Sandra, termo). Títulos grandes DETRÁS de Sandra (como la referencia):
    video base -> texto -> Sandra recortada (reglas_fg.webm con alfa, segmentación mediapipe) -> textos de adelante.
+   Todo dentro de la zona segura (arriba > 260 px, derecha < 910 px, nada esencial bajo 1400 px).
    Tipografía de sus reels: número crema Poppins 900, palabra gruesa blanca y cursiva Playfair. */
 if (typeof document !== 'undefined' && !document.getElementById('reglas-fonts')) {
   const st = document.createElement('style'); st.id = 'reglas-fonts';
@@ -22,10 +23,10 @@ const pop = (t: number, at: number) => (t < at ? 0 : spring({frame: (t - at) * F
 const heavy = (size: number, color = '#fff'): React.CSSProperties => ({fontFamily: 'P', fontWeight: 900, fontSize: size, lineHeight: 0.95, color, textShadow: sh, letterSpacing: -1});
 const serif = (size: number): React.CSSProperties => ({fontFamily: 'PF', fontStyle: 'italic', fontWeight: 600, fontSize: size, lineHeight: 1, color: CREAM, textShadow: sh});
 
-// acercamientos más marcados: 1.0 / 1.18 por oración y 1.36 en cada regla; desde 62.9 s plano abierto (el video trae el pantallazo de la bio)
-const ZOOM: [number, number][] = [[0, 1.1], [2.3, 1.3], [5.5, 1.36], [8.35, 1.0], [10.0, 1.18], [12.85, 1.0], [14.5, 1.36], [17.4, 1.0], [19.65, 1.2], [22.4, 1.36],
-  [25.3, 1.12], [27.45, 1.36], [29.5, 1.0], [31.7, 1.2], [34.1, 1.36], [37.5, 1.0], [39.35, 1.2], [41.35, 1.16], [44.6, 1.0], [46.65, 1.2], [48.55, 1.08],
-  [50.45, 1.36], [52.25, 1.0], [54.3, 1.18], [57.45, 1.3], [60.2, 1.06], [62.9, 1.0]];
+// acercamientos marcados: 1.0 / 1.18 por oración y 1.24 en cada regla; desde 62.9 s plano abierto (el video trae el pantallazo de la bio)
+const ZOOM: [number, number][] = [[0, 1.1], [2.3, 1.24], [5.5, 1.24], [8.35, 1.0], [10.0, 1.18], [12.85, 1.0], [14.5, 1.24], [17.4, 1.0], [19.65, 1.2], [22.4, 1.24],
+  [25.3, 1.12], [27.45, 1.24], [29.5, 1.0], [31.7, 1.2], [34.1, 1.24], [37.5, 1.0], [39.35, 1.2], [41.35, 1.16], [44.6, 1.0], [46.65, 1.2], [48.55, 1.08],
+  [50.45, 1.24], [52.25, 1.0], [54.3, 1.18], [57.45, 1.3], [60.2, 1.06], [62.9, 1.0]];
 const CAPS: [number, string][] = [
   [2.7, "reglas"],
   [3.26, "Y"],
@@ -244,12 +245,12 @@ const FRONT: [number, number, string, string][] = [
 const Behind: React.FC<{t: number; r: (typeof RULES)[number]}> = ({t, r: [a, b, n, script, big]}) => {
   if (t < a || t > b) return null;
   const p = pop(t, a), q = pop(t, a + 0.2), out = 1 - ease(t, b - 0.25, b);
-  const size = Math.min(230, Math.floor(1000 / (big.length * 0.66)));
+  const size = Math.min(150, Math.floor(760 / (big.length * 0.66))); // ancho máx ~760 px: dentro de la zona segura
   return (
-    <div style={{position: 'absolute', left: 0, right: 0, top: 110, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: out}}>
+    <div style={{position: 'absolute', left: 90, right: 170, top: 270, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: out}}>
       <div style={{display: 'flex', alignItems: 'flex-end', gap: 16, opacity: Math.min(1, p * 2), transform: `translateY(${(1 - p) * -30}px)`}}>
-        <div style={{...heavy(150, CREAM), lineHeight: 0.8}}>{n}</div>
-        <div style={{...serif(86), paddingBottom: 4}}>{script}</div>
+        <div style={{...heavy(104, CREAM), lineHeight: 0.8}}>{n}</div>
+        <div style={{...serif(62), paddingBottom: 2}}>{script}</div>
       </div>
       <div style={{...heavy(size), letterSpacing: -2, marginTop: 6, whiteSpace: 'nowrap', transform: `scale(${0.6 + 0.4 * q})`, opacity: Math.min(1, q * 2)}}>{big}</div>
     </div>
@@ -260,7 +261,7 @@ export const Reglas: React.FC = () => {
   const t = useCurrentFrame() / FPS;
   const zi = ZOOM.filter(([a]) => t >= a).length - 1;
   const zs = ZOOM[zi][1] + 0.014 * (t - ZOOM[zi][0]);
-  const vst: React.CSSProperties = {position: 'absolute', inset: 0, width: '100%', height: '100%', transform: `scale(${zs})`, transformOrigin: '460px 760px'};
+  const vst: React.CSSProperties = {position: 'absolute', inset: 0, width: '100%', height: '100%', transform: `scale(${zs})`, transformOrigin: '460px 230px'} // origen alto: el zoom empuja la cabeza hacia abajo y deja ver el título de atrás;
   const cap = [...CAPS].reverse().find(([a]) => t >= a);
   const front = FRONT.find(([a, b]) => t >= a && t <= b);
   const capOn = cap && t - cap[0] < 0.8 && !front;
@@ -273,15 +274,15 @@ export const Reglas: React.FC = () => {
       {front && (() => {
         const [a, b, big, script] = front, p = pop(t, a), q = pop(t, a + 0.3), out = 1 - ease(t, b - 0.2, b);
         return (
-          <div style={{position: 'absolute', left: 0, right: 0, top: 1130, textAlign: 'center', opacity: out}}>
-            <div style={{...heavy(84), transform: `scale(${0.8 + 0.2 * p})`, opacity: Math.min(1, p * 2)}}>{big}</div>
-            <div style={{...serif(122), marginTop: 4, opacity: Math.min(1, q * 2), transform: `translateY(${(1 - q) * 26}px)`}}>{script}</div>
+          <div style={{position: 'absolute', left: 90, right: 170, top: 1130, textAlign: 'center', opacity: out}}>
+            <div style={{...heavy(66), transform: `scale(${0.8 + 0.2 * p})`, opacity: Math.min(1, p * 2)}}>{big}</div>
+            <div style={{...serif(92), marginTop: 4, opacity: Math.min(1, q * 2), transform: `translateY(${(1 - q) * 26}px)`}}>{script}</div>
           </div>
         );
       })()}
 
       {capOn && (
-        <div style={{position: 'absolute', left: 0, right: 0, top: 1180, textAlign: 'center', fontFamily: 'P', fontWeight: 800, fontSize: 60, color: '#fff', textShadow: sh,
+        <div style={{position: 'absolute', left: 90, right: 170, top: 1180, textAlign: 'center', fontFamily: 'P', fontWeight: 800, fontSize: 54, color: '#fff', textShadow: sh,
           transform: `scale(${0.85 + 0.15 * ease(t, cap![0], cap![0] + 0.12)})`}}>{cap![1]}</div>
       )}
     </AbsoluteFill>
