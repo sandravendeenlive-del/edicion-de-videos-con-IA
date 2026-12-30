@@ -11,6 +11,6 @@ El video ya venía cortado. Se le agregaron títulos llamativos en rojo (pedido 
   - ESPINAZO $4.000 el kilo
   - TOCINO $12.000 el kilo, *para hallacas*
 - **Cierre:** *La mejor carne de cerdo* **EL BOTALÓN**, y después *¿Cuál es tu corte* **FAVORITO?**
-- **Subtítulos:** una palabra a la vez, encima de la etiqueta (top 1110).
+- **Subtítulos:** una palabra a la vez, encima de la etiqueta (top 1110). No repiten las palabras que ya muestra un texto grande (pedido de la usuaria; aplicarlo en todos los reels).
 - **Audio:** la voz original a −15 LUFS, más SFX sintetizados (`cn_sfx.py`). No lleva música.
 - **Composición:** `Carniceria`. Los archivos `remotion/public/carniceria_*` están ignorados en git. Salida: `remotion/out/botalon-cortes-de-cerdo.mp4`.
