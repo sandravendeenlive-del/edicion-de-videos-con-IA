@@ -4,7 +4,7 @@
 - **Fondo:** rojo con brillo, destellos dorados y luces de colores arriba.
 - **Contenido:**
   - Logo de El Botalón (lo envió la usuaria; no está en git).
-  - **HOY** 31 de diciembre: *atendemos hasta la* **2:00 p. m.**
+  - **HOY** 31 de diciembre: *atendemos hasta las* **2:00 p. m.**
   - **MAÑANA** 1 de enero: **NO LABORAMOS**
   - *¡Feliz Año Nuevo!* **2027**
   - Gracias por preferirnos

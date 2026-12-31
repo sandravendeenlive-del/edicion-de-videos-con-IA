@@ -35,7 +35,7 @@ ${font('P', 800, 'normal', 'poppins-800')}${font('P', 900, 'normal', 'poppins-90
   <img class="logo" src="file://${path.resolve(logo)}">
   <div style="margin-top:70px"><span class="tag">HOY</span></div>
   <div class="date">31 de diciembre</div>
-  <div class="sm">atendemos hasta la</div>
+  <div class="sm">atendemos hasta las</div>
   <div class="big">2:00 p.&nbsp;m.</div>
   <div class="hr"></div>
   <span class="tag">MAÑANA</span>
