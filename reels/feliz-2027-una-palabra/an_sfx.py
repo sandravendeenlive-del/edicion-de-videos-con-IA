@@ -1,4 +1,4 @@
-# Sonidos sintetizados: barrido + campanita en cada palabra; en el cierre cohetes de pólvora (silbido, estallido, chispas) y cascabeles navideños.
+# Sonidos sintetizados: barrido + campanita en cada palabra; en el cierre solo pólvora (sin cascabeles ni campanas, pedido de la usuaria): cohetes de pólvora (silbido, estallido, chispas) y cascabeles navideños.
 import numpy as np, sys
 SR = 48000; rng = np.random.default_rng(7)
 DUR = float(sys.argv[2]); out = np.zeros((int(SR * DUR), 2))
@@ -44,13 +44,10 @@ for i, (at, pan) in enumerate(FIRE):
     add(whistle(), at - 0.5, pan, 0.55)
     add(boom(), at, pan, 0.5 if i < 3 else 0.35)
     add(crackle(), at + 0.05, -pan, 0.22)
-jingle(24.4, 5.6, 0)
 def swish(d=0.35):
     n = int(SR * d); t = np.arange(n) / SR; x = rng.normal(0, 1, n)
     return lp(x, 0.18) * np.sin(np.pi * t / d) ** 2 * 1.6
 for at in [0.2, 3.84, 6.62, 9.1, 10.4, 12.4, 13.72, 15.24, 18.56, 20.4, 21.66, 23.04]:   # cada palabra: barrido + campanita
     add(swish(), at - 0.12, 0, 0.35); bell(2093.0, at + 0.02, 0.05)
-for f, at in ((1046.5, 24.9), (1318.5, 25.2), (1568.0, 25.5), (2093.0, 25.799999999999997)):  # do-mi-sol-do campanita
-    bell(f, at, 0.14)
 out /= max(np.abs(out).max(), 1e-6); out *= 0.8
 out.astype(np.float32).tofile(sys.argv[1]); print('ok')
