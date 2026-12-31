@@ -36,7 +36,7 @@ ${font('P', 800, 'normal', 'poppins-800')}${font('P', 900, 'normal', 'poppins-90
   <div style="margin-top:70px"><span class="tag">HOY</span></div>
   <div class="date">31 de diciembre</div>
   <div class="sm">atendemos hasta la</div>
-  <div class="big">1:00 p.&nbsp;m.</div>
+  <div class="big">2:00 p.&nbsp;m.</div>
   <div class="hr"></div>
   <span class="tag">MAÑANA</span>
   <div class="date">1 de enero</div>
