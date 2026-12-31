@@ -41,7 +41,7 @@ def bell(f, at, g=0.25):
     add(s * g, at)
 FIRE = [(24.9, -.5), (25.7, .5), (26.7, 0), (27.799999999999997, -.6), (28.5, .6)]
 for i, (at, pan) in enumerate(FIRE):
-    add(whistle(), at - 0.5, pan, 0.55)
+    # sin silbido de cohete (a la usuaria no le gusta el "fuuu")
     add(boom(), at, pan, 0.5 if i < 3 else 0.35)
     add(crackle(), at + 0.05, -pan, 0.22)
 def swish(d=0.35):
