@@ -18,7 +18,7 @@ ${font('P', 800, 'normal', 'poppins-800')}${font('P', 900, 'normal', 'poppins-90
 .sp i{position:absolute;border-radius:50%;background:#FFE7A3;box-shadow:0 0 8px #FFD36B}
 .wire{position:absolute;top:0;left:0;width:1080px;height:90px}
 .lights b{position:absolute;top:40px;width:18px;height:26px;border-radius:50%}
-.wrap{position:absolute;left:90px;right:90px;top:210px;text-align:center;color:#fff}
+.wrap{position:absolute;left:90px;right:90px;top:105px;text-align:center;color:#fff}
 .logo{width:620px;filter:drop-shadow(0 18px 40px rgba(0,0,0,.45))}
 .tag{display:inline-block;font:900 46px P;letter-spacing:6px;color:#8e0a12;background:#FFF0B3;padding:6px 34px 8px;border-radius:12px;box-shadow:0 8px 22px rgba(0,0,0,.3)}
 .date{font:800 44px P;margin-top:18px}
@@ -35,7 +35,7 @@ ${font('P', 800, 'normal', 'poppins-800')}${font('P', 900, 'normal', 'poppins-90
 <svg class="wire"><path d="M -20 16 ${Array.from({length: 16}, (_, i) => `Q ${i * 76 + 18} 70 ${(i + 1) * 76 - 20} 16`).join(' ')}" stroke="#2a0a0a" stroke-width="3" fill="none"/></svg><div class="lights">${bulbs}</div>
 <div class="wrap">
   <img class="logo" src="file://${path.resolve(logo)}">
-  <div style="margin-top:50px"><span class="tag">HOY</span></div>
+  <div style="margin-top:155px"><span class="tag">HOY</span></div>
   <div class="date">31 de diciembre</div>
   <div class="sm">atendemos hasta las</div>
   <div class="big">2:00 p.&nbsp;m.</div>
