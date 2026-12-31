@@ -6,6 +6,7 @@
   - Logo de El Botalón (lo envió la usuaria; no está en git).
   - **HOY** 31 de diciembre: *atendemos hasta las* **2:00 p. m.**
   - **MAÑANA** 1 de enero: **NO LABORAMOS**
+  - Nos vemos el **sábado 02** en nuestro horario habitual: **5:00 a. m. a 1:00 p. m.**
   - *¡Feliz Año Nuevo!* **2027**
   - Gracias por preferirnos
 - **Uso:** `NODE_PATH=$(npm root -g) node tarjeta.mjs logo.png salida.png`. Usa las fuentes de `remotion/public/fonts`.
